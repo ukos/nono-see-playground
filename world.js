@@ -9117,8 +9117,8 @@
   C.push({
     id: 'tashkenta', shape: '知らない家の夕ごはん', name: 'タシケンタ', sub: '丸屋根の地下鉄の町', time: 'dusk', screens: 5, far: 'kasbah_noon', farBack: 'city_lights_night', timeBack: 'night', map: [41.3, 69.3],
     hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(255,225,190,.07)', bscale: 1.0,
-    props: [['tree_green', 450, 260], ['stool', 1350, 40], ['lantern_pole', 2350, 220], ['tree_old_roots', 3750, 280], ['flatbread_table', 3950, 60, null, 1], ['tree_green', 4600, 250]],
-    buildings: [['city_building', 750, 0.9], ['caravan_gate', 1850, 0.75], ['mideast_white', 2850, 0.8]],
+    props: [['tree_green', 450, 260], ['stool', 1350, 40], ['lantern_pole', 2350, 220], ['tree_old_roots', 3700, 280], ['tapchan', 3960, 100, null, 1], ['kazan_stove', 4200, 100], ['tree_green', 4600, 250]],
+    buildings: [['city_building', 750, 0.9], ['caravan_gate', 1850, 0.75], ['uz_dome', 2850, 0.65]],
     npcs: [
       { id: 'malika', name: 'マリカ', actor: 'braidgirl', x: 1000, face: 1 },
       { id: 'oydin', name: 'オイディンばあちゃん', actor: 'ru_granny', x: 2100, face: -1 },
@@ -9171,7 +9171,7 @@
   C.push({
     id: 'almatina', shape: 'おそい者どうし', name: 'アルマティナ', sub: 'りんごの森の町', time: 'morning', screens: 5, far: 'autumn_morning', farBack: 'snow_peaks_noon', timeBack: 'dusk', map: [43.2, 76.9],
     hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,240,210,.06)', bscale: 1.0,
-    props: [['tree_autumn', 450, 260], ['berry_basket', 1350, 50], ['tree_autumn', 2350, 270], ['stump', 3300, 50], ['big_tree2', 4250, 340]],
+    props: [['tree_autumn', 450, 260], ['berry_basket', 1350, 50], ['tree_autumn', 2350, 270], ['stump', 3300, 50], ['wild_apple_tree', 4200, 340], ['apple_sack', 3800, 45, (f) => f.aml_done]],
     buildings: [['house_small', 800, 0.8], ['stable', 1850, 0.75]],
     npcs: [
       { id: 'dana', name: 'ダナ', actor: 'schoolgirl', x: 1000, face: 1 },
