@@ -9545,7 +9545,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 173 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 173 ひと回りの島（遠い世界も、ひと回りずつ）
+  C.push({
+    id: 'nauruna', shape: 'ひと回りの島', name: 'ナウルナ', sub: '一日で一周できる島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-0.5, 166.9],
+    hill: '#6a7a68', ground: ['#d8d0b8', '#b8b098', '#e8e0c8'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
+    props: [['palm', 400, 310], ['rock2', 1350, 90], ['palm', 2300, 320], ['rock', 3300, 70], ['signboard', 3750, 80], ['palm', 4500, 320]],
+    buildings: [['house_small', 800, 0.75], ['kr_school', 1850, 0.6]],
+    npcs: [
+      { id: 'deiro', name: 'デイロ', actor: 'catkid', x: 1000, face: 1 },
+      { id: 'aia', name: 'アイア先生', actor: 'doctor', x: 2100, face: -1 },
+      { id: 'eigigu', name: 'エイギグばあちゃん', actor: 'latin_granny', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'ringroad', name: '島を一周する道', x: 3950, verb: 'あるく' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['dog_spot', 1500], ['crow', 2600]],
+    talk: {
+      deiro(S) {
+        const f = S.f;
+        if (S.back && f.nau_done) return [['npc', 'normal', '教室の地球儀に、ぼくが島を描きこんだ。……先生は、わらって、ほめてくれた。']];
+        if (S.back) return [['npc', 'normal', '……この島は、小さすぎるよ。']];
+        if (f.nau_done) return [['npc', 'normal', 'ほんとに、一周した！ ……ちょっと、足が痛い。']];
+        if (f.nau_de) return [['npc', 'normal', 'この島しか知らないから、遠くが、こわいんだ。']];
+        f.nau_de = true;
+        return [['me', '', '（ここまで来ると、どこを見ても、遠い。……でも、この島は、小さい）'], ['npc', 'normal', 'デイロ。この島は、一日で、歩いて一周できるんだ。世界でいちばん小さい国の、ひとつ。'], ['npc', 'normal', 'ぼく、大きくなったら、遠い国に行きたい。でも、こわいんだ。……この島しか、知らないから。']];
+      },
+      aia(S) {
+        const f = S.f;
+        if (S.back && f.nau_done) return [['npc', 'normal', 'デイロが、教室で、島一周の地図を描いたの。……みんな、自分の島を、はじめて地図で見たわ。']];
+        if (S.back) return [['npc', 'normal', '地球儀は、きょうも、この島をのせてないわ。']];
+        if (f.nau_done) return [['npc', 'normal', '一周して、どうだった？ ……顔が、ちがうわよ。']];
+        if (f.nau_ai) return [['npc', 'normal', '「ないことになってる島」って、すねるのよ。']];
+        f.nau_ai = true;
+        return [['npc', 'normal', 'アイア先生よ。……教室の地球儀に、この島は、のってないの。小さすぎて。'], ['npc', 'normal', 'デイロは、「ぼくらは、ないことになってる島だ」って、すねるのよ。'], ['npc', 'normal', '……わたしも、子どものころ、同じことを思ったわ。']];
+      },
+      eigigu(S) {
+        const f = S.f;
+        if (S.back && f.nau_done) return [['npc', 'normal', '二万一周目は、デイロと、その友だちと、五人で歩いたよ。']];
+        if (S.back) return [['npc', 'normal', '二万周目は、まだ、ひとりで歩けなくてねえ。']];
+        if (f.nau_done) return [['npc', 'normal', '二万周、おめでとう、わたし。……ありがとうね。']];
+        if (f.nau_ei) return [['npc', 'normal', 'だれか、二万周目を、いっしょに歩いてくれないかね。']];
+        f.nau_ei = true;
+        return [['npc', 'normal', 'エイギグだよ。毎朝、この島を一周歩いて、六十年。同じ道でも、毎日ちがうのよ。'], ['npc', 'normal', 'きょうで、ちょうど二万周目。……ひとりで歩くには、もったいなくてね。'], ['npc', 'normal', 'だれか、二万周目を、いっしょに歩いてくれないかね。']];
+      },
+      ringroad(S) {
+        const f = S.f;
+        if (S.back && f.nau_done) return [['me', '', '（夕方の一周の道。子どもたちが、歩いた数を、道の石に白い線で書いている）']];
+        if (S.back) return [['me', '', '（夕方の一周の道。だれも、歩いていない）']];
+        if (f.nau_done) return [['me', '', '（足の裏に、島ひとつぶんの道の感じが、のこっている）']];
+        if (!(f.nau_de && f.nau_ai && f.nau_ei)) return [['me', '', '（海ぞいに、島をぐるりと一周する道がのびている）']];
+        f.nau_done = true;
+        return [['me', '', '（エイギグばあちゃんとデイロと、島を一周する道を歩きはじめる。ばあちゃんの、二万周目）'], ['me', '', '（海岸の岩、空港の横、むかしの鉱山の白い岩の林、ヤシの村。……夕方には、もとの場所にもどってきた）'], ['me', '', '（デイロが、指を折って数える。「一周で、こんなにいろいろあった。……世界も、一周ずつなら、歩けるかな」）'], ['insight', '', 'ひと回りできる国を歩くと、遠い世界も、ひと回りずつだと思えた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 174 花の輪がもどる（また、ここを通れる）
+  C.push({
+    id: 'tahitina', shape: '花の輪がもどる', name: 'タヒチナ', sub: '花かざりの港', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_dusk', timeBack: 'dusk', map: [-17.5, -149.6],
+    hill: '#2a5a48', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(255,225,210,.07)', bscale: 1.0,
+    props: [['palm', 400, 320], ['wall_flowers', 1350, 90], ['palm', 2300, 330], ['iso_stall', 2850, 120], ['pier', 3750, 70], ['canoe', 4050, 50], ['palm', 4600, 320]],
+    buildings: [['sea_twostory', 800, 0.75], ['sea_shop', 1850, 0.75]],
+    npcs: [
+      { id: 'vaimiti', name: 'ヴァイミティ', actor: 'kg_girl', x: 1000, face: 1 },
+      { id: 'heiata', name: 'ヘイアタ（ヴァイミティの姉）', actor: 'wa_woman', x: 2100, face: -1 },
+      { id: 'teva', name: '港のテヴァじいさん', actor: 'oldman', x: 3250, face: -1 }
+    ],
+    places: [{ id: 'leipier', name: '夕方の船着き場', x: 3950, verb: 'なげる' }],
+    weather: { clear: 7, drizzle: 2, wind: 1 },
+    animals: [['hen', 1500], ['dog_brown', 2600]],
+    talk: {
+      vaimiti(S) {
+        const f = S.f;
+        if (S.back && f.tht_done) return [['npc', 'normal', '旅の人、ほんとに、また通った！ ……レイの言い伝え、旅の人で、ためしたんだからね。']];
+        if (S.back) return [['npc', 'normal', '……お姉ちゃん、レイを投げないで、行っちゃった。']];
+        if (f.tht_done) return [['npc', 'normal', 'もどっていった！ 旅の人のレイ、岸のほうへ！']];
+        if (f.tht_va) return [['npc', 'normal', 'ねえ、旅の人が、先に投げてみてよ。']];
+        f.tht_va = true;
+        return [['npc', 'normal', 'ヴァイミティ！ 港で、花のレイを売ってるの。……旅の人にも、ひとつあげる。'], ['npc', 'normal', 'お姉ちゃん、来週、行っちゃうの。レイは、わたしが、もう編んであるのに、「投げない」って。'], ['npc', 'normal', 'ねえ、旅の人が、先に投げてみてよ。旅の人も、遠くに行く人でしょう。']];
+      },
+      heiata(S) {
+        const f = S.f;
+        if (S.back && f.tht_done) return [['npc', 'normal', '休みで、帰ってきたの。……行く日、わたしのレイも、ちゃんと岸にもどったって、妹が見てた。']];
+        if (S.back) return [['npc', 'normal', 'いつ帰れるか、わからない。']];
+        if (f.tht_done) return [['npc', 'normal', '旅の人のレイ、もどってきた。……来週、わたしも、投げてみる。']];
+        if (f.tht_he) return [['npc', 'normal', 'もどってこなかったら……って思うと、投げられない。']];
+        f.tht_he = true;
+        return [['npc', 'normal', 'ヘイアタ。ヴァイミティの姉よ。……来週、遠くの国の学校に行くの。船と飛行機で、何日も。'], ['npc', 'normal', '船から花のレイを海に投げて、それが岸にもどったら、また帰ってこられるって言い伝えがあるの。'], ['npc', 'normal', 'でも、もどってこなかったら……って思うと、こわくて、投げられない。'], ['me', '', '（……ぼくも、また、ここを通れるだろうか）']];
+      },
+      teva(S) {
+        const f = S.f;
+        if (S.back && f.tht_done) return [['npc', 'normal', 'ヘイアタのレイを見て、わしも、五十年ぶりに船に乗った。……となりの島まで、だがな。']];
+        if (S.back) return [['npc', 'normal', '夕方の潮は、きょうも、岸へむかっとる。']];
+        if (f.tht_done) return [['npc', 'normal', 'な、もどったろう。……行った者のレイだけが、もどるんだ。']];
+        if (f.tht_te) return [['npc', 'normal', '投げるなら、夕方だ。潮が、岸へむかう。']];
+        f.tht_te = true;
+        return [['npc', 'normal', 'テヴァだ。この港で、五十年、船を見送ってきた。'], ['npc', 'normal', 'わしも若いころ、船に乗るはずだった。……でも、投げたレイが、もどってこなかったらと思うと、こわくなって、船をおりた。'], ['npc', 'normal', '投げてもいないのにな。……投げるなら、夕方だ。潮が、岸へむかう。']];
+      },
+      leipier(S) {
+        const f = S.f;
+        if (S.back && f.tht_done) return [['me', '', '（夕方の船着き場。帰り道で、また、ここを通った。……桟橋の柱に、しおれた花のレイが、ひとつ、かけてある）']];
+        if (S.back) return [['me', '', '（夕方の船着き場。波に、花びらが一枚、うかんでいる）']];
+        if (f.tht_done) return [['me', '', '（首のまわりに、まだ、花のにおいがのこっている）']];
+        if (!(f.tht_va && f.tht_he && f.tht_te)) return [['me', '', '（夕方の船着き場。湾の口のほうへ、小舟が一そう、つないである）']];
+        f.tht_done = true;
+        return [['me', '', '（テヴァの小舟で、湾の口まで出る。首には、ヴァイミティの花のレイ）'], ['me', '', '（レイを、海へ投げる。……白い花の輪が、波にゆれて、しばらく、どこへも行かない）'], ['me', '', '（やがて夕方の潮にのって、花の輪は、ゆっくり岸のほうへ流れていった。岸で、ヘイアタが、それを見ている）'], ['insight', '', '海に投げた花の輪が、岸へもどっていった。また、ここを通れる気がした。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 175 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9590,7 +9698,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 174 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 176 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
