@@ -1,7 +1,7 @@
 == 国: アラリナ（砂の上の船の町）
 〔159番目の国／広さ 5 画面／昼／遠景 desert〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：house_small、adobe／小物：boat_wreck、ship_anchor、boat_wreck、tea_table、boat_wreck、tree_dead〕
+〔建物：house_small、adobe／小物：rusty_ship、ship_anchor、rusty_ship、tea_table、rusty_ship、rusty_ship_painted、tree_dead〕
 〔住人（西から）：ダニヤル @1000、イスマイルじいさん @2100、お茶屋のグリナラ @3050〕
 
 〔行き〕

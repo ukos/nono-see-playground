@@ -1,7 +1,7 @@
 == 国: ムンバイナ（人の波の駅）
 〔160番目の国／広さ 5 画面／夜／遠景 city_lights_night〕
 〔天候：晴れ 70%、小雨 30%〕
-〔建物：city_building、in_market、glass_tower／小物：lantern_pole、stool、signboard、lantern_pole、tea_table、lantern_pole〕
+〔建物：city_building、in_market、glass_tower／小物：lantern_pole、stool、tiffin_crate、tea_table、platform_canopy、commuter_train〕
 〔住人（西から）：くつみがきのラジュ @1000、弁当配りのガネーシュ @2050、チャイ売りのメーラ @3150〕
 
 〔行き〕
