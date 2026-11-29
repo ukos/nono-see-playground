@@ -10853,7 +10853,111 @@
     }
   });
 
-// ---------------------------------------------------------------- 197 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 197 すれちがう旅人（旅のはじまりの言葉を、つぎの人にわたす）
+  C.push({
+    id: 'sebastiana', shape: 'すれちがう旅人', name: 'セバスチャナ', sub: 'さかいの小屋', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-53.3, -68.6],
+    hill: '#6a6a58', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(240,230,220,.07)', bscale: 1.0,
+    props: [['nofence', 400, 60], ['bush', 1350, 60], ['signboard', 2300, 90], ['border_stone', 3700, 80], ['nofence', 4550, 60]],
+    buildings: [['lumber_hut', 1850, 0.7], ['sea_barrack', 3950, 0.65]],
+    npcs: [
+      { id: 'ina', name: '西へ行く旅人イナ', actor: 'backpacker', x: 1000, face: 1, when: (f, back) => !back },
+      { id: 'lucio', name: 'パン売りのルシオ', actor: 'boy_kite', x: 2100, face: -1 },
+      { id: 'gastonsb', name: 'さかいの番のガストン', actor: 'stationmaster', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'crossing', name: 'さかいの小屋', x: 3950, verb: 'すれちがう' }],
+    weather: { clear: 6, wind: 4 },
+    animals: [['sheep', 1500], ['sheep', 1600]],
+    talk: {
+      ina(S) {
+        const f = S.f;
+        if (f.sbs_done) return [['npc', 'normal', '半分だけ信じて、確かめに行く。……いい言葉ね。足、もう、いたくない気がする。']];
+        if (f.sbs_in) return [['npc', 'normal', 'まだ一日目なのに、もう、帰りたいの。']];
+        f.sbs_in = true;
+        return [['npc', 'normal', 'イナ。世界の果ての町から、きのう、歩きだしたの。ずっと西の、世界のはしの村まで、歩いてみたいの。'], ['npc', 'normal', 'でも、まだ一日目なのに、もう足がいたい。……帰りたい。'], ['npc', 'normal', 'あなた、むこうから来たんでしょう。どんな道？ ……行くと、何があるの？'], ['me', '', '（……ぼくの旅の、はじめの日みたいだ）']];
+      },
+      lucio(S) {
+        const f = S.f;
+        if (S.back && f.sbs_done) return [['npc', 'normal', '西へ行く旅人が、みんな、「半分だけ信じて」って言いながら、通っていくんだ。……旅の人のせいだよ。']];
+        if (S.back) return [['npc', 'normal', '……パン、あまっちゃった。']];
+        if (f.sbs_done) return [['npc', 'normal', '東と西の旅人が、話してるの、はじめて最後まで聞いた。']];
+        if (f.sbs_lu) return [['npc', 'normal', '旅の人どうしは、すれちがうとき、話をしていくんだ。']];
+        f.sbs_lu = true;
+        return [['npc', 'normal', 'ルシオ！ さかいの小屋で、旅の人にパンを売ってるんだ。'], ['npc', 'normal', '東へ行く人と、西へ行く人が、ここで、すれちがう。そのとき、みんな、何か話していくんだ。'], ['npc', 'normal', 'でも、ハンコを押したら、すぐ行っちゃう。……ぼく、話のおわりを、聞けたことがないんだ。']];
+      },
+      gastonsb(S) {
+        const f = S.f;
+        if (S.back && f.sbs_done) return [['npc', 'normal', 'あの娘のうわさが、とどいたぞ。西へ、十こめの国まで行ったそうだ。……うわさだがな。']];
+        if (S.back) return [['npc', 'normal', 'さかいは、日が暮れたら、しめる。']];
+        if (f.sbs_done) return [['npc', 'normal', 'ハンコ、ふたつ押したぞ。東と、西。']];
+        if (f.sbs_ga) return [['npc', 'normal', '日が暮れたら、さかいをしめる。']];
+        f.sbs_ga = true;
+        return [['npc', 'normal', 'さかいの番のガストンだ。ここで、国が変わる。毎日、旅券にハンコを押しとる。'], ['npc', 'normal', '日が暮れたら、さかいをしめる。……あの西へ行く娘、さっきから、小屋の前で、すわりこんどる。'], ['npc', 'normal', 'わしは、この小屋から、どっちへも、行ったことがない。']];
+      },
+      crossing(S) {
+        const f = S.f;
+        if (S.back && f.sbs_done) return [['me', '', '（朝のさかいの小屋。壁に、西へ向かう矢印と「半分だけ信じて」という落書き）']];
+        if (S.back) return [['me', '', '（朝のさかいの小屋。ハンコの音が、ひとつ）']];
+        if (f.sbs_done) return [['me', '', '（イナの足あとが、西へのびていく）']];
+        if (!(f.sbs_in && f.sbs_lu && f.sbs_ga)) return [['me', '', '（ひろい草原のまん中に、小さな小屋と、さかいの柵）']];
+        f.sbs_done = true;
+        return [['me', '', '（さかいの小屋の前で、イナとならんで、ガストンのハンコを待つ。ぼくは東へ、イナは西へ）'], ['me', '', '（イナに、オランジェで教わった言葉をわたす。「聞いた話は、自分の足で確かめるまで、半分だけ信じておく」）'], ['me', '', '（イナが、うなずく。「じゃあ、花野の村まで行ったら、ゴンジって人に、あなたの話をするね。……半分だけ信じてって」）'], ['insight', '', '旅の終わりの近くで、旅のはじまりの言葉を、つぎの人にわたした。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 198 みんなで帰ってきた島（出ていくのも、帰ってくるのも、自分で決めた道）
+  C.push({
+    id: 'tristana', shape: 'みんなで帰ってきた島', name: 'トリスタナ', sub: 'いちばん遠い島', time: 'dusk', screens: 5, far: 'volcano', farBack: 'sea_morning', timeBack: 'morning', map: [-37.1, -12.3],
+    hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
+    props: [['bush', 400, 60], ['stone_wall_low', 1350, 60], ['haystack', 2300, 100], ['stone_tablet', 3950, 110, null, 1], ['pier', 4450, 70]],
+    buildings: [['house_small', 800, 0.75], ['nordic_red', 1850, 0.7]],
+    npcs: [
+      { id: 'emily', name: 'エミリー', actor: 'sailorgirl', x: 1000, face: 1, when: (f, back) => !back },
+      { id: 'joyce', name: '郵便のジョイス', actor: 'ranchwife', x: 2100, face: -1 },
+      { id: 'garwood', name: 'ガーウッドじいさん', actor: 'na_elder', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'returnstone', name: '帰ってきた日の石', x: 3950, verb: 'よむ' }],
+    weather: { clear: 5, wind: 4, drizzle: 1 },
+    animals: [['cow', 1500], ['sheep', 2600]],
+    talk: {
+      emily(S) {
+        const f = S.f;
+        if (f.tdc_done) return [['npc', 'normal', '……行ってくる。帰りたくなったら、帰ってくる。']];
+        if (f.tdc_em) return [['npc', 'normal', 'あしたの朝の船で、出ていくの。']];
+        f.tdc_em = true;
+        return [['npc', 'normal', 'エミリー。この島には、大きい子の学校がないの。だから、あしたの朝の船で、海の向こうの国へ、勉強しに行くの。'], ['npc', 'normal', '船は、年に八回しか来ない。……出ていったら、帰ってくるのは、ずっと先。'], ['npc', 'normal', 'みんな、「帰ってくるよね」って聞くの。……わからないよ、そんなの。']];
+      },
+      joyce(S) {
+        const f = S.f;
+        if (S.back && f.tdc_done) return [['npc', 'normal', 'エミリーから、手紙が来たの！ 「帰りたくなったから、夏に帰る」って。']];
+        if (S.back) return [['npc', 'normal', '……つぎの船は、まだ先よ。']];
+        if (f.tdc_done) return [['npc', 'normal', '一通目の手紙は、つぎの船ね。……待つのは、なれてるの。']];
+        if (f.tdc_jo) return [['npc', 'normal', 'この島の郵便は、船が来たときだけ。']];
+        f.tdc_jo = true;
+        return [['npc', 'normal', '郵便のジョイスよ。この島の郵便は、船が来たときだけ。年に八回。'], ['npc', 'normal', 'エミリーの手紙が来るのも、年に八回。……それで、いいのよ。'], ['npc', 'normal', 'でも、あの子、「帰ってくる」って、言ってくれないの。']];
+      },
+      garwood(S) {
+        const f = S.f;
+        if (S.back && f.tdc_done) return [['npc', 'normal', '旅の人も、帰り道か。……帰ると決めた顔だな。わしらも、そんな顔をしとったそうだ。']];
+        if (S.back) return [['npc', 'normal', '帰るかどうかは、あの子が決めることだ。']];
+        if (f.tdc_done) return [['npc', 'normal', 'あの子は、わしの八つのときより、ずっと、ちゃんとしとる。']];
+        if (f.tdc_ga) return [['npc', 'normal', '二年して、みんなで、帰ってきた。']];
+        f.tdc_ga = true;
+        return [['npc', 'normal', 'ガーウッドだ。むかし、この島の山が火をふいてな。島の人は、みんな、遠い国へ逃げた。わしは八つだった。'], ['npc', 'normal', 'むこうの国は、便利だった。でも、二年して、みんなで、ここへ帰ってきた。……島じゅうで、決めたんだ。'], ['me', '', '（……世界の果てで折り返したら、ぼくは、花野の村へ帰る。もう、決めている）']];
+      },
+      returnstone(S) {
+        const f = S.f;
+        if (S.back && f.tdc_done) return [['me', '', '（朝の石。だれかが、小さな花を一輪、そなえていった）']];
+        if (S.back) return [['me', '', '（朝の石。海風が、石のまわりの草を、ゆらしている）']];
+        if (f.tdc_done) return [['me', '', '（沖の船の灯が、まだ、見えている）']];
+        if (!(f.tdc_em && f.tdc_jo && f.tdc_ga)) return [['me', '', '（港の上に、古い石がひとつ。字が刻んである）']];
+        f.tdc_done = true;
+        return [['me', '', '（港の上の古い石。「火山のあと、島の人は、みんなで、ここへ帰ってきた」と刻んである）'], ['me', '', '（エミリーが、石を指でなぞる。ガーウッドじいさんが言う）'], ['me', '', '（「行っておいで。帰りたくなったら、帰ってくればいい。……わしらも、そうした」）'], ['me', '', '（沖に、年に八回の船の灯が見えた。……あしたの朝、エミリーは、あれに乗る）'], ['insight', '', '出ていくのも、帰ってくるのも、自分で決めた道だった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 199 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10898,7 +11002,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 198 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 200 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
