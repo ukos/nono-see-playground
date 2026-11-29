@@ -1,7 +1,7 @@
 == 国: ケララナ（水路の村）
 〔164番目の国／広さ 5 画面／朝／遠景 mangrove_noon〕
 〔天候：晴れ 60%、小雨 30%、強風 10%〕
-〔建物：sea_stilt、thatched_farm／小物：palm、reeds、palm、pier、canoe、palm〕
+〔建物：sea_stilt、thatched_farm／小物：palm、reeds、palm、pier、duck_line、vallam、palm〕
 〔住人（西から）：アニル @1000、舟こぎのラクシュミ @2100、アヒル飼いのヴァルギース @3150〕
 
 〔行き〕
