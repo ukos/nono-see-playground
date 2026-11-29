@@ -1,7 +1,7 @@
 == 国: スーダナ（ふたつの川の町）
 〔156番目の国／広さ 5 画面／昼／遠景 savanna_morning〕
 〔天候：晴れ 90%、強風 10%〕
-〔建物：mideast_white、adobe、house_small／小物：palm、clay_oven、palm、reeds、canoe、reeds2〕
+〔建物：mideast_white、adobe、house_small／小物：palm、twin_pots、palm、reeds、felucca、reeds2〕
 〔住人（西から）：ナフィーサ @1000、ハブーバ（花嫁のばあちゃん） @2050、渡し守のオスマン @3300〕
 
 〔行き〕

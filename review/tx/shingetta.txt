@@ -1,7 +1,7 @@
 == 国: シンゲティナ（砂の図書館の町）
 〔155番目の国／広さ 5 画面／朝／遠景 mesa_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：adobe、caravan_wall、adobe／小物：sand_dune、palm、iso_adobe、salt_pile、stone_well〕
+〔建物：adobe、caravan_wall、stone_library／小物：sand_dune、palm、iso_adobe、salt_pile、manuscript_shelf、stone_well〕
 〔住人（西から）：シディ @950、ラッラ @2050、図書館守のマフムード @3050〕
 
 〔行き〕
@@ -42,7 +42,7 @@ nono: （ひらいた本のあいだから、まだ、砂がさらさら落ち�
 
 〔帰り〕
 -- （古い本棚） @3900
-nono: （夕方の井戸。ふたりの子どもが、本をかかえて、水をくんでいる）
+nono: （夕方の本棚。砂がはかれて、ひらいた本が二冊ならんでいる。……余白に、まだかわかない新しい字）
 
 -- 図書館守のマフムード @3050
 図書館守のマフムード: シディが、本を読んで聞かせてくれる。……わしの目のかわりだ。

@@ -8576,8 +8576,8 @@
   C.push({
     id: 'shingetta', shape: '砂をはく図書館', name: 'シンゲティナ', sub: '砂の図書館の町', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'oasis_night', timeBack: 'dusk', map: [20.5, -12.4],
     hill: '#a07850', ground: ['#d8b888', '#b89868', '#e8c898'], tint: 'rgba(255,235,200,.07)', bscale: 1.0,
-    props: [['sand_dune', 400, 120], ['palm', 1400, 300], ['iso_adobe', 2450, 120], ['salt_pile', 3300, 50], ['stone_well', 4300, 90]],
-    buildings: [['adobe', 800, 0.8], ['caravan_wall', 1850, 0.7], ['adobe', 3750, 0.85]],
+    props: [['sand_dune', 400, 120], ['palm', 1400, 300], ['iso_adobe', 2450, 120], ['salt_pile', 3300, 50], ['manuscript_shelf', 3960, 130, null, 1], ['stone_well', 4350, 90]],
+    buildings: [['adobe', 800, 0.8], ['caravan_wall', 1850, 0.7], ['stone_library', 3700, 0.75]],
     npcs: [
       { id: 'sidi', name: 'シディ', actor: 'boyscholar', x: 950, face: 1 },
       { id: 'lallamr', name: 'ラッラ', actor: 'braidgirl', x: 2050, face: -1 },
@@ -8616,7 +8616,7 @@
       },
       oldbooks(S) {
         const f = S.f;
-        if (S.back && f.mr_done) return [['me', '', '（夕方の井戸。ふたりの子どもが、本をかかえて、水をくんでいる）']];
+        if (S.back && f.mr_done) return [['me', '', '（夕方の本棚。砂がはかれて、ひらいた本が二冊ならんでいる。……余白に、まだかわかない新しい字）']];
         if (S.back) return [['me', '', '（本棚の前に、ふたのあいた木の箱が、いくつもならんでいる）']];
         if (f.mr_done) return [['me', '', '（ひらいた本のあいだから、まだ、砂がさらさら落ちてくる）']];
         if (!(f.mr_si && f.mr_la && f.mr_ma)) return [['me', '', '（土の家の奥に、古い本がぎっしりならんでいる。どれも、砂をかぶっている）']];
@@ -8630,7 +8630,7 @@
   C.push({
     id: 'sudana', shape: 'ならんで流れる川', name: 'スーダナ', sub: 'ふたつの川の町', time: 'noon', screens: 5, far: 'savanna_morning', farBack: 'river_bridge_night', timeBack: 'dusk', map: [15.6, 32.5],
     hill: '#8a7858', ground: ['#c8b088', '#a89068', '#d8c098'], tint: 'rgba(255,240,210,.06)', bscale: 1.0,
-    props: [['palm', 400, 300], ['clay_oven', 1250, 80], ['palm', 2350, 310], ['reeds', 3500, 80], ['canoe', 3900, 60], ['reeds2', 4400, 80]],
+    props: [['palm', 400, 300], ['twin_pots', 1250, 80], ['palm', 2350, 310], ['reeds', 3500, 80], ['felucca', 3900, 220], ['reeds2', 4400, 80]],
     buildings: [['mideast_white', 800, 0.8], ['adobe', 1850, 0.8], ['house_small', 2850, 0.8]],
     npcs: [
       { id: 'nafisa', name: 'ナフィーサ', actor: 'schoolgirl', x: 1000, face: 1 },
