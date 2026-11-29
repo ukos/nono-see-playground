@@ -1,7 +1,7 @@
 == 国: ブギサナ（浜で船をつくる村）
 〔168番目の国／広さ 5 画面／夕暮れ／遠景 sea_dusk〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：sea_stilt、stilt_house／小物：palm、ship_rope、palm、ship_barrels、ship_boat、palm〕
+〔建物：sea_stilt、stilt_house／小物：palm、ship_rope、palm、ship_barrels、rope_sand、pinisi_beach、pinisi_float、palm〕
 〔住人（西から）：イルハム @1000、船大工のバソ @2100、シッティ（バソのおかみさん） @3150〕
 
 〔行き〕

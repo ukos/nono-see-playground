@@ -1,7 +1,7 @@
 == 国: カトマンズナ（仏の目の町）
 〔167番目の国／広さ 5 画面／朝／遠景 mountains〕
 〔天候：晴れ 70%、霧 20%、強風 10%〕
-〔建物：white_plinth_house、cn_house、ladakh_house／小物：prayer_flags、stool、prayer_flags、lantern_pole、temple_gold〕
+〔建物：white_plinth_house、cn_house、ladakh_house／小物：prayer_flags、stool、prayer_flags、lantern_pole、prayer_wheels、boudha_stupa〕
 〔住人（西から）：テンジン @1000、ドルカルばあちゃん @2100、もと荷運びのペンバ @3150〕
 
 〔行き〕
