@@ -1,7 +1,7 @@
 == 国: パナマナ（船が山をこえる町）
 〔181番目の国／広さ 5 画面／朝／遠景 rainforest_noon〕
 〔天候：晴れ 60%、小雨 40%〕
-〔建物：mx_house、city_building／小物：big_tree1、signboard、palm、stool、big_forest_tree〕
+〔建物：mx_house、city_building／小物：big_tree1、stop_flag、canal_lock_ship、stool、sloth_crawl、big_forest_tree、sloth_hang〕
 〔住人（西から）：道の番のティト @1000、水先案内人のマリソル @2100、エウセビオじいさん @3150〕
 
 〔行き〕

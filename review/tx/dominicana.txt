@@ -1,7 +1,7 @@
 == 国: ドミニカナ（煮えたつ湖の山）
 〔179番目の国／広さ 5 画面／朝／遠景 rainforest_noon〕
 〔天候：晴れ 50%、小雨 40%、霧 10%〕
-〔建物：treehouse、house_small／小物：big_tree1、bush、big_forest_tree、signboard、rock_moss、onsen_pool〕
+〔建物：treehouse、house_small／小物：big_tree1、bush、big_forest_tree、trail_signpost、rock_moss、boiling_lake〕
 〔住人（西から）：ジェイス @1000、案内人のベンジャミン @2100、ローナばあちゃん @3150〕
 
 〔行き〕

@@ -1,7 +1,7 @@
 == 国: ギアナナ（ロケットの見える川）
 〔180番目の国／広さ 5 画面／夕暮れ／遠景 mangrove_noon〕
 〔天候：晴れ 70%、小雨 30%〕
-〔建物：stilt_house、thatched_farm／小物：palm、canoe、big_tree2、stump、pier、canoe、palm〕
+〔建物：stilt_house、thatched_farm／小物：palm、canoe、big_tree2、stump、pier、pirogue、rocket_tower、rocket_rise〕
 〔住人（西から）：ナディア @1000、舟大工のアボニじいちゃん @2100、クレール（ナディアの母） @3150〕
 
 〔行き〕

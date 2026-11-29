@@ -1,7 +1,7 @@
 == 国: バルバドナ（家が引っ越す島）
 〔182番目の国／広さ 5 画面／朝／遠景 sea_morning〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：house_small、mx_house、house_small／小物：palm、wall_flowers、palm、stone_wall_low、palm〕
+〔建物：house_small、mx_house／小物：palm、wall_flowers、palm、stone_wall_low、chattel_house、empty_foundation、palm〕
 〔住人（西から）：キーシャ @1000、クライドじいさん @2100、パールおばさん @3150〕
 
 〔行き〕
