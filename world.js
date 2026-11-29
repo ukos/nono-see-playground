@@ -9981,7 +9981,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 181 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 181 ナマケモノのわたる道（ゆっくりの道に、話がたまる）
+  C.push({
+    id: 'panamana', shape: 'ナマケモノのわたる道', name: 'パナマナ', sub: '船が山をこえる町', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'harbor_morning', timeBack: 'dusk', map: [9.1, -79.7],
+    hill: '#2a5a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(230,245,225,.06)', bscale: 1.0,
+    props: [['big_tree1', 400, 300], ['signboard', 1350, 80], ['palm', 2350, 300], ['stool', 3300, 40], ['big_forest_tree', 4250, 330]],
+    buildings: [['mx_house', 800, 0.8], ['city_building', 1850, 0.8]],
+    npcs: [
+      { id: 'titopa', name: '道の番のティト', actor: 'boy_kite', x: 1000, face: 1 },
+      { id: 'marisol', name: '水先案内人のマリソル', actor: 'postwoman', x: 2100, face: -1 },
+      { id: 'eusebio', name: 'エウセビオじいさん', actor: 'ranchhand', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'slothroad', name: '運河ぞいの道', x: 3950, verb: 'まつ' }],
+    weather: { clear: 6, drizzle: 4 },
+    animals: [['crow', 1500], ['dog_brown', 2700]],
+    talk: {
+      titopa(S) {
+        const f = S.f;
+        if (S.back && f.pnm_done) return [['npc', 'normal', 'あのナマケモノ、こんどは、子どもをおんぶして、わたってたよ。']];
+        if (S.back) return [['npc', 'normal', '……トラックが、来ちゃった。']];
+        if (f.pnm_done) return [['npc', 'normal', 'わたりきった！ トラックの前に、まにあった！']];
+        if (f.pnm_ti) return [['npc', 'normal', 'お昼のトラックまでに、わたりきらないと。']];
+        f.pnm_ti = true;
+        return [['npc', 'normal', 'ティト！ 道の番だよ。ナマケモノが道をわたるときは、ぼくが旗で、車をとめるんだ。'], ['npc', 'normal', 'いま、一ぴき、わたりはじめた。……向こうの木まで、一時間はかかる。'], ['npc', 'normal', 'お昼になると、大きなトラックが来るんだ。それまでに、わたりきらないと。']];
+      },
+      marisol(S) {
+        const f = S.f;
+        if (S.back && f.pnm_done) return [['npc', 'normal', '仕事の前に、ときどき、エウセビオさんの話を聞きに来るの。……少し、早く家を出てね。']];
+        if (S.back) return [['npc', 'normal', 'いそがしいの。またね。']];
+        if (f.pnm_done) return [['npc', 'normal', '……遅刻よ。でも、船は待っててくれた。三日の山道の話、つづきを、また聞かせてほしいわ。']];
+        if (f.pnm_ma) return [['npc', 'normal', 'ナマケモノのせいで、道がふさがってるのよ！']];
+        f.pnm_ma = true;
+        return [['npc', 'normal', 'マリソル。運河の水先案内人よ。大きな船を、海から海まで、山をこえて八時間で通すの。'], ['npc', 'normal', 'これから仕事なのに……ナマケモノのせいで、道がふさがってるのよ！'], ['npc', 'normal', '旅の人、歩いてるの？ 船なら、八時間よ。どうして、わざわざ歩くの？'], ['me', '', '（……三度目の問い。まだ、うまく言えない）']];
+      },
+      eusebio(S) {
+        const f = S.f;
+        if (S.back && f.pnm_done) return [['npc', 'normal', '水先案内人に、むかしの山道の地図を描いてやった。……船からは、見えん道だがな。']];
+        if (S.back) return [['npc', 'normal', 'だれも、話を聞いてくれんよ。']];
+        if (f.pnm_done) return [['npc', 'normal', '一時間も、話を聞いてもらったのは、何年ぶりかね。']];
+        if (f.pnm_eu) return [['npc', 'normal', 'ナマケモノがわたるあいだくらい、ひまだろう。']];
+        f.pnm_eu = true;
+        return [['npc', 'normal', 'エウセビオだ。わしは若いころ、運河ができる前の山道を、ラバと三日かけて、手紙を運んだ。'], ['npc', 'normal', '……いまは、だれも、そんな話は聞きたがらんがね。'], ['npc', 'normal', 'ナマケモノがわたるあいだくらい、ひまだろう。……聞くかい。']];
+      },
+      slothroad(S) {
+        const f = S.f;
+        if (S.back && f.pnm_done) return [['me', '', '（夕方の運河ぞいの道。道ばたに、ベンチがひとつ、新しく置かれている）']];
+        if (S.back) return [['me', '', '（夕方の運河ぞいの道。大きな船が、山の上の水路を、ゆっくり通っていく）']];
+        if (f.pnm_done) return [['me', '', '（向こうの木の上で、ナマケモノが、もう眠っている）']];
+        if (!(f.pnm_ti && f.pnm_ma && f.pnm_eu)) return [['me', '', '（運河ぞいの道のまん中を、毛のかたまりのようなものが、ゆっくり動いている）']];
+        f.pnm_done = true;
+        return [['me', '', '（ナマケモノが、道のまん中で、ゆっくり、ゆっくり、腕をのばす。ティトが、旗で車をとめる）'], ['me', '', '（一時間。そのあいだに、船が三そう、山をこえていった。道ばたで、マリソルとならんで、エウセビオの三日の山道の話を聞いた）'], ['me', '', '（ナマケモノが、向こうの木にたどりつく。マリソルが言った。「八時間で通ってたら、この話は、聞けなかったわね」）'], ['insight', '', '速く通る船のそばで、ゆっくりの道に、話がたまっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 182 家が引っ越す島（家ごと動いても、窓は朝日のほうを向く）
+  C.push({
+    id: 'barbadona', shape: '家が引っ越す島', name: 'バルバドナ', sub: '家が引っ越す島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [13.1, -59.6],
+    hill: '#3a6a48', ground: ['#b8b090', '#989070', '#c8c0a0'], tint: 'rgba(255,240,220,.06)', bscale: 1.0,
+    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stone_wall_low', 3300, 60], ['palm', 4550, 310]],
+    buildings: [['house_small', 800, 0.75], ['mx_house', 1850, 0.75], ['house_small', 3900, 0.8]],
+    npcs: [
+      { id: 'keishabb', name: 'キーシャ', actor: 'kg_girl', x: 1000, face: 1 },
+      { id: 'clyde', name: 'クライドじいさん', actor: 'in_elder', x: 2100, face: -1 },
+      { id: 'pearlbb', name: 'パールおばさん', actor: 'wa_woman', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'housemove', name: '家の引っ越し', x: 3950, verb: 'もちあげる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['hen', 1500], ['dog_spot', 2600]],
+    talk: {
+      keishabb(S) {
+        const f = S.f;
+        if (S.back && f.brb_done) return [['npc', 'normal', '毎朝、窓のすきまの海に、おはようって言ってるの。']];
+        if (S.back) return [['npc', 'normal', '……海が見えない家なんて、いや。']];
+        if (f.brb_done) return [['npc', 'normal', '海、見えた！ ちょっとだけど！']];
+        if (f.brb_ke) return [['npc', 'normal', 'わたし、この窓から見る海が、好きなのに。']];
+        f.brb_ke = true;
+        return [['npc', 'normal', 'キーシャ！ きょう、うちの家が引っ越すの。家ごと！'], ['npc', 'normal', 'うちは木の家で、石の台の上に、のってるだけ。だから、みんなで持ちあげて、運ぶの。'], ['npc', 'normal', 'でも、新しい場所は、海が見えないの。……わたし、この窓から見る海が、好きなのに。'], ['npc', 'normal', '旅の人の家は、どこにあるの？'], ['me', '', '（……ぼくの家は、花野の村にある。動かない家だ）']];
+      },
+      clyde(S) {
+        const f = S.f;
+        if (S.back && f.brb_done) return [['npc', 'normal', '新しい場所の朝日も、同じ朝日だった。']];
+        if (S.back) return [['npc', 'normal', '家の向きが、まだ、決まらん。']];
+        if (f.brb_done) return [['npc', 'normal', '東向きに、置けた。……あしたの朝が、たのしみだ。']];
+        if (f.brb_cl) return [['npc', 'normal', '窓は、いつも、東向きに置いてきた。']];
+        f.brb_cl = true;
+        return [['npc', 'normal', 'クライドだ。この家は、わしの親父が建てた。……引っ越しは、これで四回目だ。'], ['npc', 'normal', '家は動いても、窓は、いつも東向きに置いてきた。朝日が入るように。'], ['npc', 'normal', '……新しい場所は、細長くてな。東向きに置けるかどうか、わからんのだ。']];
+      },
+      pearlbb(S) {
+        const f = S.f;
+        if (S.back && f.brb_done) return [['npc', 'normal', 'つぎは、となりの家の引っ越し。……旅の人、帰り道でも、肩を貸してくれる？']];
+        if (S.back) return [['npc', 'normal', '引っ越しは、のびのびよ。']];
+        if (f.brb_done) return [['npc', 'normal', '旅の人の肩、なかなか、しっかりしてたわよ。']];
+        if (f.brb_pe) return [['npc', 'normal', '肩を貸してちょうだい。……ひとり、足りないの。']];
+        f.brb_pe = true;
+        return [['npc', 'normal', 'パールおばさんよ。引っ越しの日は、近所じゅうで、家を持ちあげるの。'], ['npc', 'normal', 'キーシャは、海が見えなくなるってすねてるし、クライドさんは、窓の向きばっかり気にしてる。'], ['npc', 'normal', '旅の人、肩を貸してちょうだい。……ひとり、足りないの。']];
+      },
+      housemove(S) {
+        const f = S.f;
+        if (S.back && f.brb_done) return [['me', '', '（夕方、もとの家のあと。石の台だけが、四角くのこっている）']];
+        if (S.back) return [['me', '', '（夕方の木の家。石の台の上に、まだ、のっている）']];
+        if (f.brb_done) return [['me', '', '（肩が、少し痛い）']];
+        if (!(f.brb_ke && f.brb_cl && f.brb_pe)) return [['me', '', '（石の台の上に、小さな木の家がのっている）']];
+        f.brb_done = true;
+        return [['me', '', '（近所の人たちと、木の家の下に肩を入れて運ぶ。新しい場所で、クライドじいさんが、向きを何度も直させる）'], ['me', '', '（「東だ。朝日のほうだ」……窓を東に向けて、家がそっと、台の上におろされる）'], ['me', '', '（キーシャが窓から外を見て、声をあげる。家と家のすきまの、ずっと向こうに、細く、青い海が見えた）'], ['insight', '', '家ごと動いても、窓は、いつもの朝日のほうを向いていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 183 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10026,7 +10134,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 182 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 184 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
