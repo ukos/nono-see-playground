@@ -8900,8 +8900,8 @@
   C.push({
     id: 'ladakia', shape: '高い峠の病', name: 'ラダキア', sub: '高い峠の村', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 77.6],
     hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(230,240,255,.07)', bscale: 1.0,
-    props: [['prayer_flags', 450, 160], ['rock2', 1400, 90], ['cairn_built', 2400, 100], ['prayer_flags', 3300, 160], ['rock', 4500, 70]],
-    buildings: [['pk_mountain', 800, 0.8], ['white_plinth_house', 1850, 0.6], ['pk_mountain', 3800, 0.85]],
+    props: [['prayer_flags', 450, 160], ['rock2', 1400, 90], ['chorten', 2450, 130], ['prayer_flags', 3300, 160], ['apricot_tray', 3830, 40, null, 175], ['rock', 4500, 70]],
+    buildings: [['ladakh_house', 800, 0.55], ['white_plinth_house', 1850, 0.6], ['ladakh_house', 3800, 0.6]],
     npcs: [
       { id: 'tashild', name: 'タシ', actor: 'backpacker', x: 1000, face: 1 },
       { id: 'dolma', name: 'ドルマ（タシの妹）', actor: 'farmgirl', x: 2100, face: -1 },
@@ -8955,8 +8955,8 @@
     id: 'hongkona', shape: '嵐の夜の店', name: 'ホンコナ', sub: '雨の坂の町', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'harbor_morning', timeBack: 'morning', map: [22.3, 114.2],
     hill: '#3a3a48', ground: ['#686870', '#484850', '#787880'], tint: 'rgba(200,220,255,.07)', bscale: 1.0,
     weatherBack: { clear: 9, wind: 1 },
-    props: [['lantern_pole', 400, 220], ['signboard', 1350, 90], ['stool', 2300, 40], ['lantern_pole', 3300, 220], ['tea_table', 4050, 60, null, 1], ['lantern_pole', 4600, 220]],
-    buildings: [['cn_tower', 750, 0.85], ['city_building', 1800, 0.9], ['cn_teahouse', 3850, 0.85]],
+    props: [['lantern_pole', 400, 220], ['signboard', 1350, 90], ['stool', 2300, 40], ['lantern_pole', 3300, 220], ['tea_table', 3700, 60, null, 1], ['neon_on', 3975, 200, (f, back) => !back, 170], ['neon_off', 3975, 200, (f, back) => back && !f.hk_done, 170], ['lantern_pole', 4600, 220]],
+    buildings: [['cn_tower', 750, 0.85], ['hk_tenement', 1800, 0.7], ['hk_tenement', 3850, 0.75]],
     npcs: [
       { id: 'kayan', name: '配達のカーヤン', actor: 'courier', x: 1000, face: 1 },
       { id: 'mrsleung', name: '店の梁さん', actor: 'qipao', x: 2100, face: -1 },
