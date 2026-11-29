@@ -9877,7 +9877,7 @@
   C.push({
     id: 'dominicana', shape: '煮えたつ湖への道', name: 'ドミニカナ', sub: '煮えたつ湖の山', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'mountains', timeBack: 'dusk', map: [15.3, -61.3],
     hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(220,240,225,.07)', bscale: 1.0,
-    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['big_forest_tree', 2350, 330], ['signboard', 3300, 80], ['rock_moss', 3700, 90], ['onsen_pool', 4200, 70]],
+    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['big_forest_tree', 2350, 330], ['trail_signpost', 3300, 110], ['rock_moss', 3650, 90], ['boiling_lake', 4200, 150]],
     buildings: [['treehouse', 800, 0.7], ['house_small', 1850, 0.75]],
     npcs: [
       { id: 'jace', name: 'ジェイス', actor: 'herdboy', x: 1000, face: 1 },
@@ -9931,7 +9931,7 @@
   C.push({
     id: 'guianana', shape: '行くだけの火', name: 'ギアナナ', sub: 'ロケットの見える川', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.2, -52.8],
     hill: '#2a4a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(255,225,200,.07)', bscale: 1.0,
-    props: [['palm', 400, 300], ['canoe', 1350, 50], ['big_tree2', 2350, 320], ['stump', 3300, 50], ['pier', 3700, 70], ['canoe', 4000, 50], ['palm', 4600, 300]],
+    props: [['palm', 400, 300], ['canoe', 1350, 50], ['big_tree2', 2350, 320], ['stump', 3300, 50], ['pier', 3700, 70], ['pirogue', 4000, 60], ['rocket_tower', 4550, 230, (f, back) => back || !f.gyn_done], ['rocket_rise', 4500, 220, (f, back) => !back && f.gyn_done, 160]],
     buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
     npcs: [
       { id: 'nadia', name: 'ナディア', actor: 'tribekid', x: 1000, face: 1 },
@@ -9985,7 +9985,7 @@
   C.push({
     id: 'panamana', shape: 'ナマケモノのわたる道', name: 'パナマナ', sub: '船が山をこえる町', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'harbor_morning', timeBack: 'dusk', map: [9.1, -79.7],
     hill: '#2a5a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(230,245,225,.06)', bscale: 1.0,
-    props: [['big_tree1', 400, 300], ['signboard', 1350, 80], ['palm', 2350, 300], ['stool', 3300, 40], ['big_forest_tree', 4250, 330]],
+    props: [['big_tree1', 400, 300], ['stop_flag', 1130, 60], ['canal_lock_ship', 2700, 150], ['stool', 3300, 40], ['sloth_crawl', 3960, 38, (f) => !f.pnm_done], ['big_forest_tree', 4300, 330], ['sloth_hang', 4230, 70, (f) => f.pnm_done, 190]],
     buildings: [['mx_house', 800, 0.8], ['city_building', 1850, 0.8]],
     npcs: [
       { id: 'titopa', name: '道の番のティト', actor: 'boy_kite', x: 1000, face: 1 },
@@ -10039,8 +10039,8 @@
   C.push({
     id: 'barbadona', shape: '家が引っ越す島', name: 'バルバドナ', sub: '家が引っ越す島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [13.1, -59.6],
     hill: '#3a6a48', ground: ['#b8b090', '#989070', '#c8c0a0'], tint: 'rgba(255,240,220,.06)', bscale: 1.0,
-    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stone_wall_low', 3300, 60], ['palm', 4550, 310]],
-    buildings: [['house_small', 800, 0.75], ['mx_house', 1850, 0.75], ['house_small', 3900, 0.8]],
+    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stone_wall_low', 3300, 60], ['chattel_house', 4000, 170, (f, back) => !(back && f.brb_done)], ['empty_foundation', 4000, 30, (f, back) => back && f.brb_done], ['palm', 4550, 310]],
+    buildings: [['house_small', 800, 0.75], ['mx_house', 1850, 0.75]],
     npcs: [
       { id: 'keishabb', name: 'キーシャ', actor: 'kg_girl', x: 1000, face: 1 },
       { id: 'clyde', name: 'クライドじいさん', actor: 'in_elder', x: 2100, face: -1 },
