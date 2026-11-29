@@ -10089,7 +10089,116 @@
     }
   });
 
-// ---------------------------------------------------------------- 183 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 183 足でできる道（だれかが歩いたあとに、つぎの人の道）
+  C.push({
+    id: 'belizena', shape: '足でできる道', name: 'ベリーズナ', sub: '足でできた道の村', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'firefly_forest_night', timeBack: 'dusk', map: [17.2, -88.7],
+    hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(225,245,225,.07)', bscale: 1.0,
+    props: [['big_tree1', 400, 300], ['bush', 1300, 70], ['big_tree2', 2300, 320], ['bush_berry', 3300, 80], ['bush', 3700, 90], ['big_forest_tree', 4350, 330]],
+    buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
+    npcs: [
+      { id: 'marlon', name: 'マーロン', actor: 'leafkid', x: 1000, face: 1 },
+      { id: 'missana', name: 'アナばあちゃん', actor: 'fisher_granny', x: 2100, face: -1 },
+      { id: 'mrpop', name: 'ポップさん', actor: 'hunter', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'footpath', name: '森の中の学校道', x: 3950, verb: 'あるく' }],
+    weather: { clear: 5, drizzle: 4, fog: 1 },
+    animals: [['crow', 1500], ['hen', 2600]],
+    talk: {
+      marlon(S) {
+        const f = S.f;
+        if (S.back && f.blz_done) return [['npc', 'normal', '毎朝、ぼくが先に歩いてる。……うしろから、ちびたちが、ついてくるんだ。']];
+        if (S.back) return [['npc', 'normal', '……学校、まだ、行けてない。']];
+        if (f.blz_done) return [['npc', 'normal', 'ついた！ ……ふりむいたら、ちゃんと、道になってた。']];
+        if (f.blz_ma) return [['npc', 'normal', 'あした、学校がはじまるのに。']];
+        f.blz_ma = true;
+        return [['npc', 'normal', 'マーロン。森の向こうの学校まで、子どもの足でできた道があるんだ。'], ['npc', 'normal', 'でも、雨の季節のあいだに、草とつるで、道がすっかり消えちゃった。あした、学校がはじまるのに。'], ['npc', 'normal', 'その年に、いちばん最初に歩いた子が、道をつくるきまり。……ことしは、ぼくの番。でも、ひとりじゃ、こわい。'], ['me', '', '（……ぼくが歩いた道を、だれかが、歩くことがあるだろうか）']];
+      },
+      missana(S) {
+        const f = S.f;
+        if (S.back && f.blz_done) return [['npc', 'normal', 'マーロンのうしろを、ちいさい子たちが、一列で歩いていくのよ。……かもの親子みたいに。']];
+        if (S.back) return [['npc', 'normal', '道は、草の下にねむってるのよ。']];
+        if (f.blz_done) return [['npc', 'normal', 'ふむと、思い出すのよ。道は。']];
+        if (f.blz_an) return [['npc', 'normal', '道は、消えたんじゃない。草の下に、ねむってるの。']];
+        f.blz_an = true;
+        return [['npc', 'normal', 'アナよ。わたしも子どものころ、あの道を歩いて学校に行ったの。'], ['npc', 'normal', '道は、消えたんじゃない。草の下に、ねむってるの。……だれかが、ふんで起こしてやれば、思い出すのよ。'], ['npc', 'normal', 'でも、マーロンは、こわがりでね。……わたしの足は、もう、森の中は無理なの。']];
+      },
+      mrpop(S) {
+        const f = S.f;
+        if (S.back && f.blz_done) return [['npc', 'normal', '刃は、しまっといた。……あの道は、足が、毎日、切ってくれとる。']];
+        if (S.back) return [['npc', 'normal', '……刃で、切っちまおうか。']];
+        if (f.blz_done) return [['npc', 'normal', 'な。足でできた道は、刃でつくった道より、ながもちする。']];
+        if (f.blz_po) return [['npc', 'normal', '刃で切った道は、すぐ消える。']];
+        f.blz_po = true;
+        return [['npc', 'normal', 'ポップだ。森の木を切って、くらしとる。……刃で切れば、学校道なんて、一時間だ。'], ['npc', 'normal', 'でもな、刃で切った道は、すぐ消える。足でふんでできた道は、ふまれるたびに、かたくなる。'], ['npc', 'normal', 'だから、わしは切らん。……マーロンが、自分の足で行かんとな。']];
+      },
+      footpath(S) {
+        const f = S.f;
+        if (S.back && f.blz_done) return [['me', '', '（夕方の森。草のあいだに、子どもの足の幅の道が、くっきり続いている）']];
+        if (S.back) return [['me', '', '（夕方の森。どこが道だったのか、わからない）']];
+        if (f.blz_done) return [['me', '', '（ふりかえると、草がたおれて、細い道ができている）']];
+        if (!(f.blz_ma && f.blz_an && f.blz_po)) return [['me', '', '（森の入り口。草とつるが、すきまなくしげっている）']];
+        f.blz_done = true;
+        return [['me', '', '（マーロンとならんで、草の中へふみこむ。足もとをさぐると、草の下に、かたい土の筋があった）'], ['me', '', '（「あった！ 道だ！」……マーロンが、どんどん先に行く。ぼくは、うしろで、つるをよける）'], ['me', '', '（学校の屋根が見えた。ふりかえると、草がたおれて、二人ぶんの道ができていた）'], ['insight', '', 'だれかが歩いたあとに、つぎの人の道ができていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 184 魚のふる朝（聞いた話は、歩いて行った朝、目の前ではねていた）
+  C.push({
+    id: 'hondurana', shape: '魚のふる朝', name: 'ホンジュラナ', sub: '魚のふる町', time: 'morning', screens: 5, far: 'valley', farBack: 'mountains', timeBack: 'dusk', map: [15.1, -87.1],
+    hill: '#3a6a48', ground: ['#7a8a58', '#5a6a40', '#8a9a68'], tint: 'rgba(220,235,245,.08)', bscale: 1.0,
+    weatherBack: { clear: 8, wind: 2 },
+    props: [['tree_green', 400, 260], ['bucket', 1350, 40], ['tree_green', 2300, 270], ['bucket2', 3300, 40], ['haystack', 4400, 120]],
+    buildings: [['mx_house', 800, 0.8], ['mx_church', 1850, 0.7]],
+    npcs: [
+      { id: 'nelson', name: 'ネルソン', actor: 'boy_cap', x: 1000, face: 1 },
+      { id: 'tina', name: 'ティナばあちゃん', actor: 'latin_granny', x: 2100, face: -1 },
+      { id: 'juliohn', name: 'ラジオのフリオ', actor: 'reporter', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'fishfield', name: '雨あがりの野原', x: 3950, verb: 'ひろう' }],
+    weather: { drizzle: 7, wind: 3 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      nelson(S) {
+        const f = S.f;
+        if (S.back && f.hnd_done) return [['npc', 'normal', 'ことしは、ぼく、ねぼうしなかった！ ……来年も、目覚まし、三つかける。']];
+        if (S.back) return [['npc', 'normal', '……また、ねぼうした。']];
+        if (f.hnd_done) return [['npc', 'normal', 'ほんとに、ふってた！ ……魚、ぼくの靴にまで、入ってた！']];
+        if (f.hnd_ne) return [['npc', 'normal', '鳥と、お日さまより先に、行かないと。']];
+        f.hnd_ne = true;
+        return [['npc', 'normal', 'ネルソン！ ゆうべの大雨、聞いた？ 大雨のつぎの朝、この町の野原には、魚がふるんだ！'], ['npc', 'normal', 'でも、ぼく、毎年ねぼうして、見たことないんだ。行くと、もう鳥が食べちゃってる。'], ['npc', 'normal', 'お日さまが高くなったら、魚はかわいちゃう。……きょうは、起きられた。いまから行く！']];
+      },
+      tina(S) {
+        const f = S.f;
+        if (S.back && f.hnd_done) return [['npc', 'normal', 'ネルソンが、バケツを三つも運んでくれたの。……ことしのスープは、あの子の魚よ。']];
+        if (S.back) return [['npc', 'normal', '……ことしは、スープ、作れなかったねえ。']];
+        if (f.hnd_done) return [['npc', 'normal', 'さあ、村じゅうのスープを炊くよ。……旅の人も、食べていきな。']];
+        if (f.hnd_ti) return [['npc', 'normal', '魚をひろう手が、足りないのよ。']];
+        f.hnd_ti = true;
+        return [['npc', 'normal', 'ティナだよ。魚のふった朝は、ひろった魚で、村じゅうにスープを炊くの。五十年。'], ['npc', 'normal', 'でも、わたしのひざじゃ、もう、野原をかがんで歩けない。魚をひろう手が、足りないのよ。'], ['npc', 'normal', '旅の人。……信じなくていいから、バケツだけ、持っていってちょうだい。']];
+      },
+      juliohn(S) {
+        const f = S.f;
+        if (S.back && f.hnd_done) return [['npc', 'normal', '町のラジオで話したら、だれも信じなかった。……だから、来年は、みんなを連れてくる。']];
+        if (S.back) return [['npc', 'normal', '……話だけでも、番組になるさ。']];
+        if (f.hnd_done) return [['npc', 'normal', '……マイクで話すのと、ぜんぜん、ちがうな。足が、ぬれてる。']];
+        if (f.hnd_ju) return [['npc', 'normal', '話だけなら、ラジオで聞けるのに。']];
+        f.hnd_ju = true;
+        return [['npc', 'normal', '首都のラジオのフリオだ。「魚のふる町」の番組を作りに、車で来た。……正直、信じちゃいない。'], ['npc', 'normal', '旅の人、歩いて来たのか？ 話だけなら、ラジオで聞けるのに。なんで、わざわざ。'], ['me', '', '（……聞いた話は、自分の足で確かめるまで、半分だけ。オランジェで、そう教わった）']];
+      },
+      fishfield(S) {
+        const f = S.f;
+        if (S.back && f.hnd_done) return [['me', '', '（夕方の野原。ぬかるみに、小さな足あとと、長靴の足あとが、たくさん残っている）']];
+        if (S.back) return [['me', '', '（夕方の野原。鳥が、何かをついばんでいる）']];
+        if (f.hnd_done) return [['me', '', '（手が、魚のにおいになっている）']];
+        if (!(f.hnd_ne && f.hnd_ti && f.hnd_ju)) return [['me', '', '（雨あがりの野原。草が、ぬれて光っている）']];
+        f.hnd_done = true;
+        return [['me', '', '（夜明け。雨あがりの野原に、銀色の小さな魚が、あちこちで、ぴちぴちはねている）'], ['me', '', '（ネルソンが、さけぶ。「ほんとに、ふってた！」……フリオが、マイクを落としそうになる）'], ['me', '', '（みんなで魚をバケツに集める。ティナばあちゃんのところへ運ぶと、もう、なべに火が入っていた）'], ['insight', '', '聞いた話は、歩いて行った朝、目の前で、はねていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 185 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10134,7 +10243,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 184 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 186 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
