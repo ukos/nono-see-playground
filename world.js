@@ -8132,7 +8132,123 @@
     }
   });
 
-// ---------------------------------------------------------------- 147 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 147 クジラの見張り小屋（追った目は、いま見守る目になっていた）
+  C.push({
+    id: 'azorena', shape: 'クジラの見張り小屋', name: 'アソレナ', sub: 'クジラの見張りの島', time: 'morning', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [38.5, -28.4],
+    hill: '#4a6a58', ground: ['#7a8a68', '#5a6a48', '#8a9a78'], tint: 'rgba(235,245,250,.05)', bscale: 1.0,
+    props: [['stone_wall_low', 400, 80], ['tree_green', 1400, 260], ['stone_wall_low', 2300, 80], ['rock_moss', 3300, 100], ['rock2', 4450, 100]],
+    buildings: [['med_white', 750, 0.85], ['sea_twostory', 1750, 0.8], ['sea_shop', 2800, 0.8], ['elder_house', 3950, 0.6]],
+    npcs: [
+      { id: 'luish', name: 'ルイシュ', actor: 'swimboy', x: 950, face: 1 },
+      { id: 'isabel', name: '骨彫りのイザベル', actor: 'granny_apron', x: 2000, face: -1 },
+      { id: 'joaoao', name: '見物の舟の船長ジョアン', actor: 'sailor_boy', x: 3050, face: -1 },
+      { id: 'manuelao', name: '見張りのマヌエルじいさん', actor: 'oldsmith', x: 3750, face: 1, when: (f, back) => back && f.ao_done }
+    ],
+    places: [{ id: 'vigia', name: '丘の上の見張り小屋', x: 3950, verb: 'のぼる' }],
+    weather: { clear: 6, wind: 3, fog: 1 },
+    animals: [['cow', 1500], ['crow', 2500], ['cat_white', 3400]],
+    talk: {
+      luish(S) {
+        const f = S.f;
+        if (S.back && f.ao_done) return [['npc', 'normal', 'じいちゃんと、見張り小屋にのぼったの。……クジラが潮をふいたら、じいちゃん、「元気だな」って。'], ['npc', 'normal', 'ぼく、見張り役になる。……クジラを、追いかけない見張り役。']];
+        if (S.back) return [['npc', 'normal', '……じいちゃん、また小屋だ。']];
+        if (f.ao_done) return [['npc', 'normal', 'じいちゃん、クジラを見守ってたの？ ……追いかけたいんじゃなくて？']];
+        if (f.ao_lu) return [['npc', 'normal', 'じいちゃんの双眼鏡、すっごく重いんだよ。']];
+        f.ao_lu = true;
+        return [['me', '', '（男の子が、海を見わたせる石垣の上で、つま先立ちしている）'], ['npc', 'normal', 'じいちゃんは、むかし、クジラとりの見張り役だったんだ。丘の小屋からクジラを見つけて、のろしで舟を呼んだの。'], ['npc', 'normal', 'いまは、クジラとりは、もうないんだ。……なのに、じいちゃん、毎朝、あの小屋へ行くの。'], ['npc', 'normal', 'じいちゃん、ほんとは、またクジラを追いかけたいんだ。……だから、毎朝、むすっとしてるんだ。']];
+      },
+      isabel(S) {
+        const f = S.f;
+        if (S.back && f.ao_done) return [['npc', 'normal', 'ルイシュが、クジラの絵を彫ってほしいって来たの。……潮をふいてる、元気なやつ、だって。']];
+        if (S.back) return [['npc', 'normal', '夕方の海は、クジラの背中みたいな色ね。']];
+        if (f.ao_done) return [['npc', 'normal', '見張り小屋で、あの人を見た？ ……どなってたでしょ。']];
+        if (f.ao_is) return [['npc', 'normal', 'わたしが彫るのは、生きてるクジラだけ。']];
+        f.ao_is = true;
+        return [['npc', 'normal', 'イザベルよ。クジラの骨に、絵を彫る仕事をしてるの。……むかしの、クジラとりの男たちの芸よ。'], ['npc', 'normal', 'マヌエルじいさんは、クジラとりの最後の見張り役。……のろしを上げたのは、もう四十年前。'], ['npc', 'normal', 'わたしの父さんは、クジラとりの舟で、帰ってこなかった。……だから、わたし、生きてるクジラの絵しか彫らないの。']];
+      },
+      joaoao(S) {
+        const f = S.f;
+        if (S.back && f.ao_done) return [['npc', 'normal', 'きょうの無線も、「ばか者」つきだったよ。……おかげで、親子のクジラを、そっと見られた。']];
+        if (S.back) return [['npc', 'normal', '夕方は、舟を港にもどす時間だ。']];
+        if (f.ao_done) return [['npc', 'normal', 'じいさんの無線、聞いたか。……「ばか者」までが、決まり文句だ。']];
+        if (f.ao_jo) return [['npc', 'normal', 'じいさんの無線がないと、おれは、クジラを一頭も見つけられん。']];
+        f.ao_jo = true;
+        return [['npc', 'normal', 'ジョアン、クジラ見物の舟の船長だ。……マヌエルじいさんの無線がないと、おれは、クジラを一頭も見つけられん。'], ['npc', 'normal', 'じいさんは毎朝、丘の小屋から無線で、クジラのいる方角を言う。……そのあと、かならず、どなるんだ。'], ['npc', 'normal', 'じいさんが見張りをやめたら、おれの商売は、おしまいだ。……クジラも、うるさい舟に、追いかけまわされる。']];
+      },
+      manuelao(S) {
+        const f = S.f;
+        if (f.ao_ma) return [['npc', 'normal', 'わしの双眼鏡は、重いぞ。……あの坊主の首には、まだ早い。']];
+        f.ao_ma = true;
+        return [['npc', 'normal', 'マヌエルだ。……ルイシュが、見張りをやりたいとさ。'], ['npc', 'normal', 'クジラを追わん見張り役か。……わしの代で、そうなって、よかった。']];
+      },
+      vigia(S) {
+        const f = S.f;
+        if (S.back && f.ao_done) return [['me', '', '（夕方の見張り小屋。窓辺に、古い双眼鏡と、小さな双眼鏡が、ならべて置いてある）']];
+        if (S.back) return [['me', '', '（夕方の見張り小屋。海が、オレンジ色に光っている）']];
+        if (f.ao_done) return [['me', '', '（遠くで、また、クジラが潮をふいた）']];
+        if (!(f.ao_lu && f.ao_is && f.ao_jo)) return [['me', '', '（丘の上に、小さな石の小屋がある。海のほうに、窓がひとつ）']];
+        f.ao_done = true;
+        return [['me', '', '（丘の上の、小さな石の見張り小屋。中で、おじいさんが、古い双眼鏡をのぞいている）'], ['me', '', '（「……三時の方角、一頭。親子だ。……近づきすぎるなよ、ばか者」。おじいさんが、無線にどなった）'], ['me', '', '（双眼鏡をのぞかせてもらう。遠くで、クジラが、しゅーっと潮をふいた）'], ['insight', '', 'クジラを追った見張りの目は、いま、クジラを見守る目になっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 148 地面にとどかない滝（高すぎる滝は、とちゅうで雨になる）
+  C.push({
+    id: 'venezuena', shape: '地面にとどかない滝', name: 'ベネズエナ', sub: '天までの滝の村', time: 'morning', screens: 5, far: 'karst_morning', farBack: 'rainforest_noon', timeBack: 'dusk', map: [5.9, -62.5],
+    weatherBack: { drizzle: 7, clear: 1 },
+    hill: '#3a6a48', ground: ['#8a7a58', '#6a5a38', '#9a8a68'], tint: 'rgba(240,250,245,.05)', bscale: 1.0,
+    props: [['palm', 400, 300], ['big_forest_tree', 1400, 320], ['tree_green', 2400, 270], ['rock2', 3300, 90], ['rock_moss', 4100, 110], ['palm', 4550, 300]],
+    buildings: [['thatched_farm', 750, 0.8], ['thatched_farm', 1750, 0.75], ['thatched_farm', 2800, 0.75]],
+    npcs: [
+      { id: 'yarek', name: 'ヤレク', actor: 'drummer', x: 950, face: 1 },
+      { id: 'maribel', name: '村のマリベルばあちゃん', actor: 'cholita', x: 2000, face: -1 },
+      { id: 'kenvz', name: '写真をとりに来たケン', actor: 'backpacker', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'mistfall', name: '滝のしぶきの下', x: 3900, verb: '見上げる' }],
+    weather: { clear: 6, drizzle: 3, fog: 1 },
+    animals: [['crow', 1500], ['dog_brown', 2500], ['duck', 3500]],
+    talk: {
+      yarek(S) {
+        const f = S.f;
+        if (S.back && f.vz_done) return [['npc', 'normal', 'びん、いっぱいになったよ。……空から、ふってきた、滝の水。'], ['npc', 'normal', '妹に言うんだ。「この雨、世界でいちばん高い滝から来たんだよ」って。']];
+        if (S.back) return [['npc', 'normal', '……びん、からっぽのまま。']];
+        if (f.vz_done) return [['npc', 'normal', '滝が、下までとどかない……？ じゃあ、どこへ行っちゃうの？']];
+        if (f.vz_ya) return [['npc', 'normal', 'びん、まだ、からっぽ。']];
+        f.vz_ya = true;
+        return [['me', '', '（男の子が、空のびんを持って、遠くの崖を見上げている）'], ['npc', 'normal', 'あの崖から落ちてる滝、世界でいちばん高いんだって。……妹に、あの滝の水を、びんにつめて持ってかえるって約束したの。'], ['npc', 'normal', '妹は、足が悪くて、ここまで来られないの。……せめて、水だけでも。'], ['npc', 'normal', 'でも、滝つぼまで、行っても行っても、たどりつかないの。']];
+      },
+      maribel(S) {
+        const f = S.f;
+        if (S.back && f.vz_done) return [['npc', 'normal', 'ヤレクのびんの水、なめさせてもらったよ。……やっぱり、あの滝の味だ。']];
+        if (S.back) return [['npc', 'normal', 'この雨のにおい、わかるかい。……あの山のにおいさ。']];
+        if (f.vz_done) return [['npc', 'normal', 'たしかめてきたかい。……毎日会ってるって、言っただろう。']];
+        if (f.vz_ma) return [['npc', 'normal', '自分の顔で、たしかめておいで。']];
+        f.vz_ma = true;
+        return [['npc', 'normal', 'わたしらの村では、あの山を、むかしから、台の山と呼んでる。……てっぺんが、テーブルみたいに平らだろう。'], ['npc', 'normal', '滝つぼ？ ……あの滝は、高すぎてね。……それ以上は、自分の顔で、たしかめておいで。'], ['npc', 'normal', 'わたしの足も、もう、崖のそばまでは行けない。……でも、あの滝には、毎日、会ってるよ。']];
+      },
+      kenvz(S) {
+        const f = S.f;
+        if (S.back && f.vz_done) return [['npc', 'normal', 'ぬれたレンズの写真が、いちばんよかった。……滝が、ほとんど写ってないのにね。']];
+        if (S.back) return [['npc', 'normal', 'かさを持ってきて、よかった。……晴れの国だと思ってたのに。']];
+        if (f.vz_done) return [['npc', 'normal', 'そうか、写すのは滝じゃなくて、ふってくる霧のほうか。……ぬれたレンズのまま、とってみるよ。']];
+        if (f.vz_ke) return [['npc', 'normal', 'レンズをふいても、ふいても、すぐ、くもるんだ。']];
+        f.vz_ke = true;
+        return [['npc', 'normal', 'ぼくはケン。滝の写真をとりに来た。……でも、近づけば近づくほど、カメラが、ぬれてだめなんだ。'], ['npc', 'normal', '崖の下に行くと、晴れてるのに、ずっと霧がふってる。……かさのいる、晴れだよ。'], ['npc', 'normal', 'いい写真がとれないと、雑誌に、のせてもらえない。……もう、三日目なんだ。']];
+      },
+      mistfall(S) {
+        const f = S.f;
+        if (S.back && f.vz_done) return [['me', '', '（夕方の崖の下。細かい雨が、森の葉っぱを、ぱらぱらと鳴らしている）']];
+        if (S.back) return [['me', '', '（夕方の崖の下。霧が、森の上を流れていく）']];
+        if (f.vz_done) return [['me', '', '（見上げる。水は、まだ、とちゅうで白くほどけている）']];
+        if (!(f.vz_ya && f.vz_ma && f.vz_ke)) return [['me', '', '（崖の下。顔に、つめたいものがかかる）']];
+        f.vz_done = true;
+        return [['me', '', '（崖の真下まで来た。……でも、滝つぼが、ない）'], ['me', '', '（見上げると、はるか上から落ちてくる水が、とちゅうで、白い霧にほどけている）'], ['me', '', '（霧は、風にのって、森へ、村へと流れていく。……顔に、つめたい雨がかかった）'], ['insight', '', '高すぎる滝は、とちゅうで雨になって、村にふっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 149 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8177,7 +8293,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 148 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 150 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
