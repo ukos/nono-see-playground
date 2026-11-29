@@ -10093,7 +10093,7 @@
   C.push({
     id: 'belizena', shape: '足でできる道', name: 'ベリーズナ', sub: '足でできた道の村', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'firefly_forest_night', timeBack: 'dusk', map: [17.2, -88.7],
     hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(225,245,225,.07)', bscale: 1.0,
-    props: [['big_tree1', 400, 300], ['bush', 1300, 70], ['big_tree2', 2300, 320], ['bush_berry', 3300, 80], ['bush', 3700, 90], ['big_forest_tree', 4350, 330]],
+    props: [['big_tree1', 400, 300], ['bush', 1300, 70], ['big_tree2', 2300, 320], ['bush_berry', 3300, 80], ['jungle_thicket', 4000, 150, (f) => !f.blz_done], ['jungle_path', 4000, 150, (f) => f.blz_done], ['jungle_school', 4500, 140], ['big_forest_tree', 4800, 330]],
     buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
     npcs: [
       { id: 'marlon', name: 'マーロン', actor: 'leafkid', x: 1000, face: 1 },
@@ -10148,7 +10148,7 @@
     id: 'hondurana', shape: '魚のふる朝', name: 'ホンジュラナ', sub: '魚のふる町', time: 'morning', screens: 5, far: 'valley', farBack: 'mountains', timeBack: 'dusk', map: [15.1, -87.1],
     hill: '#3a6a48', ground: ['#7a8a58', '#5a6a40', '#8a9a68'], tint: 'rgba(220,235,245,.08)', bscale: 1.0,
     weatherBack: { clear: 8, wind: 2 },
-    props: [['tree_green', 400, 260], ['bucket', 1350, 40], ['tree_green', 2300, 270], ['bucket2', 3300, 40], ['haystack', 4400, 120]],
+    props: [['tree_green', 400, 260], ['bucket', 1350, 40], ['soup_pot', 2300, 80, (f) => f.hnd_done], ['tree_green', 2600, 270], ['fish_bucket', 3650, 45, (f) => f.hnd_done], ['fish_field', 4000, 40, (f, back) => !back && f.hnd_done], ['haystack', 4500, 120]],
     buildings: [['mx_house', 800, 0.8], ['mx_church', 1850, 0.7]],
     npcs: [
       { id: 'nelson', name: 'ネルソン', actor: 'boy_cap', x: 1000, face: 1 },
@@ -10202,8 +10202,8 @@
   C.push({
     id: 'quisqueyana', shape: '帰って話す', name: 'キスケヤナ', sub: 'ドミノの店の町', time: 'dusk', screens: 5, far: 'harbor_morning', farBack: 'sea_dusk', timeBack: 'night', map: [18.5, -69.9],
     hill: '#3a6a48', ground: ['#b8a888', '#988868', '#c8b898'], tint: 'rgba(255,230,205,.07)', bscale: 1.0,
-    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stool', 3750, 40], ['tea_table', 3950, 60, null, 1], ['stool2', 4150, 40], ['palm', 4600, 310]],
-    buildings: [['mx_house', 800, 0.8], ['sea_shop', 1850, 0.75], ['white_plinth_house', 3900, 0.6]],
+    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['colmado', 3700, 200], ['domino_table', 3990, 65, null, 1], ['old_notebook', 4080, 24, (f, back) => back && f.qsq_done, 1], ['palm', 4600, 310]],
+    buildings: [['mx_house', 800, 0.8], ['sea_shop', 1850, 0.75]],
     npcs: [
       { id: 'yunior', name: 'ユニオル', actor: 'backpacker', x: 1000, face: 1 },
       { id: 'mercedes', name: '店のメルセデス', actor: 'market_woman', x: 2100, face: -1 },
@@ -10256,7 +10256,7 @@
   C.push({
     id: 'bahamana', shape: 'はじめの一歩', name: 'バハマナ', sub: '砂の浜の島', time: 'dusk', screens: 5, far: 'beach_noon', farBack: 'sea_morning', timeBack: 'morning', map: [25.0, -77.3],
     hill: '#4a7a68', ground: ['#f0e8d0', '#d0c8b0', '#fff8e0'], tint: 'rgba(255,230,210,.07)', bscale: 1.0,
-    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2350, 320], ['canoe', 3300, 50], ['ship_boat', 4400, 200], ['palm', 4650, 310]],
+    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2350, 320], ['canoe', 3300, 50], ['toddler_steps', 3780, 50, (f, back) => !back], ['footprints_cane', 4000, 18, (f, back) => back && f.bhm_done], ['boat_home', 4400, 170], ['palm', 4700, 310]],
     buildings: [['house_small', 800, 0.75], ['sea_shop', 1850, 0.7]],
     npcs: [
       { id: 'tanisha', name: 'タニシャ', actor: 'girl', x: 1000, face: 1 },
