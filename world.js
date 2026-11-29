@@ -9225,7 +9225,7 @@
   C.push({
     id: 'kathmana', shape: 'どこへも行かない輪の道', name: 'カトマンズナ', sub: '仏の目の町', time: 'morning', screens: 5, far: 'mountains', farBack: 'city_lights_night', timeBack: 'dusk', map: [27.7, 85.3],
     hill: '#7a6a58', ground: ['#a89880', '#887860', '#b8a890'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
-    props: [['prayer_flags', 450, 160], ['stool', 1350, 40], ['prayer_flags', 2350, 160], ['lantern_pole', 3300, 200], ['temple_gold', 4250, 320]],
+    props: [['prayer_flags', 450, 160], ['stool', 1350, 40], ['prayer_flags', 2350, 160], ['lantern_pole', 3300, 200], ['prayer_wheels', 3650, 60], ['boudha_stupa', 4180, 300]],
     buildings: [['white_plinth_house', 800, 0.6], ['cn_house', 1850, 0.75], ['ladakh_house', 2850, 0.55]],
     npcs: [
       { id: 'tenzin', name: 'テンジン', actor: 'boy_cap', x: 1000, face: 1 },
@@ -9279,7 +9279,7 @@
   C.push({
     id: 'bugisana', shape: '船を海へおろす', name: 'ブギサナ', sub: '浜で船をつくる村', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-5.5, 120.2],
     hill: '#5a6a58', ground: ['#d8c8a0', '#b8a880', '#e8d8b0'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
-    props: [['palm', 400, 310], ['ship_rope', 1350, 50], ['palm', 2300, 320], ['ship_barrels', 3200, 60], ['ship_boat', 4200, 220], ['palm', 4650, 310]],
+    props: [['palm', 400, 310], ['ship_rope', 1350, 50], ['palm', 2300, 320], ['ship_barrels', 3200, 60], ['rope_sand', 3800, 30, (f) => !f.bgs_done], ['pinisi_beach', 4180, 260, (f) => !f.bgs_done], ['pinisi_float', 4200, 260, (f, back) => !back && f.bgs_done], ['palm', 4650, 310]],
     buildings: [['sea_stilt', 800, 0.75], ['stilt_house', 1850, 0.75]],
     npcs: [
       { id: 'ilham', name: 'イルハム', actor: 'islandboy', x: 1000, face: 1 },
