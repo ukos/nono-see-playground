@@ -18,9 +18,12 @@ const npcX = n => n.ax + (n.off || 0);
 // 帰り道かどうか（いちばん東まで行ってから、この国へ戻ってきた）。帰り専用の遠景・天候・時間帯・住人に使う
 const isBack = c => st.maxX >= c.x1 - 2 && st.x < c.x1;
 // 季節の遠景：assets/far/<遠景>_<季節>.webp があれば、帰り道のその季節にだけ使う（なければ色と舞うものだけで季節を出す）
-const SEASON_FAR = new Set([]);
+const SEASON_FAR = new Set(['mountains_autumn', 'mountains_winter', 'valley_autumn', 'valley_spring']);
 const farOf = c => { const f = (isBack(c) && c.farBack) || c.far, se = typeof seasonOf === 'function' && seasonOf(c);
-  return se && SEASON_FAR.has(`${f}_${se}`) ? `${f}_${se}` : f; };
+  if (!se) return f;
+  const cold = Math.abs((c.map || [45])[0]) >= 25; // 雪の絵は、寒い土地だけ
+  for (const k of se === 'late' ? ['late', 'winter'] : [se]) if (SEASON_FAR.has(`${f}_${k}`) && (k !== 'winter' || cold)) return `${f}_${k}`;
+  return f; };
 const timeOf = c => (isBack(c) && c.timeBack) || c.time || 'dusk';
 const nameOf = n => typeof n.name === 'function' ? n.name(st.flags) : n.name;
 const spriteOf = n => typeof n.sprite === 'function' ? n.sprite(st.flags) : n.sprite;
