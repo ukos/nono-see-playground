@@ -1,7 +1,7 @@
 == 国: ベリーズナ（足でできた道の村）
 〔183番目の国／広さ 5 画面／朝／遠景 rainforest_noon〕
 〔天候：晴れ 50%、小雨 40%、霧 10%〕
-〔建物：stilt_house、thatched_farm／小物：big_tree1、bush、big_tree2、bush_berry、bush、big_forest_tree〕
+〔建物：stilt_house、thatched_farm／小物：big_tree1、bush、big_tree2、bush_berry、jungle_thicket、jungle_path、jungle_school、big_forest_tree〕
 〔住人（西から）：マーロン @1000、アナばあちゃん @2100、ポップさん @3150〕
 
 〔行き〕

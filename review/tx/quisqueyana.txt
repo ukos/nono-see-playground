@@ -1,7 +1,7 @@
 == 国: キスケヤナ（ドミノの店の町）
 〔185番目の国／広さ 5 画面／夕暮れ／遠景 harbor_morning〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：mx_house、sea_shop、white_plinth_house／小物：palm、wall_flowers、palm、stool、tea_table、stool2、palm〕
+〔建物：mx_house、sea_shop／小物：palm、wall_flowers、palm、colmado、domino_table、old_notebook、palm〕
 〔住人（西から）：ユニオル @1000、店のメルセデス @2100、フェリスじいさん @3150〕
 
 〔行き〕

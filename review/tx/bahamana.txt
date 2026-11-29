@@ -1,7 +1,7 @@
 == 国: バハマナ（砂の浜の島）
 〔186番目の国／広さ 5 画面／夕暮れ／遠景 beach_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：house_small、sea_shop／小物：palm、bucket、palm、canoe、ship_boat、palm〕
+〔建物：house_small、sea_shop／小物：palm、bucket、palm、canoe、toddler_steps、footprints_cane、boat_home、palm〕
 〔住人（西から）：タニシャ @1000、アイヴィーばあちゃん @2100、ロールじいさん @3150〕
 
 〔行き〕

@@ -10307,7 +10307,116 @@
     }
   });
 
-// ---------------------------------------------------------------- 187 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 187 わからないから行ってみる（言いかけて、とまる）
+  C.push({
+    id: 'surinana', shape: 'わからないから行ってみる', name: 'スリナナ', sub: '川のほとりの木の町', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.8, -55.2],
+    hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(255,230,205,.07)', bscale: 1.0,
+    props: [['palm', 400, 300], ['stool', 1350, 40], ['tree_green', 2350, 270], ['pier', 3300, 70], ['tea_table', 3950, 60, null, 1], ['canoe', 4350, 50], ['palm', 4650, 300]],
+    buildings: [['white_mansion', 800, 0.7], ['house_large', 1850, 0.7]],
+    npcs: [
+      { id: 'dewin', name: 'デウィン', actor: 'sa_schoolboy', x: 1000, face: 1 },
+      { id: 'sita', name: 'シタばあちゃん', actor: 'sari', x: 2100, face: -1 },
+      { id: 'kwasi', name: '川の渡し舟のクワシ', actor: 'sailor_boy', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'essaydesk', name: '川べりの机', x: 3950, verb: 'かく' }],
+    weather: { clear: 7, drizzle: 3 },
+    animals: [['cat_white', 1500], ['crow', 2600]],
+    talk: {
+      dewin(S) {
+        const f = S.f;
+        if (S.back && f.srn_done) return [['npc', 'normal', '作文、先生がクラスで読んだんだ。……「わからないから、行ってみたい」って。みんな、わらわなかった。']];
+        if (S.back) return [['npc', 'normal', '……作文、まだ、白いまま。']];
+        if (f.srn_done) return [['npc', 'normal', '書けた！ ……答えになってないけど、ほんとうのことだから。']];
+        if (f.srn_de) return [['npc', 'normal', '「なんで？」って聞かれたら、こまるんだ。']];
+        f.srn_de = true;
+        return [['npc', 'normal', 'デウィン。あしたの朝までに、作文を書かなきゃいけないんだ。「大きくなったら、何がしたいか」。'], ['npc', 'normal', 'ぼく、「旅」って書きたい。……でも、先生は、ぜったい「なんで？」って聞くんだ。'], ['npc', 'normal', 'わかんないよ、なんでかなんて。……ねえ、旅の人は、なんで旅をしてるの？']];
+      },
+      sita(S) {
+        const f = S.f;
+        if (S.back && f.srn_done) return [['npc', 'normal', 'デウィンの作文、写して、わたしの父さんの写真のうらに、はっておいたの。']];
+        if (S.back) return [['npc', 'normal', '……聞いておけば、よかった。']];
+        if (f.srn_done) return [['npc', 'normal', 'わからないから、行ってみる。……父さんも、きっと、そうだったのね。']];
+        if (f.srn_si) return [['npc', 'normal', 'なんで来たのか、聞く前に、死んじゃったの。']];
+        f.srn_si = true;
+        return [['npc', 'normal', 'シタよ。デウィンのばあちゃん。……わたしの父さんは、海のずっと向こうから、船でこの国に来たの。'], ['npc', 'normal', 'なんで来たのか、聞く前に、死んじゃったの。……ずっと、聞いておけばよかったと思ってる。'], ['npc', 'normal', 'だから、デウィンの「なんで」は、ちゃんと書かせてあげたいの。']];
+      },
+      kwasi(S) {
+        const f = S.f;
+        if (S.back && f.srn_done) return [['npc', 'normal', 'デウィンが、舟に乗りに来た。……向こう岸に何があるか、わからないから、だとさ。']];
+        if (S.back) return [['npc', 'normal', '向こう岸に、待っとる人がおる。']];
+        if (f.srn_done) return [['npc', 'normal', 'なんだ、答えが出たのか。……わしのより、むずかしいな。']];
+        if (f.srn_kw) return [['npc', 'normal', '向こう岸に、待っとる人がおるからさ。']];
+        f.srn_kw = true;
+        return [['npc', 'normal', '渡し舟のクワシだ。この川を、行ったり来たり、三十年。'], ['npc', 'normal', 'なんで行ったり来たりするかって？ ……向こう岸に、待っとる人がおるからさ。かんたんだ。'], ['npc', 'normal', '旅の人の道は、向こう岸が、見えんのだろう。……そりゃ、答えにくいわな。']];
+      },
+      essaydesk(S) {
+        const f = S.f;
+        if (S.back && f.srn_done) return [['me', '', '（夜の川べりの机。消しゴムのかすが、少しだけ、のこっている）']];
+        if (S.back) return [['me', '', '（夜の川べりの机。白い紙が、風にめくれている）']];
+        if (f.srn_done) return [['me', '', '（言いかけた答えの、つづきが、まだ、胸の中にある）']];
+        if (!(f.srn_de && f.srn_si && f.srn_kw)) return [['me', '', '（川べりの机に、白い紙と、短い鉛筆が一本）']];
+        f.srn_done = true;
+        return [['me', '', '（川べりの机で、デウィンが鉛筆をにぎる。「旅の人は、なんで歩くの？」）'], ['me', '', '（「聞いた話を、確かめに……」と言いかけて、とまる。それだけじゃない気がする。……まだ、うまく言えない）'], ['me', '', '（デウィンが、うなずいて、書く。「まだ、わからないから、行ってみたい」……シタばあちゃんが、目をほそめる）'], ['insight', '', 'わからないから、行ってみる。それも、歩く理由だった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 188 三つの国のさかいの石（なぜ歩くのかに、答える）
+  C.push({
+    id: 'roraimana', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'sea_of_clouds_night', timeBack: 'dusk', map: [5.2, -60.8],
+    hill: '#4a4a40', ground: ['#5a5a50', '#3a3a30', '#6a6a60'], tint: 'rgba(225,230,240,.10)', bscale: 1.0,
+    props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['rock2', 3300, 120], ['border_stone', 3950, 90, null, 1], ['rock_moss', 4550, 100]],
+    buildings: [],
+    npcs: [
+      { id: 'yanik', name: '荷運び見習いのヤニク', actor: 'chullo', x: 1000, face: 1 },
+      { id: 'tewa', name: 'テワじいさん', actor: 'andean_man', x: 2100, face: -1 },
+      { id: 'helena', name: 'カエル学者のヘレナ', actor: 'researcher', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'triplepoint', name: '三つの国のさかいの石', x: 3950, verb: 'こたえる' }],
+    weather: { fog: 7, drizzle: 3 },
+    weatherBack: { clear: 7, wind: 3 },
+    animals: [['crow', 1500]],
+    talk: {
+      yanik(S) {
+        const f = S.f;
+        if (S.back && f.rrm_done) return [['npc', 'normal', 'あの日の答え、ぼくも使っていい？ ……おじいちゃんに「なんで荷運びになる」って聞かれて、そう言ったんだ。']];
+        if (S.back) return [['npc', 'normal', '……てっぺんは、きょうも、霧。']];
+        if (f.rrm_done) return [['npc', 'normal', '……晴れた！ 三つの国、ぜんぶ見えた！']];
+        if (f.rrm_ya) return [['npc', 'normal', 'お客さんは、みんな、何しに来るんだろう。']];
+        f.rrm_ya = true;
+        return [['npc', 'normal', 'ヤニク！ 荷運びの見習いだよ。お客さんの荷物をかついで、この台の形の山を、三日でのぼるんだ。'], ['npc', 'normal', 'てっぺんには、三つの国がくっつく石があるんだ。でも、いつも霧で、何も見えないの。'], ['npc', 'normal', 'お客さんは、みんな、何しに来るんだろう。……荷物は、重いのに。']];
+      },
+      tewa(S) {
+        const f = S.f;
+        if (S.back && f.rrm_done) return [['npc', 'normal', 'ヤニクが、晴れた頂上を見た。……わしより、運がいい。']];
+        if (S.back) return [['npc', 'normal', '山は、見せたいときにしか、見せん。']];
+        if (f.rrm_done) return [['npc', 'normal', '霧が、あんたの答えを、待っとったな。']];
+        if (f.rrm_te) return [['npc', 'normal', '晴れるのは、ほんの何分かだ。']];
+        f.rrm_te = true;
+        return [['npc', 'normal', 'テワだ。四十年、この山の荷を運んだ。……晴れた頂上を見たのは、一度だけだ。'], ['npc', 'normal', '晴れるのは、ほんの何分か。あしたの朝には、山をおりる。'], ['npc', 'normal', 'ヤニクは、まだ一度も見とらん。……見せてやりたいが、こればかりは、山しだいだ。']];
+      },
+      helena(S) {
+        const f = S.f;
+        if (S.back && f.rrm_done) return [['npc', 'normal', 'あなたの答え、ノートに書いておいたわ。……カエルの記録の、となりに。']];
+        if (S.back) return [['npc', 'normal', 'カエルは、きょうも、岩のすきまにいたわ。']];
+        if (f.rrm_done) return [['npc', 'normal', '答えたわね。……わたしも、カエルに会いに、来年も歩くわ。']];
+        if (f.rrm_he) return [['npc', 'normal', 'あなたも、何かに会いに来たんでしょう。']];
+        f.rrm_he = true;
+        return [['npc', 'normal', 'ヘレナよ。この山の上にしかいない、小さな黒いカエルを、三十年、調べてるの。'], ['npc', 'normal', '三日かけて、カエル一ぴきに会いに来るの。……人に話すと、わらわれるわ。'], ['npc', 'normal', '旅の人は？ ……あなたも、何かに会いに来たんでしょう。'], ['me', '', '（……答えは、もう、ほとんど、わかっている気がする）']];
+      },
+      triplepoint(S) {
+        const f = S.f;
+        if (S.back && f.rrm_done) return [['me', '', '（夕方のさかいの石。三つの国の森の上に、雲が、ゆっくり流れている）']];
+        if (S.back) return [['me', '', '（夕方のさかいの石。霧で、何も見えない）']];
+        if (f.rrm_done) return [['me', '', '（足の下に、三つの国が、まだ広がっている）']];
+        if (!(f.rrm_ya && f.rrm_te && f.rrm_he)) return [['me', '', '（霧の中に、四角い石の印が、ぽつんと立っている）']];
+        f.rrm_done = true;
+        return [['me', '', '（三つの国のさかいの石の上。霧の中で、ヤニクが聞く。「旅の人は、なんで歩くの？」）'], ['me', '', '（今度は、答えられた。「聞いた話を、自分の足で確かめに行って、帰って、だれかに話すため」）'], ['me', '', '（「……それから、たぶん、歩くのが好きだから」）'], ['me', '', '（そのとき、霧が、さあっと晴れた。三つの国の森と川が、足の下に、どこまでも広がっていた）'], ['insight', '', 'なぜ歩くのか。行って、確かめて、帰って、話すため。それと、歩くのが好きだから。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 189 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10352,7 +10461,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 188 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 190 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

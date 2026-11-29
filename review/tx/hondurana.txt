@@ -1,7 +1,7 @@
 == 国: ホンジュラナ（魚のふる町）
 〔184番目の国／広さ 5 画面／朝／遠景 valley〕
 〔天候：小雨 70%、強風 30%〕
-〔建物：mx_house、mx_church／小物：tree_green、bucket、tree_green、bucket2、haystack〕
+〔建物：mx_house、mx_church／小物：tree_green、bucket、soup_pot、tree_green、fish_bucket、fish_field、haystack〕
 〔住人（西から）：ネルソン @1000、ティナばあちゃん @2100、ラジオのフリオ @3150〕
 
 〔行き〕
