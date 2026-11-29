@@ -57,6 +57,15 @@ button:active,button.hold{background:rgba(243,160,122,.28)}
 #home .stat{font-family:"M PLUS Rounded 1c",sans-serif;font-size:4cqh;color:#7a4a3a}
 #home .btns{display:flex;justify-content:center;width:auto;gap:2cqw;margin-top:1cqh}
 #home button{width:auto;height:auto;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:22cqw;font:inherit;font-size:3.4cqh;padding:1cqh 2.4cqw;border-radius:999px;border:2px solid #6b4a3a;background:#fffaf0;color:#2b2233;cursor:pointer}
+#epi{position:absolute;inset:4% 8%;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.4cqh;background:#f6eedc;color:#2b2233;border-radius:10px;box-shadow:0 10px 0 #b9a585,0 0 0 4px #6b4a3a inset;padding:3cqh 4cqw;z-index:6}
+#epi.on{display:flex}
+#epi h2{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:5.4cqh;margin:0}
+#epi p{margin:0;font-size:3.2cqh;line-height:1.6}
+#epi ul{list-style:none;margin:0;padding:0;text-align:left;font-size:2.6cqh;line-height:1.45;max-height:40cqh;overflow:auto;flex:none}
+#epi li{margin:.4cqh 0}
+#epi li b{color:#7a4a3a;font-weight:700}
+#epi .btns{display:flex;gap:2cqw;margin-top:1cqh}
+#epi button{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:3.4cqh;padding:1cqh 2.4cqw;border-radius:999px;border:2px solid #6b4a3a;background:#fffaf0;color:#2b2233;cursor:pointer;min-width:22cqw}
 #map h2{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:400;font-size:20px;margin:0 0 6px;white-space:nowrap}
 #map svg{width:100%;height:auto;max-height:62vh;background:#92bfbb;border-radius:8px;border:2px solid #b9a585;flex:none}
 #map .way{fill:none;stroke:#7a4a3a;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 11;opacity:.85}
@@ -141,7 +150,14 @@ button:active,button.hold{background:rgba(243,160,122,.28)}
       <p>世界の果てまで歩いて、<br>来た道を、ここまで歩いて帰ってきた。</p>
       <div class="stat" id="hstat"></div>
       <p>来た道は、行きと同じ道なのに、<br>同じには見えなかった。</p>
-      <div class="btns"><button id="hj">旅日誌を見る</button><button id="hclose">まだ歩く</button></div>
+      <div class="btns"><button id="he">何十年かあと</button><button id="hj">旅日誌を見る</button><button id="hclose">まだ歩く</button></div>
+    </div>
+    <div id="epi">
+      <h2>何十年かあと</h2>
+      <p class="lead">花野の村に、ときどき、うわさや手紙がとどく。</p>
+      <ul id="elist"></ul>
+      <p>聞いた話は、半分だけ信じておく。<br>のこりの半分は、自分の足で。</p>
+      <div class="btns"><button id="eout">玄関を出る</button></div>
     </div>
     <button id="bt">話す</button>
     <div id="insight"><div class="h">nono の気づき</div><div class="b" id="ibody"></div></div>
