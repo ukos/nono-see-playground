@@ -9333,7 +9333,7 @@
   C.push({
     id: 'marshana', shape: '波の地図', name: 'マーシャナ', sub: '波の地図の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [7.1, 171.2],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
-    props: [['palm', 400, 310], ['ship_rope', 1350, 40], ['palm', 2300, 320], ['pier', 3500, 70], ['canoe', 3900, 60], ['palm', 4600, 320]],
+    props: [['palm', 400, 310], ['ship_rope', 1350, 40], ['palm', 2300, 320], ['pier', 3500, 70], ['outrigger_canoe', 3950, 170], ['stick_chart', 3780, 55, (f, back) => back && f.msh_done], ['palm', 4600, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['sea_shop', 1850, 0.75]],
     npcs: [
       { id: 'jebro', name: 'ジェブロ', actor: 'swimboy2', x: 1000, face: 1 },
@@ -9387,7 +9387,7 @@
   C.push({
     id: 'yapna', shape: '海の底の石', name: 'ヤップナ', sub: '石のお金の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [9.5, 138.1],
     hill: '#3a6a48', ground: ['#a8a880', '#888860', '#b8b890'], tint: 'rgba(230,255,235,.05)', bscale: 1.0,
-    props: [['palm', 400, 320], ['stone_wall_low', 1350, 60], ['palm', 2300, 320], ['stone_tablet', 3300, 110], ['stone_tablet', 3700, 130], ['palm', 4500, 320]],
+    props: [['palm', 400, 320], ['stone_wall_low', 1350, 60], ['palm', 2300, 320], ['rai_big', 3300, 150], ['rai_row', 3780, 140], ['rai_new', 4080, 55, (f, back) => back && f.yp_done], ['palm', 4500, 320]],
     buildings: [['thatched_farm', 800, 0.75], ['stilt_house', 1850, 0.75]],
     npcs: [
       { id: 'tamag', name: 'タマグ', actor: 'leafkid', x: 1000, face: 1 },
