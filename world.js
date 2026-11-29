@@ -9113,7 +9113,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 165 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 165 知らない家の夕ごはん（ふるさとの夕ごはんを、はじめて思い出す）
+  C.push({
+    id: 'tashkenta', shape: '知らない家の夕ごはん', name: 'タシケンタ', sub: '丸屋根の地下鉄の町', time: 'dusk', screens: 5, far: 'kasbah_noon', farBack: 'city_lights_night', timeBack: 'night', map: [41.3, 69.3],
+    hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(255,225,190,.07)', bscale: 1.0,
+    props: [['tree_green', 450, 260], ['stool', 1350, 40], ['lantern_pole', 2350, 220], ['tree_old_roots', 3750, 280], ['flatbread_table', 3950, 60, null, 1], ['tree_green', 4600, 250]],
+    buildings: [['city_building', 750, 0.9], ['caravan_gate', 1850, 0.75], ['mideast_white', 2850, 0.8]],
+    npcs: [
+      { id: 'malika', name: 'マリカ', actor: 'braidgirl', x: 1000, face: 1 },
+      { id: 'oydin', name: 'オイディンばあちゃん', actor: 'ru_granny', x: 2100, face: -1 },
+      { id: 'rustam', name: '地下鉄の駅員ルスタム', actor: 'stationmaster', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'dastarkhan', name: '中庭の夕ごはんの卓', x: 3950, verb: 'すわる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['cat_calico', 1500], ['crow', 2600]],
+    talk: {
+      malika(S) {
+        const f = S.f;
+        if (S.back && f.ts_done) return [['npc', 'normal', '金曜日に、親せきが、また来るようになったの。きのうは、十二人！']];
+        if (S.back) return [['npc', 'normal', '……金曜日、また、ふたりだけだった。']];
+        if (f.ts_done) return [['npc', 'normal', '父さん、来た！ ……プロフ、三杯も食べてた。']];
+        if (f.ts_ma) return [['npc', 'normal', 'ばあちゃん、今夜も、二十人分作ってる。']];
+        f.ts_ma = true;
+        return [['me', '', '（日が暮れる。窓のあかりが、ひとつ、またひとつ、ともっていく。……どの家にも、夕ごはんがある）'], ['npc', 'normal', 'わたし、マリカ。……旅の人、ひとり？'], ['npc', 'normal', 'ばあちゃんは、金曜日になると、大きな鍋でプロフを作るの。むかしは、親せきが二十人も来たんだって。'], ['npc', 'normal', 'でも、父さんとばあちゃんがけんかしてから、だれも来なくなった。……わたしだけ、こっそり来てる。']];
+      },
+      oydin(S) {
+        const f = S.f;
+        if (S.back && f.ts_done) return [['npc', 'normal', '冬のあいだだけ、息子の塔の家に行くことにしたよ。……春には、この中庭に帰るけどね。']];
+        if (S.back) return [['npc', 'normal', '鍋は、きょうも、二十人分だよ。']];
+        if (f.ts_done) return [['npc', 'normal', '旅の人のおかげだよ。……ほら、もう一杯。']];
+        if (f.ts_oy) return [['npc', 'normal', '入りなさい。旅の人は、神さまのお客だよ。']];
+        f.ts_oy = true;
+        return [['npc', 'normal', 'オイディンだよ。……旅の人、さみしそうな顔だね。おなか、すいてるだろう。'], ['npc', 'normal', 'うちは、金曜日の鍋を、一度も休んだことがない。来る人がいなくてもね。'], ['npc', 'normal', '息子は、この古い家を出て、塔の家に来いって言う。……わしは、この中庭から、動かないよ。'], ['npc', 'normal', '入りなさい。旅の人は、神さまのお客だよ。']];
+      },
+      rustam(S) {
+        const f = S.f;
+        if (S.back && f.ts_done) return [['npc', 'normal', '駅で、さみしそうな旅人を見たら、母さんの家を教えてる。……金曜日なら、だれでも食べられるって。']];
+        if (S.back) return [['npc', 'normal', '……匂いがする。']];
+        if (f.ts_done) return [['npc', 'normal', '……匂いに、負けた。']];
+        if (f.ts_ru) return [['npc', 'normal', '金曜日のプロフの匂いは、駅にいても、わかるんだ。']];
+        f.ts_ru = true;
+        return [['npc', 'normal', '地下鉄の駅員の、ルスタムだ。……あの中庭の家か。おれの母さんの家だ。'], ['npc', 'normal', '古い家は、冬が寒い。だから、新しい塔の家に来いと言った。それだけなのに、けんかになった。'], ['npc', 'normal', '……金曜日のプロフの匂いは、駅にいても、わかるんだ。']];
+      },
+      dastarkhan(S) {
+        const f = S.f;
+        if (S.back && f.ts_done) return [['me', '', '（夜の中庭。卓の上に、皿が、たくさん重ねてある）']];
+        if (S.back) return [['me', '', '（夜の中庭。大きな鍋に、ふたがしてある）']];
+        if (f.ts_done) return [['me', '', '（おなかが、いっぱいだ）']];
+        if (!(f.ts_ma && f.ts_oy && f.ts_ru)) return [['me', '', '（中庭の木の下に、大きな卓と、大きな鍋）']];
+        f.ts_done = true;
+        return [['me', '', '（中庭の木の下の卓に、オイディンばあちゃんが、山もりのプロフを置く）'], ['me', '', '（「旅の人の家では、夕ごはんに、何を食べるの？」……ふるさとの、花野の村の夕ごはんを思い出して、話す）'], ['me', '', '（話しているうちに、門がきしんだ。……ルスタムが、だまって入ってきて、卓のはしにすわった）'], ['insight', '', '知らない家の夕ごはんで、ふるさとの夕ごはんを、はじめて思い出した。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 166 おそい者どうし（ならんで歩くと、遠い森が近い）
+  C.push({
+    id: 'almatina', shape: 'おそい者どうし', name: 'アルマティナ', sub: 'りんごの森の町', time: 'morning', screens: 5, far: 'autumn_morning', farBack: 'snow_peaks_noon', timeBack: 'dusk', map: [43.2, 76.9],
+    hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,240,210,.06)', bscale: 1.0,
+    props: [['tree_autumn', 450, 260], ['berry_basket', 1350, 50], ['tree_autumn', 2350, 270], ['stump', 3300, 50], ['big_tree2', 4250, 340]],
+    buildings: [['house_small', 800, 0.8], ['stable', 1850, 0.75]],
+    npcs: [
+      { id: 'dana', name: 'ダナ', actor: 'schoolgirl', x: 1000, face: 1 },
+      { id: 'arman', name: 'りんご畑のアルマン', actor: 'ranchhand', x: 2100, face: -1 },
+      { id: 'zhanar', name: 'ジャナルばあちゃん', actor: 'herbgranny', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'wildapple', name: '森のいちばん古い木', x: 3950, verb: 'あるく' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['horse_bay', 1600], ['crow', 2700]],
+    talk: {
+      dana(S) {
+        const f = S.f;
+        if (S.back && f.aml_done) return [['npc', 'normal', 'お父さんが、森の木の種を、畑のはしに植えたの。ばあちゃんと、わたしと、三人で。']];
+        if (S.back) return [['npc', 'normal', '……ばあちゃん、ことしは、森に行かなかった。']];
+        if (f.aml_done) return [['npc', 'normal', 'ばあちゃん、帰ってきた！ ふくろ、りんごでいっぱい。']];
+        if (f.aml_da) return [['npc', 'normal', '森のりんご、すっぱいけど、おいしいよ。']];
+        f.aml_da = true;
+        return [['me', '', '（ずっと、ひとりで歩いてきた。……きょうは、それが、少しだけ重い）'], ['npc', 'normal', 'ダナよ。旅の人、このすっぱいりんご、食べる？ 山の森の、野生の木の実なの。'], ['npc', 'normal', 'ばあちゃんは毎年、秋になると、森のいちばん古い木まで歩くの。……でも、ことしは、ひざが痛いって。'], ['npc', 'normal', 'お父さんの畑のりんごは、病気で、葉っぱが黒くなっちゃった。']];
+      },
+      arman(S) {
+        const f = S.f;
+        if (S.back && f.aml_done) return [['npc', 'normal', '森の木の枝を、畑の木につぐことにした。……迷信じゃ、なかったな。']];
+        if (S.back) return [['npc', 'normal', '畑の木を、半分、切った。']];
+        if (f.aml_done) return [['npc', 'normal', '……森の木の葉は、ほんとうに、青かったのか。']];
+        if (f.aml_ar) return [['npc', 'normal', '森の木は病気にならん、なんて、迷信だよ。']];
+        f.aml_ar = true;
+        return [['npc', 'normal', 'りんご畑のアルマンだ。……森のりんご？ 小さくて、すっぱい。売りものにならん。'], ['npc', 'normal', '畑の木が、病気でな。薬をまいても、止まらん。……ことしは、だめかもしれん。'], ['npc', 'normal', 'ばあちゃんは、森の古い木は病気にならんと言う。……そんなの、迷信だよ。']];
+      },
+      zhanar(S) {
+        const f = S.f;
+        if (S.back && f.aml_done) return [['npc', 'normal', 'こんどは、ダナと歩いたよ。……あの子の足は、速すぎてね。']];
+        if (S.back) return [['npc', 'normal', '……あの木は、まだ、立っているかね。']];
+        if (f.aml_done) return [['npc', 'normal', 'ひとりじゃ、行けなかったよ。……ありがとうね。']];
+        if (f.aml_zh) return [['npc', 'normal', '旅の人も、ずいぶん、ゆっくり歩くね。……いっしょに行こうか。']];
+        f.aml_zh = true;
+        return [['npc', 'normal', 'ジャナルだよ。むかしは、木の学者だった。……森のいちばん古い木までは、半日かかる。'], ['npc', 'normal', 'ひとりで行くのは、もう、こわくてね。足がおそいから、だれかといっしょだと、迷惑をかける。'], ['npc', 'normal', '……旅の人も、ずいぶん、ゆっくり歩くね。いっしょに行こうか。おそい者どうし。']];
+      },
+      wildapple(S) {
+        const f = S.f;
+        if (S.back && f.aml_done) return [['me', '', '（夕方の森の道。小さな足あとと、杖のあとが、ならんで続いている）']];
+        if (S.back) return [['me', '', '（夕方の森の道。落ちたりんごの、あまずっぱい匂い）']];
+        if (f.aml_done) return [['me', '', '（ふくろの中で、小さなりんごが、ころころ鳴る）']];
+        if (!(f.aml_da && f.aml_ar && f.aml_zh)) return [['me', '', '（山の斜面に、野生のりんごの森が広がっている）']];
+        f.aml_done = true;
+        return [['me', '', '（ジャナルと、ならんで、ゆっくり森の道をのぼる。……休むたびに、ジャナルが木の名前を教えてくれる）'], ['me', '', '（森のいちばん古いりんごの木。葉は、どれも青い。黒い病気の葉は、一枚もない）'], ['me', '', '（ジャナルが、落ちた実を、ふくろに集める。「この種を、アルマンに持って帰ろう。病気に強い木の種だよ」）'], ['insight', '', 'おそい者どうし、ならんで歩くと、遠い森が、近かった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 167 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9158,7 +9266,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 166 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 168 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
