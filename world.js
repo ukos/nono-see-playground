@@ -8684,7 +8684,7 @@
   C.push({
     id: 'zambina', shape: '月の虹', name: 'ザンビナ', sub: '雷の煙の滝', time: 'dusk', screens: 5, far: 'valley', farBack: 'mystic_night', timeBack: 'night', map: [-17.9, 25.9],
     hill: '#4a6a48', ground: ['#8a9a68', '#6a7a50', '#9aaa78'], tint: 'rgba(230,240,255,.06)', bscale: 1.0,
-    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['palm', 2300, 300], ['signboard', 3350, 80], ['waterfall', 4300, 340]],
+    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['palm', 2300, 300], ['signboard', 3350, 80], ['falls_wide', 4150, 320], ['moonbow', 4190, 120, (f) => f.zm_done, 110]],
     buildings: [['rondavel', 800, 0.8], ['rondavel', 1850, 0.75]],
     npcs: [
       { id: 'mutinta', name: 'ムティンタ', actor: 'girl', x: 1000, face: 1 },
@@ -8738,7 +8738,7 @@
   C.push({
     id: 'lebanona', shape: '千年の杉', name: 'レバノナ', sub: '杉の森の村', time: 'morning', screens: 5, far: 'misty_pines_dawn', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 36.0],
     hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(230,245,235,.06)', bscale: 1.0,
-    props: [['pine', 400, 280], ['stump', 1350, 50], ['pine', 2350, 300], ['stone_wall_low', 3200, 60], ['big_forest_tree', 4200, 400]],
+    props: [['pine', 400, 280], ['stump', 1350, 50], ['pine', 2350, 300], ['stone_wall_low', 3200, 60], ['cedar_giant', 4180, 380], ['cedar_seedling', 3870, 45, (f, back) => back && f.lb_done]],
     buildings: [['med_white', 800, 0.8], ['it_tuscan', 1850, 0.75]],
     npcs: [
       { id: 'elie', name: 'エリー', actor: 'greenboy', x: 1000, face: 1 },
