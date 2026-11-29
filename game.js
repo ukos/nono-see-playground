@@ -17,7 +17,10 @@ const present = n => (!n.when || n.when(st.flags, isBack(n.c))) && !st.flags[n.i
 const npcX = n => n.ax + (n.off || 0);
 // 帰り道かどうか（いちばん東まで行ってから、この国へ戻ってきた）。帰り専用の遠景・天候・時間帯・住人に使う
 const isBack = c => st.maxX >= c.x1 - 2 && st.x < c.x1;
-const farOf = c => (isBack(c) && c.farBack) || c.far;
+// 季節の遠景：assets/far/<遠景>_<季節>.webp があれば、帰り道のその季節にだけ使う（なければ色と舞うものだけで季節を出す）
+const SEASON_FAR = new Set([]);
+const farOf = c => { const f = (isBack(c) && c.farBack) || c.far, se = typeof seasonOf === 'function' && seasonOf(c);
+  return se && SEASON_FAR.has(`${f}_${se}`) ? `${f}_${se}` : f; };
 const timeOf = c => (isBack(c) && c.timeBack) || c.time || 'dusk';
 const nameOf = n => typeof n.name === 'function' ? n.name(st.flags) : n.name;
 const spriteOf = n => typeof n.sprite === 'function' ? n.sprite(st.flags) : n.sprite;
@@ -154,6 +157,35 @@ function fogTexture() {
     }
   }
   return fogTex = c;
+}
+// ---- 季節（帰り道だけ）：世界の果てで折り返したあと、ふるさとへ近づくにつれて、秋→冬→冬の終わり→春とめぐる
+const SEASONS = {
+  autumn: { name: '秋', tint: 'rgba(255,140,50,.09)', fall: { n: 26, col: ['#c8502a', '#e08a2a', '#d8b03a', '#a8402a'], kind: 'leaf' } },
+  winter: { name: '冬', tint: 'rgba(160,190,255,.11)', fall: { n: 70, col: ['#f8fbff'], kind: 'snow', cold: 1 } },
+  late: { name: '冬の終わり', tint: 'rgba(200,215,240,.06)', fall: { n: 24, col: ['#f8fbff'], kind: 'snow', cold: 1 } },
+  spring: { name: '春', tint: 'rgba(255,180,210,.07)', fall: { n: 30, col: ['#f8c8d8', '#fbe0ea', '#f0a8c0'], kind: 'petal' } }
+};
+function seasonOf(c) {
+  if (!st.flags._end || !c) return null;
+  return c.i >= 150 ? 'autumn' : c.i >= 100 ? 'winter' : c.i >= 50 ? 'late' : 'spring';
+}
+const sfall = [];
+function drawSeason(c, dt, camDx) {
+  const k = seasonOf(c); if (!k) { sfall.length = 0; return; }
+  const S = SEASONS[k]; g.fillStyle = S.tint; g.fillRect(0, 0, W, H);
+  const lat = Math.abs((c.map || [45])[0]), f = S.fall;
+  // 雪は、寒い土地だけ（赤道に近い国の冬は、乾いた季節として色だけ変える）
+  const n = f.cold ? (lat >= 25 ? (k === 'late' && lat < 40 ? 0 : f.n) : 0) : f.n;
+  while (sfall.length < n) sfall.push({ x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 6, vr: (Math.random() - .5) * 2, v: Math.random(), ph: Math.random() * 6, c: f.col[Math.floor(Math.random() * f.col.length)] });
+  sfall.length = Math.min(sfall.length, n);
+  for (const p of sfall) {
+    p.y += (f.kind === 'snow' ? 30 : 22 + p.v * 14) * dt; p.x += Math.sin(st.t * 1.1 + p.ph) * 22 * dt - camDx * (.5 + p.v * .4); p.r += p.vr * dt;
+    if (p.y > GROUND + 30) { p.y = -10; p.x = Math.random() * W; }
+    if (p.x < -10) p.x += W + 20; if (p.x > W + 10) p.x -= W + 20;
+    g.fillStyle = p.c;
+    if (f.kind === 'snow') { const z = 2 + p.v * 2; g.fillRect(p.x, p.y, z, z); }
+    else { g.save(); g.translate(p.x, p.y); g.rotate(p.r); f.kind === 'petal' ? g.fillRect(-3, -2, 6, 4) : g.fillRect(-4, -2, 8, 4); g.restore(); }
+  }
 }
 function drawWeather(cam, nx) {
   const p = WX[wx.type], k = wx.k;
@@ -644,7 +676,8 @@ function drawPrompt(cam) {
   g.fillStyle = '#f6eee6'; g.fillText('▼' + label, x, by + 23);
 }
 function drawHUD(c) {
-  const rest = `　${TIME[timeOf(c)].name}・${WN[wx.next || wx.type]}` + (countdownOn(c) ? (c.i ? `・あと${c.i}か国` : '・ふるさと') : '');
+  const se = seasonOf(c);
+  const rest = `　${TIME[timeOf(c)].name}・${WN[wx.next || wx.type]}` + (se ? `・${SEASONS[se].name}` : '') + (countdownOn(c) ? (c.i ? `・あと${c.i}か国` : '・ふるさと') : '');
   g.textAlign = 'left';
   g.font = 'bold 15px "M PLUS Rounded 1c",sans-serif'; const nw = g.measureText(c.name).width;
   g.font = '15px "M PLUS Rounded 1c",sans-serif';
@@ -664,8 +697,10 @@ function countLabel(c) {
   if (c.i === 0) return 'ふるさと';
   return `ふるさとまで あと ${c.i} か国` + (c.i % 25 === 0 ? '　ひとつの地方を抜けた' : '');
 }
+let lastSeason = null;
 function showBanner(c) {
-  const b = $('banner'); b.innerHTML = `${esc(c.name)}<small>${esc(c.sub || '')}　${esc(countLabel(c))}</small>`;
+  const se = seasonOf(c), turn = se && se !== lastSeason ? `<small>季節は、${SEASONS[se].name}</small>` : ''; lastSeason = se;
+  const b = $('banner'); b.innerHTML = `${esc(c.name)}<small>${esc(c.sub || '')}　${esc(countLabel(c))}</small>${turn}`;
   b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2600);
 }
 
@@ -732,6 +767,7 @@ function frame(ts) {
   g.fillStyle = cc.tint || 'rgba(80,40,90,.10)'; g.fillRect(0, 0, W, H);
   const tl = TIME[timeOf(cc)]; if (tl.fill) { g.fillStyle = tl.fill; g.fillRect(0, 0, W, H); }
   drawWeather(cam, st.x - cam);
+  drawSeason(cc, busy ? 0 : dt, camDx);
   drawPrompt(cam); drawHUD(cc);
   requestAnimationFrame(frame);
 }
