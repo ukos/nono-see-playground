@@ -9659,7 +9659,7 @@
     id: 'pitcairna', shape: '小舟でむかえる船', name: 'ピトケアナ', sub: '港のない島', time: 'noon', screens: 5, far: 'storm_sea', farBack: 'sea_dusk', timeBack: 'dusk', map: [-25.1, -130.1],
     hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(220,230,240,.07)', bscale: 1.0,
     weatherBack: { clear: 8, wind: 2 },
-    props: [['palm', 400, 300], ['ship_crates', 1350, 60], ['tree_green', 2300, 260], ['ship_rope', 3300, 40], ['canoe', 3900, 60], ['rock2', 4500, 100]],
+    props: [['palm', 400, 300], ['ship_crates', 1350, 60], ['tree_green', 2300, 260], ['ship_rope', 3300, 40], ['longboat', 3980, 120], ['parcel', 3780, 32, (f, back) => !back && f.ptc_done], ['glasses_case', 3780, 26, (f, back) => back && f.ptc_done], ['rock2', 4500, 100]],
     buildings: [['house_small', 800, 0.75], ['nordic_red', 1850, 0.7]],
     npcs: [
       { id: 'mia', name: 'ミア', actor: 'baker_girl', x: 1000, face: 1 },
@@ -9713,7 +9713,7 @@
   C.push({
     id: 'galapagona', shape: '郵便樽', name: 'ガラパゴナ', sub: '郵便樽の島', time: 'morning', screens: 5, far: 'beach_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-1.3, -90.4],
     hill: '#5a5a48', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
-    props: [['cactus', 400, 180], ['rock2', 1350, 90], ['cactus', 2300, 200], ['ship_barrels', 3950, 80], ['rock', 4500, 70]],
+    props: [['cactus', 400, 180], ['rock2', 1350, 90], ['cactus', 2300, 200], ['post_barrel', 3960, 150], ['letter_bundle', 3830, 32, (f, back) => back && f.glp_done], ['marine_iguana', 4450, 60]],
     buildings: [['sea_shop', 800, 0.7], ['house_small', 1850, 0.75]],
     npcs: [
       { id: 'luciagp', name: 'ルシア', actor: 'girl', x: 1000, face: 1 },
@@ -9767,7 +9767,7 @@
   C.push({
     id: 'tokelauna', shape: '分け前の島', name: 'トケラウナ', sub: '分け前の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-9.2, -171.8],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,250,235,.05)', bscale: 1.0,
-    props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['bucket', 3300, 40], ['ship_crates', 3800, 50], ['palm', 4550, 320]],
+    props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['bucket', 3300, 40], ['fish_piles', 3950, 45, (f, back) => !back], ['shell_line', 3950, 16, (f, back) => back && f.tkl_done], ['tuna', 1180, 38, (f, back) => !back && !f.tkl_done], ['palm', 4550, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['thatched_farm', 1850, 0.7]],
     npcs: [
       { id: 'sionetk', name: 'シオネ', actor: 'swimboy', x: 1000, face: 1 },
@@ -9823,7 +9823,7 @@
     farBack: 'sea_morning', timeBack: 'morning', weatherBack: { clear: 8, wind: 2 },
     ship: true, sea: true, map: [-48.9, -123.4],
     hill: '#1a2030', ground: ['#7a5e44', '#4e3a2a', '#8a6e50'], tint: 'rgba(30,40,70,.08)', bscale: 1.0,
-    props: [['ship_crates', 450, 100], ['ship_mast', 1500, 430], ['ship_rope', 2100, 50], ['ship_wheel', 2950, 130], ['ship_mast', 3900, 440], ['ship_lantern', 4400, 150]],
+    props: [['ship_crates', 450, 100], ['ship_mast', 1500, 430], ['ship_rope', 2100, 50], ['ship_wheel', 2950, 130], ['ship_mast', 3900, 440], ['ship_lantern', 4400, 150], ['ship_telescope', 3700, 80], ['space_dot', 4050, 26, (f, back) => !back && f.alb_done, 240]],
     buildings: [],
     npcs: [
       { id: 'kaialb', name: '見習いのカイ', actor: 'apprentice', x: 1000, face: 1 },
