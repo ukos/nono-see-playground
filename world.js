@@ -10311,7 +10311,7 @@
   C.push({
     id: 'surinana', shape: 'わからないから行ってみる', name: 'スリナナ', sub: '川のほとりの木の町', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.8, -55.2],
     hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(255,230,205,.07)', bscale: 1.0,
-    props: [['palm', 400, 300], ['stool', 1350, 40], ['tree_green', 2350, 270], ['pier', 3300, 70], ['tea_table', 3950, 60, null, 1], ['canoe', 4350, 50], ['palm', 4650, 300]],
+    props: [['palm', 400, 300], ['stool', 1350, 40], ['tree_green', 2350, 270], ['pier', 3300, 70], ['river_desk', 3950, 70, null, 1], ['river_ferry', 4400, 75], ['palm', 4650, 300]],
     buildings: [['white_mansion', 800, 0.7], ['house_large', 1850, 0.7]],
     npcs: [
       { id: 'dewin', name: 'デウィン', actor: 'sa_schoolboy', x: 1000, face: 1 },
@@ -10365,7 +10365,7 @@
   C.push({
     id: 'roraimana', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'sea_of_clouds_night', timeBack: 'dusk', map: [5.2, -60.8],
     hill: '#4a4a40', ground: ['#5a5a50', '#3a3a30', '#6a6a60'], tint: 'rgba(225,230,240,.10)', bscale: 1.0,
-    props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['rock2', 3300, 120], ['border_stone', 3950, 90, null, 1], ['rock_moss', 4550, 100]],
+    props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['tepui_rocks', 3300, 140], ['pebble_toad', 3620, 24], ['porter_basket', 1160, 55], ['triple_marker', 3960, 105, null, 1], ['rock_moss', 4550, 100]],
     buildings: [],
     npcs: [
       { id: 'yanik', name: '荷運び見習いのヤニク', actor: 'chullo', x: 1000, face: 1 },
@@ -10418,9 +10418,9 @@
 
 // ---------------------------------------------------------------- 189 帰りたくなる場所（馬は、どこまで走っても知っている）
   C.push({
-    id: 'pampana', shape: '帰りたくなる場所', name: 'パンパナ', sub: '地平線の草原', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-36.6, -61.5],
+    id: 'pampana', shape: '帰りたくなる場所', name: 'パンパナ', sub: '地平線の草原', time: 'dusk', screens: 5, far: 'wheat_noon', farBack: 'steppe_night', timeBack: 'night', map: [-36.6, -61.5],
     hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
-    props: [['haystack', 450, 110], ['nofence', 1350, 60], ['haystack', 2350, 120], ['nofence', 3300, 60], ['tree_olive', 4000, 280], ['nofence', 4650, 60]],
+    props: [['haystack', 450, 110], ['nofence', 1350, 60], ['haystack', 2350, 120], ['nofence', 3300, 60], ['pickup_truck', 2300, 70, (f, back) => !back], ['ombu_tree', 4050, 320], ['horse_luna', 3760, 95, (f, back) => !back && f.pmp_done], ['nofence', 4650, 60]],
     buildings: [['ar_estancia', 800, 0.75], ['stable', 1850, 0.75]],
     npcs: [
       { id: 'solpa', name: 'ソル', actor: 'farmgirl', x: 1000, face: 1 },
@@ -10474,7 +10474,7 @@
   C.push({
     id: 'gaimana', shape: '歌の中のふるさと', name: 'ガイマナ', sub: '遠いふるさとのお茶の町', time: 'dusk', screens: 5, far: 'valley', farBack: 'steppe_night', timeBack: 'night', map: [-43.3, -65.5],
     hill: '#7a7a58', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,235,215,.07)', bscale: 1.0,
-    props: [['tree_green', 400, 260], ['wall_flowers', 1350, 90], ['tree_autumn', 2350, 260], ['tea_table', 3700, 60], ['stool', 3900, 40], ['tree_green', 4600, 260]],
+    props: [['tree_green', 400, 260], ['wall_flowers', 1350, 90], ['tree_autumn', 2350, 260], ['tea_set', 3700, 65], ['song_stage', 4080, 100, null, 1], ['tree_green', 4600, 260]],
     buildings: [['uk_terrace', 800, 0.75], ['house_large', 1850, 0.7], ['uk_tudor', 3850, 0.75]],
     npcs: [
       { id: 'rhian', name: 'リアン', actor: 'braidgirl', x: 1000, face: 1 },
