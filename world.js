@@ -8360,7 +8360,7 @@
   C.push({
     id: 'mzabna', shape: '同じ高さの町', name: 'ムザブナ', sub: '白い屋根の谷の町', time: 'morning', screens: 5, far: 'desert', farBack: 'twilight', timeBack: 'dusk', map: [32.5, 3.7],
     hill: '#a08868', ground: ['#d8c8a8', '#b8a888', '#e8d8b8'], tint: 'rgba(255,248,235,.05)', bscale: 1.0,
-    props: [['palm', 400, 300], ['stone_well', 1400, 90], ['palm', 2400, 310], ['rock', 3300, 60], ['palm', 4500, 300]],
+    props: [['palm', 400, 300], ['stone_well', 1400, 90], ['palm', 2400, 310], ['rock', 3300, 60], ['roof_hole_wall', 1130, 55, (f, back) => back && f.mz_done, 1], ['palm', 4500, 300]],
     buildings: [['mideast_white', 750, 0.8], ['mideast_white', 1700, 0.8], ['mideast_white', 2650, 0.8], ['mideast_white', 3600, 0.8]],
     npcs: [
       { id: 'yacine', name: 'ヤシン', actor: 'boy_cap', x: 950, face: 1 },
@@ -8373,12 +8373,12 @@
     talk: {
       yacine(S) {
         const f = S.f;
-        if (S.back && f.mz_done) return [['npc', 'normal', '父さんと、屋上の低い壁に、小さな穴をあけたの。……となりの家の子と、そこから話せるんだ。'], ['npc', 'normal', '高い場所より、こっちのほうが、いいや。……誕生日の、おくりもの。']];
+        if (S.back && f.mz_done) return [['npc', 'normal', '集めたれんがで、父さんとブラヒムさんと、屋上の壁に、のぞき穴を組んだの。……となりの子と、そこから話せるんだ。'], ['npc', 'normal', '高い場所より、こっちのほうが、いいや。……誕生日の、おくりもの。']];
         if (S.back) return [['npc', 'normal', '……屋上、もう一階、ほしいな。']];
-        if (f.mz_done) return [['npc', 'normal', '同じ高さだから、だれの空も、ふさがない……？']];
+        if (f.mz_done) return [['npc', 'normal', '同じ高さだから、だれの空も、ふさがない……？ ……れんが、どうしよう。']];
         if (f.mz_ya) return [['npc', 'normal', '同じ高さなんて、つまんないよ。']];
         f.mz_ya = true;
-        return [['me', '', '（男の子が、白い屋根の上から、となりの屋根をにらんでいる）'], ['npc', 'normal', 'この町の家は、ぜんぶ同じ高さなの。だれも、となりより高い家を、建てちゃいけないんだって。'], ['npc', 'normal', 'あしたは、ぼくの誕生日。屋上に、もう一階たてたいの。町じゅうが見わたせるのに。……父さんも、ゆるしてくれない。'], ['me', '', '（同じ高さの町。……どうしてだろう。半分だけ信じて、確かめてみよう）']];
+        return [['me', '', '（男の子が、白い屋根の上から、となりの屋根をにらんでいる）'], ['npc', 'normal', 'この町の家は、ぜんぶ同じ高さなの。だれも、となりより高い家を、建てちゃいけないんだって。'], ['npc', 'normal', 'あしたは、ぼくの誕生日。屋上に、もう一階たてたいの。……父さんは、ゆるしてくれない。'], ['npc', 'normal', 'でも、れんがを、こっそり集めておいたんだ。……今夜、屋上に積むつもり。ないしょだよ。'], ['me', '', '（同じ高さの町。……どうしてだろう。半分だけ信じて、確かめてみよう）']];
       },
       fatmamz(S) {
         const f = S.f;
@@ -8391,12 +8391,12 @@
       },
       brahim(S) {
         const f = S.f;
-        if (S.back && f.mz_done) return [['npc', 'normal', 'もう一階のかわりに、壁に穴をあける工事を、たのまれた。……いちばん、うれしい仕事だった。']];
+        if (S.back && f.mz_done) return [['npc', 'normal', 'あの子と父親が、壁に穴をあけるのを手伝った。……集めたれんがで、ふちを組んでやった。いちばん、うれしい仕事だった。']];
         if (S.back) return [['npc', 'normal', '夕方の白い壁は、桃色になる。']];
         if (f.mz_done) return [['npc', 'normal', '見たか。……屋根が、ひとつの広場みたいだったろう。']];
         if (f.mz_br) return [['npc', 'normal', '塔にのぼって、見てごらん。……口で言うより、早い。']];
         f.mz_br = true;
-        return [['npc', 'normal', 'わしは、この町の石工だ。……この町でいちばん高いのは、礼拝の塔だけだ。人の家は、みんな同じ高さ。'], ['npc', 'normal', 'なぜかって？ ……自分で塔にのぼって、見てごらん。'], ['npc', 'normal', 'あの子の父親に、もう一階の工事をたのまれた。……ことわった。だが、あの子の顔を見ると、つらい。']];
+        return [['npc', 'normal', 'わしは、この町の石工だ。……この町でいちばん高いのは、礼拝の塔だけだ。人の家は、みんな同じ高さ。'], ['npc', 'normal', 'なぜかって？ ……自分で塔にのぼって、見てごらん。'], ['npc', 'normal', 'あの子が、れんがを集めとるのは知っとる。……今夜あたり、ひとりで積む気だろう。崩れたら、けがをする。']];
       },
       minaret(S) {
         const f = S.f;
@@ -8414,7 +8414,7 @@
   C.push({
     id: 'gabona', shape: '波に乗るカバ', name: 'ガボナ', sub: 'カバの来る浜', time: 'morning', screens: 5, far: 'beach_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-2.3, 9.6],
     hill: '#3a6a48', ground: ['#d8c8a0', '#b8a880', '#e8d8b0'], tint: 'rgba(255,250,235,.05)', bscale: 1.0,
-    props: [['palm', 400, 310], ['big_forest_tree', 1400, 330], ['palm', 2400, 320], ['canoe', 3300, 60], ['palm', 4500, 300]],
+    props: [['palm', 400, 310], ['big_forest_tree', 1400, 330], ['palm', 2400, 320], ['canoe', 3300, 60], ['hippo_wave', 4120, 110, (f, back) => !back && f.gb_done, 1], ['hippo_sand', 4160, 70, (f, back) => back && f.gb_done, 1], ['palm', 4550, 300]],
     buildings: [['thatched_farm', 750, 0.8], ['stilt_house', 1750, 0.75], ['thatched_farm', 2800, 0.75]],
     npcs: [
       { id: 'ndong', name: 'ンドン', actor: 'islandboy', x: 950, face: 1 },
