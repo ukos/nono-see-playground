@@ -1,7 +1,7 @@
 == 国: モンゴーラ（風の草原）
 〔4番目の国／広さ 6 画面／夕暮れ／遠景 highland〕
 〔天候：晴れ 30%、強風 50%、台風 10%、小雨 10%〕
-〔建物：yurt_smoke、sheep_pen、yurt、stable、yurt／小物：rock、bush、watchtower、rock2〕
+〔建物：yurt_smoke、sheep_pen、yurt、stable、yurt／小物：rock、bush、tower_ivy、rock2〕
 〔住人（西から）：アイラ（羊飼い） @1900、バトゥ（馬飼い） @4200〕
 
 〔行き〕

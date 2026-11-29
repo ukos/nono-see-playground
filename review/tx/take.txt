@@ -1,7 +1,7 @@
 == 国: ジャポネ（棚田の里）
 〔2番目の国／広さ 5 画面／朝／遠景 rice_terraces_morning〕
 〔天候：晴れ 30%、小雨 50%、霧 10%、強風 10%〕
-〔建物：machiya、teahouse、nagaya、samurai_mansion／小物：torii、stone_lantern、pine、stone_lantern、jp_castle〕
+〔建物：machiya、teahouse、nagaya、samurai_mansion／小物：lantern_pole、stone_lantern、pine、stone_lantern、jp_castle〕
 〔住人（西から）：ハナ（苗運び） @650、トメばあ（田の持ち主） @1700、ケンタ @2550、峠の若い衆 @4350〕
 
 〔行き〕
