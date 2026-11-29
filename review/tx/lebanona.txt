@@ -1,7 +1,7 @@
 == 国: レバノナ（杉の森の村）
 〔158番目の国／広さ 5 画面／朝／遠景 misty_pines_dawn〕
 〔天候：晴れ 60%、霧 30%、強風 10%〕
-〔建物：med_white、it_tuscan／小物：pine、stump、pine、stone_wall_low、big_forest_tree〕
+〔建物：med_white、it_tuscan／小物：pine、stump、pine、stone_wall_low、cedar_giant、cedar_seedling〕
 〔住人（西から）：エリー @1000、森番のナダ @2050、ブトロスじいさん @3100〕
 
 〔行き〕

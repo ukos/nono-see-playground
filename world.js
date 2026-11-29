@@ -8788,7 +8788,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 159 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 159 砂の上の船（つかれて休んだ影で、話されなかった海の話を聞く）
+  C.push({
+    id: 'aralina', shape: '砂の上の船', name: 'アラリナ', sub: '砂の上の船の町', time: 'noon', screens: 5, far: 'desert', farBack: 'steppe_night', timeBack: 'dusk', map: [43.8, 59.0],
+    hill: '#9a8a68', ground: ['#c8b890', '#a89870', '#d8c8a0'], tint: 'rgba(255,245,220,.07)', bscale: 1.0,
+    props: [['boat_wreck', 450, 120], ['ship_anchor', 1400, 60], ['boat_wreck', 2450, 130], ['tea_table', 3200, 60], ['boat_wreck', 4150, 160], ['tree_dead', 4600, 200]],
+    buildings: [['house_small', 800, 0.75], ['adobe', 1850, 0.7]],
+    npcs: [
+      { id: 'daniyar', name: 'ダニヤル', actor: 'herdboy', x: 1000, face: 1 },
+      { id: 'ismail', name: 'イスマイルじいさん', actor: 'in_elder', x: 2100, face: -1 },
+      { id: 'gulnaramq', name: 'お茶屋のグリナラ', actor: 'scarfwoman', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'shipshade', name: '砂の上の船の影', x: 3950, verb: 'やすむ' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['camel', 1600], ['crow', 2700]],
+    talk: {
+      daniyar(S) {
+        const f = S.f;
+        if (S.back && f.mq_done) return [['npc', 'normal', 'じいちゃんの話、ぜんぶ、船に描いてる。チョウザメと、波と、カモメ。'], ['npc', 'normal', '海は、帰ってこないかもしれない。……でも、ここに描いておけば、みんなが見る。']];
+        if (S.back) return [['npc', 'normal', '……海、見たことないんだ。']];
+        if (f.mq_done) return [['npc', 'normal', 'じいちゃん、海の話、してた！ ……チョウザメって、どのくらい大きいの？']];
+        if (f.mq_da) return [['npc', 'normal', 'じいちゃん、海の話だけは、してくれない。']];
+        f.mq_da = true;
+        return [['me', '', '（足が重い。……ここのところ、ずっと重い）'], ['me', '', '（男の子が、さびた船の腹に、白いペンキで何か描いている）'], ['npc', 'normal', 'ぼく、ダニヤル。この船、じいちゃんが船長だったんだって。……むかし、ここは海だったの。'], ['npc', 'normal', '海はいま、百キロも向こう。ぼく、見たことない。……じいちゃんに聞くと、だまって船の中に入っちゃう。']];
+      },
+      ismail(S) {
+        const f = S.f;
+        if (S.back && f.mq_done) return [['npc', 'normal', '毎日、昼すぎに、あの子に話しとる。……話すと、海が、少し近くなる。']];
+        if (S.back) return [['npc', 'normal', '夕方の砂は、波の形をしとる。']];
+        if (f.mq_done) return [['npc', 'normal', '……寝とる人になら、話せると思ったんだ。あの子が聞いとったとは。']];
+        if (f.mq_is) return [['npc', 'normal', '帰ってこない海の話を聞かせて、何になる。']];
+        f.mq_is = true;
+        return [['npc', 'normal', 'わしはイスマイル。……旅の人、ずいぶん、足を引きずっとるな。'], ['npc', 'normal', '海の話？ ……あの子には、せん。帰ってこない海の話を聞かせて、何になる。'], ['npc', 'normal', '……わしは毎日、昼すぎは、あの船の影で、じっとしとる。']];
+      },
+      gulnaramq(S) {
+        const f = S.f;
+        if (S.back && f.mq_done) return [['npc', 'normal', '船の絵を見に、お客さんが来るようになったの。……ほんの、ちょっとだけね。']];
+        if (S.back) return [['npc', 'normal', '……きょうも、お客さんは、ゼロ。']];
+        if (f.mq_done) return [['npc', 'normal', '顔色、もどったわね。……もう一杯、飲んでいきなさい。']];
+        if (f.mq_gu) return [['npc', 'normal', 'ほら、座って。……船の影で、少し休んでいきなさい。']];
+        f.mq_gu = true;
+        return [['npc', 'normal', 'お茶屋のグリナラよ。……ちょっと、旅の人、顔が真っ白。ほら、水。'], ['npc', 'normal', '海がなくなってから、この町に来る人は、めったにいないの。お客さんは、一週間ぶり。'], ['npc', 'normal', 'だから、ちょっとくらい、世話を焼かせて。……船の影で、休んでいきなさい。']];
+      },
+      shipshade(S) {
+        const f = S.f;
+        if (S.back && f.mq_done) return [['me', '', '（夕方の船の腹に、白いペンキで、大きな魚と波が描かれている）']];
+        if (S.back) return [['me', '', '（夕方の砂の上に、船の影が、長くのびている）']];
+        if (f.mq_done) return [['me', '', '（船の影は、ひんやりしている）']];
+        if (!(f.mq_da && f.mq_is && f.mq_gu)) return [['me', '', '（砂の上に、さびた船が、何そうも横たわっている）']];
+        f.mq_done = true;
+        return [['me', '', '（グリナラの水を持って、さびた船の影に、腰をおろす）'], ['me', '', '（目をつぶると、となりで、イスマイルじいさんの声。「このへんでは、むかし、チョウザメがとれてな」）'], ['me', '', '（眠りかけの旅人に、じいさんは海の話をつづける。……船の向こうで、ダニヤルがペンキの手をとめている）'], ['insight', '', 'つかれて休んだ船の影で、話されなかった海の話が、はじめて聞こえた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 160 人の波の駅（知らない手に、引っぱりあげられる）
+  C.push({
+    id: 'mumbaina', shape: '人の波の駅', name: 'ムンバイナ', sub: '人の波の駅', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'sea_night', timeBack: 'night', map: [19.0, 72.8],
+    hill: '#3a3a48', ground: ['#787068', '#585048', '#888078'], tint: 'rgba(255,220,180,.06)', bscale: 1.0,
+    props: [['lantern_pole', 400, 220], ['stool', 1300, 40], ['signboard', 2300, 90], ['lantern_pole', 3300, 220], ['tea_table', 3500, 60], ['lantern_pole', 4500, 220]],
+    buildings: [['city_building', 750, 0.9], ['in_market', 1800, 0.8], ['glass_tower', 2800, 1.1]],
+    npcs: [
+      { id: 'raju', name: 'くつみがきのラジュ', actor: 'graykid', x: 1000, face: 1 },
+      { id: 'ganesh', name: '弁当配りのガネーシュ', actor: 'turban', x: 2050, face: -1 },
+      { id: 'meera', name: 'チャイ売りのメーラ', actor: 'sari', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'platform', name: '夜のホーム', x: 3950, verb: 'のる' }],
+    weather: { clear: 7, drizzle: 3 },
+    animals: [['crow', 1500], ['dog_brown', 2600]],
+    talk: {
+      raju(S) {
+        const f = S.f;
+        if (S.back && f.mb_done) return [['npc', 'normal', 'あの夜から、毎晩、最後の電車で、だれかを引っぱりあげてる。……こんどは、ぼくが手をのばす番。']];
+        if (S.back) return [['npc', 'normal', '……最後の電車、行っちゃった。']];
+        if (f.mb_done) return [['npc', 'normal', '間に合った！ ……旅の人も、いっしょに引っぱってもらったね。']];
+        if (f.mb_ra) return [['npc', 'normal', '急いで！ 最後の電車、もうすぐ来ちゃう。']];
+        f.mb_ra = true;
+        return [['me', '', '（人、人、人。……どっちへ行けばいいのか、わからない。サンダルのひもが、ぷつんと切れた）'], ['npc', 'normal', 'あ、旅の人、ひもが切れてる。貸して。ぼく、ラジュ。くつみがきだよ。'], ['npc', 'normal', '……はい、直った。お代は、いらない。'], ['npc', 'normal', 'でも、ぼく、もう行かなきゃ。最後の電車で、夜の学校に行くんだ。……今夜、乗れなかったら、また休み。']];
+      },
+      ganesh(S) {
+        const f = S.f;
+        if (S.back && f.mb_done) return [['npc', 'normal', 'やめた次の日から、駅に来て、迷子に道を教えとる。……ばあさんは、あきれとるがね。']];
+        if (S.back) return [['npc', 'normal', '四十年。……長いようで、短かった。']];
+        if (f.mb_done) return [['npc', 'normal', 'ばあさんの弁当、うまかったろう。']];
+        if (f.mb_ga) return [['npc', 'normal', 'ひとりじゃ、多すぎる。……ほら、食べなさい。']];
+        f.mb_ga = true;
+        return [['npc', 'normal', 'わしはガネーシュ。弁当配りを、四十年やった。……きょうで、おしまいだ。'], ['npc', 'normal', '四十年、一つもまちがえなかった。なのに最後の日に、届け先のわからん弁当が、一つ残った。'], ['npc', 'normal', 'ふたをあけたら、うちのばあさんの字だ。「おつかれさま」。……わしあてだったよ。'], ['npc', 'normal', '旅の人、ふらふらじゃないか。半分、食べてくれ。ひとりじゃ、多すぎる。']];
+      },
+      meera(S) {
+        const f = S.f;
+        if (S.back && f.mb_done) return [['npc', 'normal', 'ラジュが、夜の学校で習ったことを、わたしに教えてくれるの。……チャイを売りながらね。']];
+        if (S.back) return [['npc', 'normal', '……弟、また学校を休んだの。']];
+        if (f.mb_done) return [['npc', 'normal', 'ラジュ、乗れた？ ……よかった。']];
+        if (f.mb_me) return [['npc', 'normal', '最後の電車は、戸がしまらないまま走るの。……ひとりじゃ、乗れないわよ。']];
+        f.mb_me = true;
+        return [['npc', 'normal', 'チャイ売りのメーラよ。……旅の人、最後の電車に乗るの？'], ['npc', 'normal', 'すごい人よ。戸がしまらないまま走るの。……ひとりじゃ、乗れないわよ。'], ['npc', 'normal', 'わたしの弟も、それで夜の学校に行ってるの。ラジュっていうの。……わたしは、やめたけど。']];
+      },
+      platform(S) {
+        const f = S.f;
+        if (S.back && f.mb_done) return [['me', '', '（夜のホーム。最後の電車の入り口で、ラジュが、だれかに手をのばしている）']];
+        if (S.back) return [['me', '', '（夜のホーム。最後の電車が、人をのせて出ていった）']];
+        if (f.mb_done) return [['me', '', '（電車が走りだす。開いたままの戸から、夜の風が入ってくる）']];
+        if (!(f.mb_ra && f.mb_ga && f.mb_me)) return [['me', '', '（夜のホーム。人の波が、つぎつぎに、電車へ吸いこまれていく）']];
+        f.mb_done = true;
+        return [['me', '', '（最後の電車が、すべりこんでくる。戸のない入り口に、人がぎっしりぶらさがっている）'], ['me', '', '（足がすくんだとき、中から、いくつもの手がのびてきた。……知らない手に、ぐいと引っぱりあげられる）'], ['me', '', '（となりで、ラジュも、だれかに引っぱりあげられている。「間に合った！」）'], ['insight', '', '人の波の中で、知らない手が、ぼくを電車の中へ引っぱりあげた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 161 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8833,7 +8941,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 160 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 162 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

@@ -1,7 +1,7 @@
 == 国: ザンビナ（雷の煙の滝）
 〔157番目の国／広さ 5 画面／夕暮れ／遠景 valley〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：rondavel、rondavel／小物：big_tree1、bush、palm、signboard、waterfall〕
+〔建物：rondavel、rondavel／小物：big_tree1、bush、palm、signboard、falls_wide、moonbow〕
 〔住人（西から）：ムティンタ @1000、ムティンタのばあちゃん @2050、見張りのバンダ @3150〕
 
 〔行き〕
