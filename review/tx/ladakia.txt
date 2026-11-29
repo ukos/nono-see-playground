@@ -1,7 +1,7 @@
 == 国: ラダキア（高い峠の村）
 〔161番目の国／広さ 5 画面／朝／遠景 snow_peaks_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：pk_mountain、white_plinth_house、pk_mountain／小物：prayer_flags、rock2、cairn_built、prayer_flags、rock〕
+〔建物：ladakh_house、white_plinth_house、ladakh_house／小物：prayer_flags、rock2、chorten、prayer_flags、apricot_tray、rock〕
 〔住人（西から）：タシ @1000、ドルマ（タシの妹） @2100、アマ（薬草のばあちゃん） @3100〕
 
 〔行き〕

@@ -1,7 +1,7 @@
 == 国: ホンコナ（雨の坂の町）
 〔162番目の国／広さ 5 画面／夜／遠景 city_lights_night〕
 〔天候：台風 60%、スコール 40%〕
-〔建物：cn_tower、city_building、cn_teahouse／小物：lantern_pole、signboard、stool、lantern_pole、tea_table、lantern_pole〕
+〔建物：cn_tower、hk_tenement、hk_tenement／小物：lantern_pole、signboard、stool、lantern_pole、tea_table、neon_on、neon_off、lantern_pole〕
 〔住人（西から）：配達のカーヤン @1000、店の梁さん @2100、ネオン職人の偉さん @3100〕
 
 〔行き〕
