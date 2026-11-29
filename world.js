@@ -9329,7 +9329,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 169 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 169 波の地図（見えない島まで、海には道がある）
+  C.push({
+    id: 'marshana', shape: '波の地図', name: 'マーシャナ', sub: '波の地図の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [7.1, 171.2],
+    hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
+    props: [['palm', 400, 310], ['ship_rope', 1350, 40], ['palm', 2300, 320], ['pier', 3500, 70], ['canoe', 3900, 60], ['palm', 4600, 320]],
+    buildings: [['sea_stilt', 800, 0.75], ['sea_shop', 1850, 0.75]],
+    npcs: [
+      { id: 'jebro', name: 'ジェブロ', actor: 'swimboy2', x: 1000, face: 1 },
+      { id: 'lajon', name: 'ラジョンじいさん', actor: 'old_fisher', x: 2100, face: -1 },
+      { id: 'linej', name: 'リネジ（ジェブロの母さん）', actor: 'islander', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'outrigger', name: 'じいさんのカヌー', x: 3950, verb: 'わたる' }],
+    weather: { clear: 7, wind: 3 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      jebro(S) {
+        const f = S.f;
+        if (S.back && f.msh_done) return [['npc', 'normal', 'あれから、ひとりで、魚の島まで行ってきた。……じいちゃんの波の地図を持って。']];
+        if (S.back) return [['npc', 'normal', '……まだ、外の海に、出たことないんだ。']];
+        if (f.msh_done) return [['npc', 'normal', 'となりの島まで行って、帰ってきた！ ……波って、ほんとうに、道があるんだね。']];
+        if (f.msh_je) return [['npc', 'normal', '歩いては、行けないよ。……カヌーだけ。']];
+        f.msh_je = true;
+        return [['me', '', '（島が、小さい。まわりは、海しかない。……ここから先は、歩いていけない）'], ['npc', 'normal', 'ジェブロ。……旅の人、となりの島に行くの？ 歩いては、行けないよ。カヌーだけ。'], ['npc', 'normal', 'きょうの夕方、じいちゃんのカヌーで、わたるんだ。ぼくの、はじめての外の海。'], ['npc', 'normal', 'じいちゃん、目が、ほとんど見えないんだ。……それでも、行くって。']];
+      },
+      lajon(S) {
+        const f = S.f;
+        if (S.back && f.msh_done) return [['npc', 'normal', '波の地図は、ジェブロにやった。……わしの目は、もう、あの子の背中にある。']];
+        if (S.back) return [['npc', 'normal', '……波は、きょうも、同じところで曲がっとる。']];
+        if (f.msh_done) return [['npc', 'normal', 'わしは、ほとんど寝とった。……読んだのは、ジェブロだ。']];
+        if (f.msh_la) return [['npc', 'normal', '海は、何もないように見えて、道だらけだよ。']];
+        f.msh_la = true;
+        return [['npc', 'normal', 'ラジョンだ。目は、もう、ほとんど見えん。でも、波は、体で読める。'], ['me', '', '（ヤシの葉の芯と貝で組んだ、ふしぎな格子を見せてくれる）'], ['npc', 'normal', '波の地図だ。島にぶつかって曲がる波の道を、しるしてある。……海は、何もないように見えて、道だらけだよ。'], ['npc', 'normal', 'ジェブロには、波の読み方を、まだ半分しか教えとらん。……きょうで、のこりの半分を渡す。']];
+      },
+      linej(S) {
+        const f = S.f;
+        if (S.back && f.msh_done) return [['npc', 'normal', '帰ってきたあの子、ひと晩で、少し大きくなってた。']];
+        if (S.back) return [['npc', 'normal', '……あの子は、まだ、島の中。']];
+        if (f.msh_done) return [['npc', 'normal', 'おかえり。……ふたりとも、日に焼けたね。']];
+        if (f.msh_li) return [['npc', 'normal', '旅の人、あの子を、見ていてあげて。']];
+        f.msh_li = true;
+        return [['npc', 'normal', 'リネジよ。ジェブロの母さん。……あの子のお父さんは、遠くの漁に出ていて、いないの。'], ['npc', 'normal', '目の見えないじいちゃんが、あの子をのせて、外の海に出るなんて……わたしは、こわい。'], ['npc', 'normal', 'でも、旅の人がいっしょなら、少しは安心。……あの子を、見ていてあげて。']];
+      },
+      outrigger(S) {
+        const f = S.f;
+        if (S.back && f.msh_done) return [['me', '', '（朝の浜。カヌーの中に、ヤシの葉の格子が、だいじそうにしまってある）']];
+        if (S.back) return [['me', '', '（朝の浜。カヌーが、浜に引きあげてある）']];
+        if (f.msh_done) return [['me', '', '（体が、まだ、波にゆられている気がする）']];
+        if (!(f.msh_je && f.msh_la && f.msh_li)) return [['me', '', '（浜に、片側にうきのついた、細いカヌーがある）']];
+        f.msh_done = true;
+        return [['me', '', '（夕方、ラジョンのカヌーに、ジェブロとならんで乗る。島が、うしろで、すぐに小さくなる）'], ['me', '', '（まわりは、海だけ。……こわい。でも、ラジョンは目をとじたまま、「ほら、波がこっちから曲がってきた」と言う）'], ['me', '', '（ジェブロが、カヌーの底に寝ころんで、波を背中で読む。「わかった！」……夜明け前、となりの島のヤシが見えた）'], ['insight', '', '波の地図をもらうと、見えない島までも、海には道があった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 170 海の底の石（見えなくても、みんなが知っている）
+  C.push({
+    id: 'yapna', shape: '海の底の石', name: 'ヤップナ', sub: '石のお金の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [9.5, 138.1],
+    hill: '#3a6a48', ground: ['#a8a880', '#888860', '#b8b890'], tint: 'rgba(230,255,235,.05)', bscale: 1.0,
+    props: [['palm', 400, 320], ['stone_wall_low', 1350, 60], ['palm', 2300, 320], ['stone_tablet', 3300, 110], ['stone_tablet', 3700, 130], ['palm', 4500, 320]],
+    buildings: [['thatched_farm', 800, 0.75], ['stilt_house', 1850, 0.75]],
+    npcs: [
+      { id: 'tamag', name: 'タマグ', actor: 'leafkid', x: 1000, face: 1 },
+      { id: 'mara', name: 'マラ（タマグのおば）', actor: 'florist', x: 2100, face: -1 },
+      { id: 'falan', name: '石の番のファラン', actor: 'na_elder', x: 3100, face: -1 }
+    ],
+    places: [{ id: 'stonepath', name: '石のお金の道', x: 3950, verb: 'ふれる' }],
+    weather: { clear: 7, drizzle: 2, wind: 1 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      tamag(S) {
+        const f = S.f;
+        if (S.back && f.yp_done) return [['npc', 'normal', 'おばさんの石、ぼくが毎日、ふいてるんだ。……帰ってくるまで、ぴかぴかにしとく。']];
+        if (S.back) return [['npc', 'normal', '……見えないお金なんて、って、また言われた。']];
+        if (f.yp_done) return [['npc', 'normal', '……みんな、知ってるんだ。見えなくても。']];
+        if (f.yp_ta) return [['npc', 'normal', '見えないお金なんて、ないのと同じだって。']];
+        f.yp_ta = true;
+        return [['npc', 'normal', 'タマグ。……旅の人、道ばたの、大きな石の輪、見た？ この島の、お金なんだ。'], ['npc', 'normal', 'うちの家のお金は、海の底にある。ひいひいじいちゃんが、遠い島から運ぶとちゅうで、しずんだんだって。'], ['npc', 'normal', '友だちは、「見えないお金なんて、ないのと同じ」って、わらうんだ。']];
+      },
+      mara(S) {
+        const f = S.f;
+        if (S.back && f.yp_done) return [['npc', 'normal', 'あした、出るの。……島のみんなが、わたしの石を一つ、道にならべてくれた。'], ['npc', 'normal', 'わたしがいないあいだも、ここにあるって。']];
+        if (S.back) return [['npc', 'normal', '……船の日が、近いの。']];
+        if (f.yp_done) return [['npc', 'normal', '……わすれられないって、こういうことかしら。']];
+        if (f.yp_ma) return [['npc', 'normal', '海って、あいだにあると、なんでも見えなくするから。']];
+        f.yp_ma = true;
+        return [['npc', 'normal', 'マラよ。タマグのおば。……来月、遠くの大きな島に、働きに行くの。船で、何日も。'], ['npc', 'normal', '遠くに行ったら、島のみんな、わたしのこと、わすれちゃうんじゃないかって。'], ['npc', 'normal', '……海って、あいだにあると、なんでも見えなくするから。'], ['me', '', '（……ぼくも、ふるさとから、こんなに遠い。花野の村の人は、ぼくを、おぼえているだろうか）']];
+      },
+      falan(S) {
+        const f = S.f;
+        if (S.back && f.yp_done) return [['npc', 'normal', '海の底の石の話をしたら、子どもらが、自分の家の石のことも、聞きにくるようになった。']];
+        if (S.back) return [['npc', 'normal', '石は、きょうも、ここにある。']];
+        if (f.yp_done) return [['npc', 'normal', '見たかね。……見えんものを、みんなが見とったろう。']];
+        if (f.yp_fa) return [['npc', 'normal', 'わしが死んだら、だれが、海の底の石の話をするかね。']];
+        f.yp_fa = true;
+        return [['npc', 'normal', 'ファランだ。この道の、石のお金の番をしとる。'], ['npc', 'normal', 'タマグの家の石は、百年前に海にしずんだ。だれも見とらん。……でも、島の年寄りは、あの家の石だと知っとる。'], ['npc', 'normal', 'わしが死んだら、だれが、海の底の石の話をするかね。']];
+      },
+      stonepath(S) {
+        const f = S.f;
+        if (S.back && f.yp_done) return [['me', '', '（夕方の道。大きな石の輪のならびの、いちばんはしに、新しい小さな石が一つ、ふえている）']];
+        if (S.back) return [['me', '', '（夕方の道。石の輪に、長い影がのびている）']];
+        if (f.yp_done) return [['me', '', '（石の輪は、ひんやりして、ざらざらしている）']];
+        if (!(f.yp_ta && f.yp_ma && f.yp_fa)) return [['me', '', '（道ばたに、人の背より大きな、穴のあいた石の輪が、ずらりとならんでいる）']];
+        f.yp_done = true;
+        return [['me', '', '（大きな石の輪に、手をあてる。ファランが、海のほうを指さす。「タマグの石は、あの沖の底だ」）'], ['me', '', '（もちろん、何も見えない。……なのに、通りかかる人が、みんな沖を見て、「ああ、タマグの家の石だね」と言う）'], ['me', '', '（子どもも、年寄りも、同じことを言う。マラが、じっと聞いている）'], ['insight', '', '見えない海の底の石も、島じゅうの人が、あると知っていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 171 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9374,7 +9482,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 170 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 172 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
