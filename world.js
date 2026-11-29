@@ -8792,7 +8792,7 @@
   C.push({
     id: 'aralina', shape: '砂の上の船', name: 'アラリナ', sub: '砂の上の船の町', time: 'noon', screens: 5, far: 'desert', farBack: 'steppe_night', timeBack: 'dusk', map: [43.8, 59.0],
     hill: '#9a8a68', ground: ['#c8b890', '#a89870', '#d8c8a0'], tint: 'rgba(255,245,220,.07)', bscale: 1.0,
-    props: [['boat_wreck', 450, 120], ['ship_anchor', 1400, 60], ['boat_wreck', 2450, 130], ['tea_table', 3200, 60], ['boat_wreck', 4150, 160], ['tree_dead', 4600, 200]],
+    props: [['rusty_ship', 450, 130], ['ship_anchor', 1400, 60], ['rusty_ship', 2450, 150], ['tea_table', 3200, 60], ['rusty_ship', 4250, 210, (f, back) => !(back && f.mq_done)], ['rusty_ship_painted', 4250, 150, (f, back) => back && f.mq_done], ['tree_dead', 4700, 200]],
     buildings: [['house_small', 800, 0.75], ['adobe', 1850, 0.7]],
     npcs: [
       { id: 'daniyar', name: 'ダニヤル', actor: 'herdboy', x: 1000, face: 1 },
@@ -8846,7 +8846,7 @@
   C.push({
     id: 'mumbaina', shape: '人の波の駅', name: 'ムンバイナ', sub: '人の波の駅', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'sea_night', timeBack: 'night', map: [19.0, 72.8],
     hill: '#3a3a48', ground: ['#787068', '#585048', '#888078'], tint: 'rgba(255,220,180,.06)', bscale: 1.0,
-    props: [['lantern_pole', 400, 220], ['stool', 1300, 40], ['signboard', 2300, 90], ['lantern_pole', 3300, 220], ['tea_table', 3500, 60], ['lantern_pole', 4500, 220]],
+    props: [['lantern_pole', 400, 220], ['stool', 1300, 40], ['tiffin_crate', 2250, 60], ['tea_table', 3350, 60], ['platform_canopy', 3750, 250], ['commuter_train', 4350, 170]],
     buildings: [['city_building', 750, 0.9], ['in_market', 1800, 0.8], ['glass_tower', 2800, 1.1]],
     npcs: [
       { id: 'raju', name: 'くつみがきのラジュ', actor: 'graykid', x: 1000, face: 1 },
