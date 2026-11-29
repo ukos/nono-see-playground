@@ -1,7 +1,7 @@
 == 国: ガラパゴナ（郵便樽の島）
 〔176番目の国／広さ 5 画面／朝／遠景 beach_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：sea_shop、house_small／小物：cactus、rock2、cactus、ship_barrels、rock〕
+〔建物：sea_shop、house_small／小物：cactus、rock2、cactus、post_barrel、letter_bundle、marine_iguana〕
 〔住人（西から）：ルシア @1000、漁師のペドロ @2100、樽の番のハシント @3150〕
 
 〔行き〕

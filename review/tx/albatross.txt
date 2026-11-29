@@ -1,7 +1,7 @@
 == 国: アルバトロス号（船の上・陸からいちばん遠い海）
 〔178番目の国／広さ 5 画面／夜／遠景 sea_night〕
 〔天候：晴れ 70%、強風 30%〕
-〔建物：／小物：ship_crates、ship_mast、ship_rope、ship_wheel、ship_mast、ship_lantern〕
+〔建物：／小物：ship_crates、ship_mast、ship_rope、ship_wheel、ship_mast、ship_lantern、ship_telescope、space_dot〕
 〔住人（西から）：見習いのカイ @1000、マルギット船長 @2100、コックのオリー @3150〕
 
 〔行き〕

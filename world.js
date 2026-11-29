@@ -9873,7 +9873,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 179 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 179 煮えたつ湖への道（湖より、歩いてきた道をおぼえている）
+  C.push({
+    id: 'dominicana', shape: '煮えたつ湖への道', name: 'ドミニカナ', sub: '煮えたつ湖の山', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'mountains', timeBack: 'dusk', map: [15.3, -61.3],
+    hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(220,240,225,.07)', bscale: 1.0,
+    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['big_forest_tree', 2350, 330], ['signboard', 3300, 80], ['rock_moss', 3700, 90], ['onsen_pool', 4200, 70]],
+    buildings: [['treehouse', 800, 0.7], ['house_small', 1850, 0.75]],
+    npcs: [
+      { id: 'jace', name: 'ジェイス', actor: 'herdboy', x: 1000, face: 1 },
+      { id: 'benjamin', name: '案内人のベンジャミン', actor: 'ca_elder', x: 2100, face: -1 },
+      { id: 'lorna', name: 'ローナばあちゃん', actor: 'ru_granny', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'boilinglake', name: '煮えたつ湖', x: 3950, verb: 'のぞく' }],
+    weather: { clear: 5, drizzle: 4, fog: 1 },
+    animals: [['crow', 1500], ['hen', 2600]],
+    talk: {
+      jace(S) {
+        const f = S.f;
+        if (S.back && f.dmn_done) return [['npc', 'normal', '試験、合格したよ。……ベンジャミンさんが、「お客にあわせて、とまったから」って。']];
+        if (S.back) return [['npc', 'normal', '……試験、来年だって。']];
+        if (f.dmn_done) return [['npc', 'normal', '日が暮れる前に、もどれた！ ……ローナさん、湖で泣いてた。']];
+        if (f.dmn_ja) return [['npc', 'normal', '日が暮れるまでに、行って、もどってくるんだ。']];
+        f.dmn_ja = true;
+        return [['npc', 'normal', 'ジェイス！ ……旅の人、煮えたつ湖に行くの？ 案内するよ。……ぼくが。'], ['npc', 'normal', 'きょうは、ぼくの案内人の試験なんだ。ベンジャミンさんが足をくじいて、ひとりで行けって。'], ['npc', 'normal', '日が暮れるまでに、お客を湖まで連れていって、もどってくる。……お客は、旅の人が、はじめて。']];
+      },
+      benjamin(S) {
+        const f = S.f;
+        if (S.back && f.dmn_done) return [['npc', 'normal', 'あの子、こんどは、谷の鳥の名前を、わしに聞きにくる。']];
+        if (S.back) return [['npc', 'normal', '足首は、まだ、はれとる。']];
+        if (f.dmn_done) return [['npc', 'normal', '……もどったか。ジェイス、顔つきが、ちがうな。']];
+        if (f.dmn_be) return [['npc', 'normal', 'ジェイスは、道しか見とらん。']];
+        f.dmn_be = true;
+        return [['npc', 'normal', '案内人のベンジャミンだ。四十年。……足首をやって、きょうは、留守番だ。'], ['npc', 'normal', 'ジェイスは、道はおぼえとる。でも、道しか見とらん。谷の湯気も、鳥の声も、見とらん。'], ['npc', 'normal', '……旅の人。あんた、なんで歩いとる。車も、船もあるだろうに。'], ['me', '', '（……すぐには、答えが出なかった）']];
+      },
+      lorna(S) {
+        const f = S.f;
+        if (S.back && f.dmn_done) return [['npc', 'normal', '四回目で、やっと行けたの。……五回目も、行こうかしら。']];
+        if (S.back) return [['npc', 'normal', '四回目は、来年ね。']];
+        if (f.dmn_done) return [['npc', 'normal', '行けたわ。……足は、がくがくだけど。']];
+        if (f.dmn_lo) return [['npc', 'normal', 'ゆっくりで、よければ、まぜてもらえるかしら。']];
+        f.dmn_lo = true;
+        return [['npc', 'normal', 'ローナよ。煮えたつ湖まで、三回、行きかけて、三回とも、とちゅうの谷で、ひきかえしたの。'], ['npc', 'normal', 'もう七十。……四回目が、最後かもしれない。'], ['npc', 'normal', 'ジェイスの試験に、まぜてもらえるかしら。……ゆっくりで、よければ。']];
+      },
+      boilinglake(S) {
+        const f = S.f;
+        if (S.back && f.dmn_done) return [['me', '', '（夕方の山道の入り口。ジェイスの字で「とまる場所」と書いた木の札が、何本も立っている）']];
+        if (S.back) return [['me', '', '（夕方の山道の入り口。湯気のにおいが、ここまでとどく）']];
+        if (f.dmn_done) return [['me', '', '（足が、まだ、山道の形をおぼえている）']];
+        if (!(f.dmn_ja && f.dmn_be && f.dmn_lo)) return [['me', '', '（森の奥へ、ぬかるんだ山道がのびている。遠くで、湯気が立っている）']];
+        f.dmn_done = true;
+        return [['me', '', '（ジェイスを先頭に、ローナと三人で山道を三時間。湯気の谷をこえる。ジェイスは、ローナにあわせて、何度もとまった）'], ['me', '', '（白い湯気のむこうで、灰色の湖が、ぼこぼこと煮えたっている）'], ['me', '', '（ローナが、すわりこんで笑う。「湖より、ここまでの道のほうが、ずっときれいだったわね」……ジェイスが、うなずいた）'], ['insight', '', '三時間歩いて見た湖より、歩いてきた道のほうを、よくおぼえていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 180 行くだけの火（空へ一瞬の火を、こぐ舟から見送る）
+  C.push({
+    id: 'guianana', shape: '行くだけの火', name: 'ギアナナ', sub: 'ロケットの見える川', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.2, -52.8],
+    hill: '#2a4a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(255,225,200,.07)', bscale: 1.0,
+    props: [['palm', 400, 300], ['canoe', 1350, 50], ['big_tree2', 2350, 320], ['stump', 3300, 50], ['pier', 3700, 70], ['canoe', 4000, 50], ['palm', 4600, 300]],
+    buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
+    npcs: [
+      { id: 'nadia', name: 'ナディア', actor: 'tribekid', x: 1000, face: 1 },
+      { id: 'aboni', name: '舟大工のアボニじいちゃん', actor: 'island_fisher', x: 2100, face: -1 },
+      { id: 'claire', name: 'クレール（ナディアの母）', actor: 'researcher', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'riverlaunch', name: '夕方の川', x: 3950, verb: 'みおくる' }],
+    weather: { clear: 7, drizzle: 3 },
+    animals: [['crow', 1500], ['duck', 3500]],
+    talk: {
+      nadia(S) {
+        const f = S.f;
+        if (S.back && f.gyn_done) return [['npc', 'normal', 'お母さんと、じいちゃんと、三人で、次のロケットを、舟から見たの！']];
+        if (S.back) return [['npc', 'normal', '……雲で、のびちゃった。']];
+        if (f.gyn_done) return [['npc', 'normal', '見えた！ ……あっというまに、星になった。']];
+        if (f.gyn_na) return [['npc', 'normal', 'ロケットなら、宇宙まで、十分なのに。']];
+        f.gyn_na = true;
+        return [['npc', 'normal', 'ナディア！ 旅の人、きょうの夕方、ロケットが飛ぶの。川のむこうの基地から。'], ['npc', 'normal', 'お母さんは、ロケットを作ってる人。きょうは、いちばんいそがしい日だから、いっしょには見られないの。'], ['npc', 'normal', '旅の人は、なんで歩いてるの？ ロケットなら、宇宙まで、十分なのに。'], ['me', '', '（……やっぱり、答えられない）']];
+      },
+      aboni(S) {
+        const f = S.f;
+        if (S.back && f.gyn_done) return [['npc', 'normal', 'こわかったが、……あれは、きれいだった。舟も、ひとり分、よぶんに作った。']];
+        if (S.back) return [['npc', 'normal', '舟は、きょうも、作りかけだ。']];
+        if (f.gyn_done) return [['npc', 'normal', '……ふるえたぞ。でも、見た。']];
+        if (f.gyn_ab) return [['npc', 'normal', 'あんな火の柱は、こわいんだ。']];
+        f.gyn_ab = true;
+        return [['npc', 'normal', 'アボニだ。川の舟を、一本の木から作っとる。'], ['npc', 'normal', 'ロケット？ ……見たことはない。あんな火の柱は、こわいんだ。夕方は、舟を作っとるしな。'], ['npc', 'normal', 'ナディアが、ひとりで見るのを、さみしがっとる。……わかっとるんだが。']];
+      },
+      claire(S) {
+        const f = S.f;
+        if (S.back && f.gyn_done) return [['npc', 'normal', '打ち上げのあと、父の舟で、家まで帰ったの。……川は、ゆっくりで、いいわね。']];
+        if (S.back) return [['npc', 'normal', 'まだ、打ち上げの日が、決まらないの。']];
+        if (f.gyn_done) return [['npc', 'normal', '晴れて、よかった。……あとで、ナディアに、話を聞かせてもらう。']];
+        if (f.gyn_cl) return [['npc', 'normal', 'ロケットは、行くだけで、帰ってこないの。']];
+        f.gyn_cl = true;
+        return [['npc', 'normal', 'クレールよ。ナディアの母。きょうの打ち上げの係なの。……空が晴れていれば、夕方。雲が出たら、また何日ものびる。'], ['npc', 'normal', 'ロケットは、行くだけで、帰ってこないの。……ナディアには、まだ言ってないけど、わたし、あれが少しさみしいのよ。']];
+      },
+      riverlaunch(S) {
+        const f = S.f;
+        if (S.back && f.gyn_done) return [['me', '', '（夜の川。舟着き場に、新しい木の舟が、二そうならんでいる）']];
+        if (S.back) return [['me', '', '（夜の川。むこう岸の基地に、赤いあかりが、ともっている）']];
+        if (f.gyn_done) return [['me', '', '（空の高いところに、白い煙のすじが、まだ、のこっている）']];
+        if (!(f.gyn_na && f.gyn_ab && f.gyn_cl)) return [['me', '', '（夕方の川。むこう岸の遠くに、白い塔が立っている）']];
+        f.gyn_done = true;
+        return [['me', '', '（アボニの舟に、ナディアと乗る。アボニは、こわいと言いながら、川のまん中まで、ゆっくりこぐ）'], ['me', '', '（夕方の空に、火の柱がのぼっていく。……数分で、星のひとつになった）'], ['me', '', '（ナディアが、手をふる。アボニは、櫂をにぎったまま、空を見ていた。「……帰りは、こいで帰るぞ」）'], ['insight', '', '空へ一瞬で行く火を、ゆっくりこぐ舟の上から、見送った。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 181 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9918,7 +10026,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 180 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 182 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

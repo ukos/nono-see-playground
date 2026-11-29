@@ -1,7 +1,7 @@
 == 国: トケラウナ（分け前の島）
 〔177番目の国／広さ 5 画面／昼／遠景 sea_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：sea_stilt、thatched_farm／小物：palm、canoe、palm、bucket、ship_crates、palm〕
+〔建物：sea_stilt、thatched_farm／小物：palm、canoe、palm、bucket、fish_piles、shell_line、tuna、palm〕
 〔住人（西から）：シオネ @1000、メレばあちゃん @2100、分け前の番のイオアネ @3150〕
 
 〔行き〕

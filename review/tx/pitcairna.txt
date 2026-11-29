@@ -1,7 +1,7 @@
 == 国: ピトケアナ（港のない島）
 〔175番目の国／広さ 5 画面／昼／遠景 storm_sea〕
 〔天候：強風 60%、小雨 40%〕
-〔建物：house_small、nordic_red／小物：palm、ship_crates、tree_green、ship_rope、canoe、rock2〕
+〔建物：house_small、nordic_red／小物：palm、ship_crates、tree_green、ship_rope、longboat、parcel、glasses_case、rock2〕
 〔住人（西から）：ミア @1000、舵とりのナイジェル @2100、カーリーンばあちゃん @3150〕
 
 〔行き〕
