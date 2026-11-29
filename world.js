@@ -8356,7 +8356,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 151 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 151 同じ高さの町（同じ高さの屋根は、だれの空もふさがない）
+  C.push({
+    id: 'mzabna', shape: '同じ高さの町', name: 'ムザブナ', sub: '白い屋根の谷の町', time: 'morning', screens: 5, far: 'desert', farBack: 'twilight', timeBack: 'dusk', map: [32.5, 3.7],
+    hill: '#a08868', ground: ['#d8c8a8', '#b8a888', '#e8d8b8'], tint: 'rgba(255,248,235,.05)', bscale: 1.0,
+    props: [['palm', 400, 300], ['stone_well', 1400, 90], ['palm', 2400, 310], ['rock', 3300, 60], ['palm', 4500, 300]],
+    buildings: [['mideast_white', 750, 0.8], ['mideast_white', 1700, 0.8], ['mideast_white', 2650, 0.8], ['mideast_white', 3600, 0.8]],
+    npcs: [
+      { id: 'yacine', name: 'ヤシン', actor: 'boy_cap', x: 950, face: 1 },
+      { id: 'fatmamz', name: 'となりのファトマ', actor: 'levant_woman', x: 2000, face: -1 },
+      { id: 'brahim', name: '石工のブラヒム', actor: 'ca_elder', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'minaret', name: '礼拝の塔の上', x: 3950, verb: 'のぼる' }],
+    weather: { clear: 9, wind: 1 },
+    animals: [['cat_white', 1500], ['crow', 2500], ['donkey', 3400]],
+    talk: {
+      yacine(S) {
+        const f = S.f;
+        if (S.back && f.mz_done) return [['npc', 'normal', '父さんと、屋上の低い壁に、小さな穴をあけたの。……となりの家の子と、そこから話せるんだ。'], ['npc', 'normal', '高い場所より、こっちのほうが、いいや。……誕生日の、おくりもの。']];
+        if (S.back) return [['npc', 'normal', '……屋上、もう一階、ほしいな。']];
+        if (f.mz_done) return [['npc', 'normal', '同じ高さだから、だれの空も、ふさがない……？']];
+        if (f.mz_ya) return [['npc', 'normal', '同じ高さなんて、つまんないよ。']];
+        f.mz_ya = true;
+        return [['me', '', '（男の子が、白い屋根の上から、となりの屋根をにらんでいる）'], ['npc', 'normal', 'この町の家は、ぜんぶ同じ高さなの。だれも、となりより高い家を、建てちゃいけないんだって。'], ['npc', 'normal', 'あしたは、ぼくの誕生日。屋上に、もう一階たてたいの。町じゅうが見わたせるのに。……父さんも、ゆるしてくれない。'], ['me', '', '（同じ高さの町。……どうしてだろう。半分だけ信じて、確かめてみよう）']];
+      },
+      fatmamz(S) {
+        const f = S.f;
+        if (S.back && f.mz_done) return [['npc', 'normal', 'あの子が、屋上の壁に穴をあけたって。……うちの孫と、さっそく、のぞきあってたわ。']];
+        if (S.back) return [['npc', 'normal', '夕方の屋上は、町じゅうの女の、おしゃべりの場所なの。']];
+        if (f.mz_done) return [['npc', 'normal', '同じ高さの意味？ ……わたしたちは、ただ、昔からの決まりを守ってきただけよ。']];
+        if (f.mz_fa) return [['npc', 'normal', 'お日さまは、うちの屋上にも、まっすぐとどくのよ。いまのところはね。']];
+        f.mz_fa = true;
+        return [['npc', 'normal', 'となりのファトマよ。……うちの屋上では、毎朝、洗たく物を干すの。お日さまが、まっすぐとどくのよ。'], ['npc', 'normal', 'あの子の家が一階高くなったら、うちの屋上は、お昼まで日かげ。……でも、言いにくいわね。'], ['npc', 'normal', 'この町の屋上は、ぜんぶつながってるの。夕方は、女たちが、屋上づたいにおしゃべりしに来るのよ。']];
+      },
+      brahim(S) {
+        const f = S.f;
+        if (S.back && f.mz_done) return [['npc', 'normal', 'もう一階のかわりに、壁に穴をあける工事を、たのまれた。……いちばん、うれしい仕事だった。']];
+        if (S.back) return [['npc', 'normal', '夕方の白い壁は、桃色になる。']];
+        if (f.mz_done) return [['npc', 'normal', '見たか。……屋根が、ひとつの広場みたいだったろう。']];
+        if (f.mz_br) return [['npc', 'normal', '塔にのぼって、見てごらん。……口で言うより、早い。']];
+        f.mz_br = true;
+        return [['npc', 'normal', 'わしは、この町の石工だ。……この町でいちばん高いのは、礼拝の塔だけだ。人の家は、みんな同じ高さ。'], ['npc', 'normal', 'なぜかって？ ……自分で塔にのぼって、見てごらん。'], ['npc', 'normal', 'あの子の父親に、もう一階の工事をたのまれた。……ことわった。だが、あの子の顔を見ると、つらい。']];
+      },
+      minaret(S) {
+        const f = S.f;
+        if (S.back && f.mz_done) return [['me', '', '（夕方の塔の上。屋上と屋上のあいだを、子どもたちが行き来している）']];
+        if (S.back) return [['me', '', '（夕方の塔の上。白い屋根が、桃色にそまっている）']];
+        if (f.mz_done) return [['me', '', '（屋上の洗たく物が、風に、いっせいにゆれている）']];
+        if (!(f.mz_ya && f.mz_fa && f.mz_br)) return [['me', '', '（町のまん中に、ひとつだけ高い、礼拝の塔がある）']];
+        f.mz_done = true;
+        return [['me', '', '（塔のらせん階段をのぼって、てっぺんから町を見おろす）'], ['me', '', '（白い屋根が、すきまなく、同じ高さでならんでいる。……町じゅうが、ひとつの大きな屋上みたいだ）'], ['me', '', '（どの屋上にも、日があたっている。洗たく物、ござ、遊ぶ子ども。……だれの空も、ふさがれていない）'], ['insight', '', '同じ高さの屋根は、だれの空も、ふさがないためだった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 152 波に乗るカバ（半分だけ信じたら、のこりの半分もほんとうだった）
+  C.push({
+    id: 'gabona', shape: '波に乗るカバ', name: 'ガボナ', sub: 'カバの来る浜', time: 'morning', screens: 5, far: 'beach_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-2.3, 9.6],
+    hill: '#3a6a48', ground: ['#d8c8a0', '#b8a880', '#e8d8b0'], tint: 'rgba(255,250,235,.05)', bscale: 1.0,
+    props: [['palm', 400, 310], ['big_forest_tree', 1400, 330], ['palm', 2400, 320], ['canoe', 3300, 60], ['palm', 4500, 300]],
+    buildings: [['thatched_farm', 750, 0.8], ['stilt_house', 1750, 0.75], ['thatched_farm', 2800, 0.75]],
+    npcs: [
+      { id: 'ndong', name: 'ンドン', actor: 'islandboy', x: 950, face: 1 },
+      { id: 'mbali', name: '姉のマバリ', actor: 'farmgirl', x: 2000, face: -1 },
+      { id: 'ondo', name: '漁師のオンドおじさん', actor: 'na_elder', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'surfbeach', name: '波打ちぎわ', x: 3950, verb: '見る' }],
+    weather: { clear: 6, wind: 3, squall: 1 },
+    animals: [['crow', 1500], ['hen', 2600], ['turtle', 4300]],
+    talk: {
+      ndong(S) {
+        const f = S.f;
+        if (S.back && f.gb_done) return [['npc', 'normal', '姉ちゃんが、あやまってくれたの。……それから、ふたりで、夕方までカバを見てた。'], ['npc', 'normal', 'ぼく、もう、うそはつかない。……ほんとのことを信じてもらえないのは、つらいから。']];
+        if (S.back) return [['npc', 'normal', '……カバ、きょうは、来ないのかな。']];
+        if (f.gb_done) return [['npc', 'normal', '見た？ 見たよね！ ……ほらね！ ほらね！']];
+        if (f.gb_nd) return [['npc', 'normal', 'ほんとに見たのに。……ほんとなのに。']];
+        f.gb_nd = true;
+        return [['me', '', '（男の子が、浜で、両手を広げて、波のまねをしている）'], ['npc', 'normal', '見たんだ！ カバが、波に乗ってたんだよ！ ざぶーんって、こう！'], ['npc', 'normal', 'でも、だれも信じてくれないの。姉ちゃんも「また、うそ」って。……ぼく、前に、ちょっとだけ、うそついたことあるから。'], ['me', '', '（カバが、波に？ ……さすがに、半分だけ信じておこう）']];
+      },
+      mbali(S) {
+        const f = S.f;
+        if (S.back && f.gb_done) return [['npc', 'normal', '弟に、あやまったわ。……カバより、あの子のほうが、うれしそうに波に乗ってた。']];
+        if (S.back) return [['npc', 'normal', '……あの子、まだ浜にいるの。']];
+        if (f.gb_done) return [['npc', 'normal', 'え……ほんとに？ ……あの子に、あやまらなきゃ。']];
+        if (f.gb_mb) return [['npc', 'normal', 'カバは、川の生きものよ。……海にいるわけないでしょ。たぶん。']];
+        f.gb_mb = true;
+        return [['npc', 'normal', 'ンドンの姉の、マバリ。……カバ？ ばかね。カバは川の生きものよ。海で波に乗るわけないでしょ。'], ['npc', 'normal', 'あの子、去年、「サメを素手でつかまえた」って言ったの。……うそだったのよ。'], ['npc', 'normal', 'でも……あんなに泣いて言うのは、はじめてなの。ちょっとだけ、気になってる。']];
+      },
+      ondo(S) {
+        const f = S.f;
+        if (S.back && f.gb_done) return [['npc', 'normal', '浜のみんなに、三十年前の話をした。……だれも、わらわなかった。ンドンのおかげだ。']];
+        if (S.back) return [['npc', 'normal', '夕方の波は、高くなる。……カバには、ちょうどいい。']];
+        if (f.gb_done) return [['npc', 'normal', '見たか。……三十年、だまっとったのが、はずかしいな。']];
+        if (f.gb_on) return [['npc', 'normal', 'わらわれるのが、こわくてな。……いい年をして。']];
+        f.gb_on = true;
+        return [['npc', 'normal', 'わしは漁師のオンド。……カバの話か。'], ['npc', 'normal', '……じつは、わしも、見たことがある。三十年前にな。'], ['npc', 'normal', 'でも、だれにも言わなかった。わらわれるのが、こわくてな。……ンドンは、わしより、勇気があるよ。']];
+      },
+      surfbeach(S) {
+        const f = S.f;
+        if (S.back && f.gb_done) return [['me', '', '（夕方の波打ちぎわ。砂の上に、大きな足あとが、海へ向かって続いている）']];
+        if (S.back) return [['me', '', '（夕方の波打ちぎわ。波が、高くなってきた）']];
+        if (f.gb_done) return [['me', '', '（沖のほうで、また、黒くて丸い背中が、波にのった）']];
+        if (!(f.gb_nd && f.gb_mb && f.gb_on)) return [['me', '', '（波打ちぎわ。大きな波が、つぎつぎと、くずれていく）']];
+        f.gb_done = true;
+        return [['me', '', '（波打ちぎわ。大きな波が、つぎつぎと、くずれていく）'], ['me', '', '（……波の中に、黒くて大きな、丸いもの。ざぶーん。カバが、波といっしょに、浜へすべってきた）'], ['me', '', '（カバは、のそりと起きあがり、また海へ入っていく。……どう見ても、遊んでいる）'], ['insight', '', '半分だけ信じたら、のこりの半分も、ほんとうだった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 153 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8401,7 +8509,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 152 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 154 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
