@@ -623,7 +623,7 @@ function drawPrompt(cam) {
   g.fillStyle = '#f6eee6'; g.fillText('▼' + label, x, by + 23);
 }
 function drawHUD(c) {
-  const rest = `　${TIME[timeOf(c)].name}・${WN[wx.next || wx.type]}`;
+  const rest = `　${TIME[timeOf(c)].name}・${WN[wx.next || wx.type]}` + (countdownOn(c) ? (c.i ? `・あと${c.i}か国` : '・ふるさと') : '');
   g.textAlign = 'left';
   g.font = 'bold 15px "M PLUS Rounded 1c",sans-serif'; const nw = g.measureText(c.name).width;
   g.font = '15px "M PLUS Rounded 1c",sans-serif';
@@ -636,8 +636,15 @@ function drawHUD(c) {
   g.fillStyle = '#f3a07a'; g.fillRect(26 + st.x / WORLD * bw - 3, 44, 6, 12);
 }
 let bannerT = null;
+// 帰り道（世界の果てで折り返したあと）は、「ふるさとまで あと○か国」と数え下げる
+function countdownOn(c) { return !!st.flags._end; }
+function countLabel(c) {
+  if (!countdownOn(c)) return `${c.i + 1} / ${C.length}`;
+  if (c.i === 0) return 'ふるさと';
+  return `ふるさとまで あと ${c.i} か国` + (c.i % 25 === 0 ? '　ひとつの地方を抜けた' : '');
+}
 function showBanner(c) {
-  const b = $('banner'); b.innerHTML = `${esc(c.name)}<small>${esc(c.sub || '')}　${c.i + 1} / ${C.length}</small>`;
+  const b = $('banner'); b.innerHTML = `${esc(c.name)}<small>${esc(c.sub || '')}　${esc(countLabel(c))}</small>`;
   b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), 2600);
 }
 

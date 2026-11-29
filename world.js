@@ -8248,7 +8248,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 149 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 149 うわさのワニ（こわいうわさは、子どもを守るさくだった）
+  C.push({
+    id: 'malawina', shape: 'うわさのワニ', name: 'マラウィナ', sub: '大きな湖の村', time: 'morning', screens: 5, far: 'lake_reeds_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-13.5, 34.6],
+    hill: '#4a6a48', ground: ['#c0a880', '#a08860', '#d0b890'], tint: 'rgba(255,245,230,.05)', bscale: 1.0,
+    props: [['palm', 400, 300], ['tree_green', 1400, 270], ['canoe', 2400, 60], ['reeds', 3300, 90], ['rock2', 3900, 90], ['palm', 4500, 300]],
+    buildings: [['thatched_farm', 750, 0.8], ['adobe', 1750, 0.8], ['thatched_farm', 2800, 0.75]],
+    npcs: [
+      { id: 'chikondi', name: 'チコンディ', actor: 'tribekid', x: 950, face: 1 },
+      { id: 'mphatso', name: 'ムパツォばあちゃん', actor: 'herbgranny', x: 2000, face: -1 },
+      { id: 'jamesmw', name: '兄のジェームズ', actor: 'fisherboy', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'rockpoint', name: '洗たく場の岩の先', x: 3950, verb: 'のぞく' }],
+    weather: { clear: 7, wind: 2, squall: 1 },
+    animals: [['hen', 1600], ['duck', 2600], ['crow', 3500]],
+    talk: {
+      chikondi(S) {
+        const f = S.f;
+        if (S.back && f.mw_done) return [['npc', 'normal', 'ばあちゃんに聞いたの。……「ワニがいるって言えば、だれも近づかないでしょ」って。'], ['npc', 'normal', '兄ちゃんと、浅いほうで漁をしたよ。魚、三びき。……ワニは、ばあちゃんの胸の中にいたんだね。']];
+        if (S.back) return [['npc', 'normal', '……ワニ、こわい。']];
+        if (f.mw_done) return [['npc', 'normal', 'ワニじゃなくて、深い穴？ ……ばあちゃん、うそをついてたの？']];
+        if (f.mw_ch) return [['npc', 'normal', 'ワニ、見た？ ……見てないなら、いないってこと？']];
+        f.mw_ch = true;
+        return [['me', '', '（男の子が、湖のほとりで、洗たく場のほうを、こわごわ見ている）'], ['npc', 'normal', '洗たく場の岩の先に、大きなワニがいるんだって。……ばあちゃんが、そう言ってた。'], ['npc', 'normal', 'だから、だれもあそこへ行かないの。でも兄ちゃんは、あの岩の先が、いちばん魚がとれるって。'], ['npc', 'normal', 'ぼく、あしたから、兄ちゃんと漁に出るの。……ワニがいたら、どうしよう。'], ['me', '', '（うわさは、半分だけ信じておこう。……あとの半分は、自分の目で）']];
+      },
+      mphatso(S) {
+        const f = S.f;
+        if (S.back && f.mw_done) return [['npc', 'normal', 'ワニは、わたしがつくったの。……五十年、だれも、あそこでおぼれなかったわ。'], ['npc', 'normal', 'チコンディには、ほんとのことを話した。……あの子、こんどは、自分の弟たちに、ワニの話をするんだって。']];
+        if (S.back) return [['npc', 'normal', '夕方の湖は、ワニより、波がこわいのよ。']];
+        if (f.mw_done) return [['npc', 'normal', '……見てきたのね。あそこは、急に深くなるの。わたしの兄さんが、子どものころ、あそこでおぼれかけたのよ。']];
+        if (f.mw_mp) return [['npc', 'normal', 'わたしの目が黒いうちは、あの岩の先へは、行かせないよ。']];
+        f.mw_mp = true;
+        return [['npc', 'normal', 'ワニ？ ……ええ、いるわよ。大きいのが。……見たことは、ないけど。'], ['npc', 'normal', 'とにかく、あの岩の先へは、行っちゃだめ。わたしの目が黒いうちはね。'], ['npc', 'normal', 'わたしが小さいころ、あの岩の先で……いいえ、なんでもないわ。']];
+      },
+      jamesmw(S) {
+        const f = S.f;
+        if (S.back && f.mw_done) return [['npc', 'normal', '浅いほうでも、魚はとれた。……ワニには、感謝しとくよ。いないけどな。']];
+        if (S.back) return [['npc', 'normal', 'あしたは、岩の先で、網を張る。……弟には、ないしょだ。']];
+        if (f.mw_done) return [['npc', 'normal', '深い穴だって？ ……あしたは、弟を連れて、あそこに行くつもりだった。']];
+        if (f.mw_ja) return [['npc', 'normal', '……ばあちゃんには、ないしょな。']];
+        f.mw_ja = true;
+        return [['npc', 'normal', 'チコンディの兄の、ジェームズ。……ワニ？ 子どもだましだよ。おれは、信じてない。'], ['npc', 'normal', 'あの岩の先は、魚がうようよいるんだ。……あしたは、弟を連れて、あそこで網を張る。'], ['npc', 'normal', '……ばあちゃんには、ないしょな。']];
+      },
+      rockpoint(S) {
+        const f = S.f;
+        if (S.back && f.mw_done) return [['me', '', '（夕方の岩の先。岩のはしに、小石が一列、ならべてある。……ここから先は行くな、のしるしだ）']];
+        if (S.back) return [['me', '', '（夕方の岩の先。黒い水が、静かにゆれている）']];
+        if (f.mw_done) return [['me', '', '（岩の先の水は、のぞきこむほど、黒い）']];
+        if (!(f.mw_ch && f.mw_mp && f.mw_ja)) return [['me', '', '（洗たく場の岩が、湖のほうへ、つき出している）']];
+        f.mw_done = true;
+        return [['me', '', '（洗たく場の岩の先。半分だけ信じて、そっと、のぞいてみる）'], ['me', '', '（ワニは、いない。……そのかわり、水の色が、急に、黒いほど深くなっている）'], ['me', '', '（足もとの岩は、ぬるりとすべる。……ここで足をとられたら、子どもは、あがってこられない）'], ['insight', '', 'こわいうわさは、だれかが子どもを守るために置いた、さくだった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 150 水のない木（見えないほど深く、根をのばしていた）
+  C.push({
+    id: 'bahrena', shape: '水のない木', name: 'バーレナ', sub: '砂漠の一本の木', time: 'morning', screens: 5, far: 'desert', farBack: 'oasis_night', timeBack: 'dusk', map: [26.0, 50.6],
+    hill: '#a08058', ground: ['#d8b888', '#b89868', '#e8c898'], tint: 'rgba(255,240,215,.06)', bscale: 1.0,
+    props: [['rock', 400, 60], ['cairn_built', 1400, 100], ['rock2', 2400, 90], ['rock', 3300, 60], ['big_tree1', 3950, 320]],
+    buildings: [['mideast_white', 750, 0.8], ['sea_shop', 1750, 0.75]],
+    npcs: [
+      { id: 'yousef', name: 'ユセフ', actor: 'sa_schoolboy', x: 950, face: 1 },
+      { id: 'abdullah', name: '木の案内人アブドゥッラー', actor: 'teaseller', x: 2050, face: -1 },
+      { id: 'nora', name: '土の研究者ノラ', actor: 'researcher', x: 3100, face: -1 }
+    ],
+    places: [{ id: 'lifetree', name: '一本の木の根もと', x: 3750, verb: 'のぞく' }],
+    weather: { clear: 9, wind: 1 },
+    animals: [['camel', 1600], ['crow', 2600]],
+    talk: {
+      yousef(S) {
+        const f = S.f;
+        if (S.back && f.bh_done) return [['npc', 'normal', '苗の植え方、かえたの。水を上からかけないで、根っこが、下へのびるように。'], ['npc', 'normal', '命の木は、魔法じゃなかった。……でも、四百年、下へのびつづけたのは、やっぱり、すごいね。']];
+        if (S.back) return [['npc', 'normal', '……魔法、ほしいな。']];
+        if (f.bh_done) return [['npc', 'normal', '根っこが、そんなに深く？ ……魔法じゃなかったの？']];
+        if (f.bh_yo) return [['npc', 'normal', '苗、また枯れちゃった。……三本目。']];
+        f.bh_yo = true;
+        return [['me', '', '（男の子が、砂漠のまん中に一本だけ立つ大きな木を、見上げている）'], ['npc', 'normal', '「命の木」っていうの。まわりに、水も川も、なんにもないのに、四百年も、ここに立ってるんだって。'], ['npc', 'normal', 'みんな、魔法の木だって言う。……ぼく、宿題で自分の木を植えたいの。でも、砂漠に植えた苗は、すぐ枯れちゃう。'], ['npc', 'normal', '魔法がないと、木は、育たないのかな。'], ['me', '', '（魔法か。……半分だけ信じて、確かめてみよう）']];
+      },
+      abdullah(S) {
+        const f = S.f;
+        if (S.back && f.bh_done) return [['npc', 'normal', 'きょうからは、旅の人に、こう言う。「この木は、下を向いて生きとる」とな。……魔法より、いい話だ。']];
+        if (S.back) return [['npc', 'normal', '夕方の木は、影が、砂漠のはしまでのびる。']];
+        if (f.bh_done) return [['npc', 'normal', '下を向いて生きとる……そうか、根のことだったのか。四十年、上ばかり見とったな。']];
+        if (f.bh_ab) return [['npc', 'normal', '旅の人には、魔法の木だと言うことにしとる。……そのほうが、よろこぶからな。']];
+        f.bh_ab = true;
+        return [['npc', 'normal', 'この木を案内して、四十年。……魔法か、だと？ ふふ、旅の人には、そう言うことにしとる。'], ['npc', 'normal', 'ほんとうは、わしにも、わからん。……わしの父さんは、「この木は、下を向いて生きとる」と言った。'], ['npc', 'normal', '父さんの言葉の意味は、いまだに、わからん。……年をとると、聞けなくなることが、ふえる。']];
+      },
+      nora(S) {
+        const f = S.f;
+        if (S.back && f.bh_done) return [['npc', 'normal', 'ユセフくんが、手伝いに来てくれたの。……掘るのは、わたしより、ずっと速いわ。']];
+        if (S.back) return [['npc', 'normal', '夕方は、穴の底が、ひんやりするの。']];
+        if (f.bh_done) return [['npc', 'normal', '根の先、見えた？ ……わたしにも、まだ見えないのよ。']];
+        if (f.bh_no) return [['npc', 'normal', '腰が……。あと一メートル、掘れるかしら。']];
+        f.bh_no = true;
+        return [['npc', 'normal', '土の研究をしてる、ノラよ。この木の根を調べに来たの。'], ['npc', 'normal', '根もとを掘ってみたら、根っこが、ずっと下までのびてたの。……どこまで続いてるのか、まだ、わからない。'], ['npc', 'normal', '根の先を見つけるまで、あと何メートル掘ればいいのか……腰が、もう、限界よ。']];
+      },
+      lifetree(S) {
+        const f = S.f;
+        if (S.back && f.bh_done) return [['me', '', '（夕方の根もと。穴のふちに、小さなスコップが二本、ならべて立ててある）']];
+        if (S.back) return [['me', '', '（夕方の根もと。木の影が、砂の上を、長くのびていく）']];
+        if (f.bh_done) return [['me', '', '（穴の底の根に、そっと手をあててみる。……ひんやりしている）']];
+        if (!(f.bh_yo && f.bh_ab && f.bh_no)) return [['me', '', '（大きな木の根もとに、深い穴が掘ってある）']];
+        f.bh_done = true;
+        return [['me', '', '（木の根もとに、研究の人が掘った深い穴。ひんやりした空気が、のぼってくる）'], ['me', '', '（のぞきこむと、太い根が、まっすぐ下へ、暗がりの奥まで、のびている）'], ['me', '', '（上では、葉が砂の風にゆれている。……下では、だれにも見えないところで、根が水をさがしつづけている）'], ['insight', '', '水のないところに立つ木は、見えないほど深く、根をのばしていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 151 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8293,7 +8401,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 150 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 152 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
