@@ -10745,7 +10745,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 195 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 195 帰りたくなる実（ふるさとへのおみやげ）
+  C.push({
+    id: 'calafatena', shape: '帰りたくなる実', name: 'カラファテナ', sub: '帰りたくなる実の村', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'steppe_night', timeBack: 'dusk', map: [-50.3, -72.3],
+    hill: '#6a6a50', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(245,235,255,.06)', bscale: 1.0,
+    props: [['bush', 400, 70], ['bush_berry', 1350, 80], ['signboard', 2300, 80], ['bush_berry', 3300, 80], ['bush_berry', 3950, 90, null, 1], ['bush', 4550, 70]],
+    buildings: [['house_small', 800, 0.75], ['ar_estancia', 1850, 0.7]],
+    npcs: [
+      { id: 'ailen', name: 'アイレン', actor: 'tribekid', x: 1000, face: 1 },
+      { id: 'rosaura', name: 'ロサウラばあちゃん', actor: 'latin_granny', x: 2100, face: -1 },
+      { id: 'ramiro', name: 'バスのラミロ', actor: 'mechanic', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'calafatebush', name: 'カラファテのしげみ', x: 3950, verb: 'つむ' }],
+    weather: { clear: 7, wind: 3 },
+    animals: [['sheep', 1500], ['crow', 2600]],
+    talk: {
+      ailen(S) {
+        const f = S.f;
+        if (S.back && f.clf_done) return [['npc', 'normal', 'お父さんが、帰ってきたの！ ……「ジャムのせいだ」って、わらってた。']];
+        if (S.back) return [['npc', 'normal', '……ジャム、まにあわなかった。']];
+        if (f.clf_done) return [['npc', 'normal', 'まにあった！ ……旅の人のビン、割らないでね。']];
+        if (f.clf_ai) return [['npc', 'normal', '食べたら、帰ってくるはずなのに。']];
+        f.clf_ai = true;
+        return [['npc', 'normal', 'アイレン。カラファテの実を、つんでるの。この実を食べた人は、またここへ帰ってくるって、言い伝えがあるの。'], ['npc', 'normal', 'お父さんは、北の町で働いてる。毎年、この実のジャムを送るの。……でも、三年、帰ってこない。'], ['npc', 'normal', 'きょうは、週に一度のバスの日。三時までに、ジャムを作らなきゃ。'], ['me', '', '（……花野の村に、何を持って帰ろう。ゴンジは、何をよろこぶだろう）']];
+      },
+      rosaura(S) {
+        const f = S.f;
+        if (S.back && f.clf_done) return [['npc', 'normal', '……言い伝えも、たまには、当たるもんだね。']];
+        if (S.back) return [['npc', 'normal', '実が、足りなかったよ。']];
+        if (f.clf_done) return [['npc', 'normal', 'ビン二本ぶん。……ぎりぎりだったね。']];
+        if (f.clf_ro) return [['npc', 'normal', 'ことしは、実が、足りないんだよ。']];
+        f.clf_ro = true;
+        return [['npc', 'normal', 'ロサウラだよ。ジャムを作って、四十年。……ことしは雨が少なくて、実が足りない。ビン一本分にも、ならん。'], ['npc', 'normal', 'アイレンの父さんは、ジャムを食べても、帰ってこん。……言い伝えは、言い伝えさ。']];
+      },
+      ramiro(S) {
+        const f = S.f;
+        if (S.back && f.clf_done) return [['npc', 'normal', '帰りのバスに、あいつが乗っとった。……ジャムのビンを、空っぽにしてな。']];
+        if (S.back) return [['npc', 'normal', 'バスは、もう出たよ。']];
+        if (f.clf_done) return [['npc', 'normal', '三時、ちょうどだ。のせていくよ。']];
+        if (f.clf_ra) return [['npc', 'normal', '三時までに持ってくれば、のせていく。']];
+        f.clf_ra = true;
+        return [['npc', 'normal', 'バスのラミロだ。週に一度、北の町へ走る。……ジャムのビン？ 三時までに持ってくれば、のせていく。'], ['npc', 'normal', '去年、アイレンの父さんに、ビンを手わたした。……あいつ、バス停で、その場でひと口食べとった。'], ['npc', 'normal', 'ずいぶん、長いこと、ビンを見とったな。']];
+      },
+      calafatebush(S) {
+        const f = S.f;
+        if (S.back && f.clf_done) return [['me', '', '（夕方のしげみ。紫の実が、また、少しずつ、ふくらみはじめている）']];
+        if (S.back) return [['me', '', '（夕方のしげみ。実は、ほとんど、ない）']];
+        if (f.clf_done) return [['me', '', '（かばんの中で、小さなビンが、ことりと鳴る）']];
+        if (!(f.clf_ai && f.clf_ro && f.clf_ra)) return [['me', '', '（トゲだらけの低いしげみに、紫の小さな実が、ぽつぽつとなっている）']];
+        f.clf_done = true;
+        return [['me', '', '（トゲだらけのしげみに手を入れて、アイレンと、紫の小さな実をつむ。指が、紫にそまる）'], ['me', '', '（ばあちゃんのなべで、ジャムが煮える。……ちょうど、ビン一本と、小さなビンが、もう一本）'], ['me', '', '（大きなビンは、ラミロのバスへ。小さなビンを、アイレンが、ぼくの手にのせた）'], ['me', '', '（「旅の人のふるさとへ。……帰りたくなる実だから」）'], ['insight', '', '帰りたくなる実のジャムを、ふるさとへのおみやげにした。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 196 壁の地図の毛糸（道のはじまりに、ふるさとの村）
+  C.push({
+    id: 'williamna', shape: '壁の地図の毛糸', name: 'ウィリアムナ', sub: 'いちばん南の村', time: 'dusk', screens: 5, far: 'fjord_morning2', farBack: 'sea_night', timeBack: 'night', map: [-54.9, -67.6],
+    hill: '#3a4a48', ground: ['#7a7a68', '#5a5a48', '#8a8a78'], tint: 'rgba(220,230,245,.08)', bscale: 1.0,
+    props: [['pine_snow', 400, 260], ['ship_rope', 1350, 40], ['pine', 2350, 270], ['signboard', 3300, 80], ['pier', 4450, 70]],
+    buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['inn', 3900, 0.75]],
+    npcs: [
+      { id: 'nahuel', name: 'ナウエル', actor: 'graykid', x: 1000, face: 1 },
+      { id: 'yolanda', name: 'ヨランダばあちゃん', actor: 'ru_granny', x: 2100, face: -1 },
+      { id: 'ida', name: '宿のイダ', actor: 'researcher', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'wallmap', name: '宿の壁の地図', x: 3950, verb: 'はる' }],
+    weather: { clear: 5, wind: 3, snow: 2 },
+    animals: [['dog_husky', 1500], ['crow', 2600]],
+    talk: {
+      nahuel(S) {
+        const f = S.f;
+        if (S.back && f.pwl_done) return [['npc', 'normal', '旅の人の毛糸、帰り道のぶんも、はっておいたよ。……ほら、もどっていく線。']];
+        if (S.back) return [['npc', 'normal', '……毛糸、来月だって。']];
+        if (f.pwl_done) return [['npc', 'normal', 'すごい……地図が、旅の人の毛糸で、いっぱい！']];
+        if (f.pwl_na) return [['npc', 'normal', '毛糸、ぜったい、足りないよ。']];
+        f.pwl_na = true;
+        return [['npc', 'normal', 'ナウエル。この宿の壁の地図に、旅の人が、通ってきた道を、毛糸ではるの。'], ['npc', 'normal', '旅の人の道は、どこから？ ……花野の村？ そこから、ここまで？'], ['npc', 'normal', '毛糸、ぜったい、足りないよ。']];
+      },
+      yolanda(S) {
+        const f = S.f;
+        if (S.back && f.pwl_done) return [['npc', 'normal', 'セーターは、なくなったけど……壁にいる。毎日、見られるわ。']];
+        if (S.back) return [['npc', 'normal', 'セーターは、まだ、たんすの中。']];
+        if (f.pwl_done) return [['npc', 'normal', '毛糸、足りてよかった。']];
+        if (f.pwl_yo) return [['npc', 'normal', 'この古いセーターを、ほどけばいいのよ。']];
+        f.pwl_yo = true;
+        return [['npc', 'normal', 'ヨランダよ。……毛糸がないの？ だったら、この古いセーターを、ほどけばいいのよ。'], ['npc', 'normal', 'ずっと前に、夫が着てたの。……たんすの中で、だれにも着られないより、どこかへ行ったほうが、いいでしょう。']];
+      },
+      ida(S) {
+        const f = S.f;
+        if (S.back && f.pwl_done) return [['npc', 'normal', 'あなたの毛糸を見て、北へ歩きだした子がいたの。……地図の、いちばん上まで、行くって。']];
+        if (S.back) return [['npc', 'normal', '壁に、はれなかったわね。']];
+        if (f.pwl_done) return [['npc', 'normal', 'こんな長い道、はじめてよ。']];
+        if (f.pwl_id) return [['npc', 'normal', '毛糸は、船でしか届かないの。']];
+        f.pwl_id = true;
+        return [['npc', 'normal', 'イダよ。この宿をやって三十年。壁の地図に、何千人もの道を、毛糸ではってきたわ。'], ['npc', 'normal', '毛糸は、船でしか届かないの。次の船は、来月。……のこりは、ひと玉だけ。'], ['npc', 'normal', 'でも、あなたの道は、はりたい。ここまで歩いてきた人は、めったにいないから。']];
+      },
+      wallmap(S) {
+        const f = S.f;
+        if (S.back && f.pwl_done) return [['me', '', '（夜の宿の壁。ぼくの毛糸のとなりに、もう一本、北へもどっていく毛糸が、はられている）']];
+        if (S.back) return [['me', '', '（夜の宿の壁。いろんな色の毛糸が、地図じゅうに、はりめぐらされている）']];
+        if (f.pwl_done) return [['me', '', '（壁の地図の、いちばんはしの、小さな村を、もう一度見る）']];
+        if (!(f.pwl_na && f.pwl_yo && f.pwl_id)) return [['me', '', '（宿の壁いっぱいに、大きな世界地図。たくさんの色の毛糸が、はってある）']];
+        f.pwl_done = true;
+        return [['me', '', '（ヨランダのセーターをほどいた毛糸で、壁の地図に、ぼくの道をはっていく。花野の村から、東へ、東へ）'], ['me', '', '（毛糸は、地図の上を、ぐるぐるとまわって、ようやくここにとどいた。ナウエルが、口をあけて見ている）'], ['me', '', '（毛糸のはじまりは、地図のはしの、小さな村。……そこから、こんなに遠くまで来た）'], ['insight', '', '毛糸の道のはじまりに、ふるさとの小さな村が、ちゃんとあった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 197 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10790,7 +10898,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 196 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 198 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

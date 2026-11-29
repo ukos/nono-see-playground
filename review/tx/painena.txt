@@ -1,7 +1,7 @@
 == 国: パイネナ（風の吹く谷）
 〔194番目の国／広さ 5 画面／朝／遠景 snow_peaks_noon〕
 〔天候：強風 80%、晴れ 20%〕
-〔建物：lumber_hut、stable／小物：bush、rock2、tree_dead、rock_moss、cairn_built、rock2〕
+〔建物：stable／小物：refuge_hut、rock2、windswept_tree、rock_moss、cairn_built、red_kite、rock2〕
 〔住人（西から）：ローラ @1000、山小屋のオルガ @2100、シリロじいさん @3150〕
 
 〔行き〕

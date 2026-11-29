@@ -1,7 +1,7 @@
 == 国: チロエナ（杭の上の家の島）
 〔193番目の国／広さ 5 画面／夕暮れ／遠景 sea_dusk〕
 〔天候：晴れ 50%、小雨 40%、霧 10%〕
-〔建物：sea_stilt、stilt_house、sea_stilt／小物：pine、canoe、pine、stool、canoe〕
+〔建物：sea_stilt、stilt_house／小物：pine、canoe、pine、kept_chair、tidal_flat、palafito、canoe〕
 〔住人（西から）：カタリナ @1000、テレサばあちゃん @2100、エルナンじいさん @3150、ラロ（カタリナの父さん） @3500〕
 
 〔行き〕

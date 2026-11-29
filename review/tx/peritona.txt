@@ -1,7 +1,7 @@
 == 国: ペリトナ（氷の壁の湖）
 〔192番目の国／広さ 5 画面／夕暮れ／遠景 drift_ice_morning〕
 〔天候：晴れ 60%、強風 30%、雪 10%〕
-〔建物：lumber_hut／小物：pine、rock_moss、pine、signboard、stool2、pine_snow〕
+〔建物：lumber_hut／小物：pine、rock_moss、pine、signboard、stool2、glacier_wall、ice_fall〕
 〔住人（西から）：エマ @1000、ガイドのバレリア @2100、アウグストじいさん @3150〕
 
 〔行き〕

@@ -1,7 +1,7 @@
 == 国: トンボナ（ペンギンの帰る浜）
 〔191番目の国／広さ 5 画面／夕暮れ／遠景 sea_dusk〕
 〔天候：晴れ 60%、強風 40%〕
-〔建物：house_small／小物：bush、rock2、bush、signboard、rock、bush、rock2〕
+〔建物：house_small／小物：bush、rock2、bush、penguin、signboard、penguin_burrows、penguin_ringed、penguin_chick、rock2〕
 〔住人（西から）：見まもり番見習いのカミラ @1000、漁師のマルコ @2100、見まもり番のルベン @3150〕
 
 〔行き〕
