@@ -8896,7 +8896,116 @@
     }
   });
 
-// ---------------------------------------------------------------- 161 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 161 高い峠の病（急いだ足より、休んだ足を通す峠）
+  C.push({
+    id: 'ladakia', shape: '高い峠の病', name: 'ラダキア', sub: '高い峠の村', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 77.6],
+    hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(230,240,255,.07)', bscale: 1.0,
+    props: [['prayer_flags', 450, 160], ['rock2', 1400, 90], ['cairn_built', 2400, 100], ['prayer_flags', 3300, 160], ['rock', 4500, 70]],
+    buildings: [['pk_mountain', 800, 0.8], ['white_plinth_house', 1850, 0.6], ['pk_mountain', 3800, 0.85]],
+    npcs: [
+      { id: 'tashild', name: 'タシ', actor: 'backpacker', x: 1000, face: 1 },
+      { id: 'dolma', name: 'ドルマ（タシの妹）', actor: 'farmgirl', x: 2100, face: -1 },
+      { id: 'amala', name: 'アマ（薬草のばあちゃん）', actor: 'granny_andes', x: 3100, face: -1 }
+    ],
+    places: [{ id: 'rooftop', name: 'ドルマの家の屋上', x: 3950, verb: 'ねる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['yak', 1600], ['crow', 2700]],
+    talk: {
+      tashild(S) {
+        const f = S.f;
+        if (S.back && f.ld_done) return [['npc', 'normal', '祭りに、町から帰ってきた。……峠では、二回、休んだよ。だれにも、ばかにされなかった。']];
+        if (S.back) return [['npc', 'normal', '……峠のむこうの仕事、まにあわなかった。']];
+        if (f.ld_done) return [['npc', 'normal', '旅の人と、同じにする。二日、ここで慣らしてから、のぼるよ。']];
+        if (f.ld_ta) return [['npc', 'normal', 'おれは若いから、平気だって。']];
+        f.ld_ta = true;
+        return [['me', '', '（頭が、がんがんする。……少し歩くだけで、息が切れる）'], ['npc', 'normal', 'タシだ。……旅の人、だいじょうぶか？ 顔が青いぞ。'], ['npc', 'normal', 'おれは、きょう、峠をこえて町に行く。仕事が決まったんだ。……一日でこえれば、あしたの朝にはつく。'], ['npc', 'normal', 'ばあちゃんは「急ぐな」って言うけど、おれは若いから、平気だって。']];
+      },
+      dolma(S) {
+        const f = S.f;
+        if (S.back && f.ld_done) return [['npc', 'normal', '兄ちゃん、祭りのあいだ、ずっと、旅の人の話をしてた。「あの人、三日も寝てたんだぞ」って。……自分も、二日寝たくせに。']];
+        if (S.back) return [['npc', 'normal', '……兄ちゃん、祭りに帰ってこなかった。']];
+        if (f.ld_done) return [['npc', 'normal', '起きた！ ……兄ちゃん、荷物、ほどいてたよ。']];
+        if (f.ld_do) return [['npc', 'normal', 'バター茶、もう一杯。……ゆっくり飲んで。']];
+        f.ld_do = true;
+        return [['npc', 'normal', 'ドルマよ。……旅の人、くちびるが紫。ほら、バター茶。ゆっくり飲んで。'], ['npc', 'normal', '兄ちゃん、きょう行っちゃうの。来月の祭りには、帰ってこないって。'], ['npc', 'normal', '峠で、兄ちゃんも、こうなったら……。わたし、それが、こわいの。']];
+      },
+      amala(S) {
+        const f = S.f;
+        if (S.back && f.ld_done) return [['npc', 'normal', 'タシは、町でも、休むのが上手だそうだ。……旅の人のおかげだね。']];
+        if (S.back) return [['npc', 'normal', '……峠は、逃げないのにねえ。']];
+        if (f.ld_done) return [['npc', 'normal', '顔に、色がもどった。……峠は、逃げないよ。']];
+        if (f.ld_am) return [['npc', 'normal', '二日、寝ていきなさい。……峠は、逃げない。']];
+        f.ld_am = true;
+        return [['npc', 'normal', '薬草のアマだよ。……ああ、高い山の病だね。旅の人、急いでのぼってきただろう。'], ['npc', 'normal', '薬より、休むのがいちばん。二日、ドルマの家の屋上で、寝ていきなさい。峠は、逃げない。'], ['npc', 'normal', '……タシにも、同じことを言った。聞きやしない。若い者は、自分だけは平気だと思っとる。']];
+      },
+      rooftop(S) {
+        const f = S.f;
+        if (S.back && f.ld_done) return [['me', '', '（夕方の屋上。毛布が二枚、たたんで重ねてある）']];
+        if (S.back) return [['me', '', '（夕方の屋上。祈りの旗が、風にはためいている）']];
+        if (f.ld_done) return [['me', '', '（屋上の風が、すずしい。頭は、もう痛くない）']];
+        if (!(f.ld_ta && f.ld_do && f.ld_am)) return [['me', '', '（平たい屋根の上に、干した杏と、毛布が広げてある）']];
+        f.ld_done = true;
+        return [['me', '', '（ドルマの家の屋上で、毛布にくるまって、横になる）'], ['me', '', '（一日目は、星を見ているうちに眠った。二日目は、ドルマが運ぶバター茶を、少しずつ飲んだ）'], ['me', '', '（三日目の朝、頭がかるい。……となりで、タシも、毛布にくるまって寝ていた）'], ['insight', '', '高い峠は、急いだ足より、休んだ足のほうを、通してくれる。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 162 嵐の夜の店（しめない店のあかりの下に、帰れない人が集まる）
+  C.push({
+    id: 'hongkona', shape: '嵐の夜の店', name: 'ホンコナ', sub: '雨の坂の町', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'harbor_morning', timeBack: 'morning', map: [22.3, 114.2],
+    hill: '#3a3a48', ground: ['#686870', '#484850', '#787880'], tint: 'rgba(200,220,255,.07)', bscale: 1.0,
+    weatherBack: { clear: 9, wind: 1 },
+    props: [['lantern_pole', 400, 220], ['signboard', 1350, 90], ['stool', 2300, 40], ['lantern_pole', 3300, 220], ['tea_table', 4050, 60, null, 1], ['lantern_pole', 4600, 220]],
+    buildings: [['cn_tower', 750, 0.85], ['city_building', 1800, 0.9], ['cn_teahouse', 3850, 0.85]],
+    npcs: [
+      { id: 'kayan', name: '配達のカーヤン', actor: 'courier', x: 1000, face: 1 },
+      { id: 'mrsleung', name: '店の梁さん', actor: 'qipao', x: 2100, face: -1 },
+      { id: 'neonwai', name: 'ネオン職人の偉さん', actor: 'cn_elder', x: 3100, face: -1 }
+    ],
+    places: [{ id: 'teahouse', name: 'あかりの店', x: 3950, verb: 'まつ' }],
+    weather: { typhoon: 6, squall: 4 },
+    animals: [['cat_black', 1500], ['crow', 2700]],
+    talk: {
+      kayan(S) {
+        const f = S.f;
+        if (S.back && f.hk_done) return [['npc', 'normal', 'おばあさんに、薬、届いたよ。一晩おくれたけど、店で知りあった人と、ふたりで坂をのぼったの。']];
+        if (S.back) return [['npc', 'normal', '……薬、まだ、届けられてない。']];
+        if (f.hk_done) return [['npc', 'normal', '朝だ！ 坂の上に住む人が、いっしょに行ってくれるって。']];
+        if (f.hk_ka) return [['npc', 'normal', 'この雨じゃ、坂は、川みたいよ。']];
+        f.hk_ka = true;
+        return [['me', '', '（ずぶぬれだ。宿は、どこもいっぱい。……もう、一歩も歩きたくない）'], ['npc', 'normal', '配達のカーヤン。台風で、バスも地下鉄も、とまっちゃった。'], ['npc', 'normal', '最後の配達が、坂の上のおばあさんの薬なの。……でも、この雨じゃ、坂は、川みたいよ。']];
+      },
+      mrsleung(S) {
+        const f = S.f;
+        if (S.back && f.hk_done) return [['npc', 'normal', '店は、やっぱり、しめるの。……でも、あの晩のお客さんたちが、来週、最後のお茶を飲みに来るって。']];
+        if (S.back) return [['npc', 'normal', '台風は、すぎたわね。……店も、もうすぐ、おしまい。']];
+        if (f.hk_done) return [['npc', 'normal', 'よく眠れた？ ……ここのいすは、かたいでしょう。']];
+        if (f.hk_le) return [['npc', 'normal', '帰れない人が、ここに来るのよ。……しめられないわ。']];
+        f.hk_le = true;
+        return [['npc', 'normal', '梁よ。この店、来週で、しめるの。家賃が、三倍になってね。'], ['npc', 'normal', '息子は、台風の日くらい、早くしめて帰ってこいって。……でも、帰れない人が、ここに来るのよ。'], ['npc', 'normal', '旅の人も、ずぶぬれじゃない。……入りなさい。']];
+      },
+      neonwai(S) {
+        const f = S.f;
+        if (S.back && f.hk_done) return [['npc', 'normal', '看板は、はずした。……あの晩、一晩じゅう、ともっとったのを、たくさんの人が見とった。それで、いい。']];
+        if (S.back) return [['npc', 'normal', '看板は、きょう、はずす。']];
+        if (f.hk_done) return [['npc', 'normal', '一晩、もったな。……四十年分の、最後の一晩だ。']];
+        if (f.hk_ne) return [['npc', 'normal', '風で、ガラスの管が、割れんといいが。']];
+        f.hk_ne = true;
+        return [['npc', 'normal', 'ネオン職人の偉だ。梁さんの店の看板は、四十年前に、わしが曲げた。'], ['npc', 'normal', '店がしまったら、あしたには、取りはずす。……最後の晩くらい、ともしておきたくてな。'], ['npc', 'normal', '風で、ガラスの管が、割れんといいが。……見はっとるんだ。']];
+      },
+      teahouse(S) {
+        const f = S.f;
+        if (S.back && f.hk_done) return [['me', '', '（朝の店。看板のはずされた壁に、四角い跡だけが、白く残っている）']];
+        if (S.back) return [['me', '', '（朝の店。シャッターが、半分だけあいている）']];
+        if (f.hk_done) return [['me', '', '（ネオンの赤いあかりが、ぬれた道にうつっている）']];
+        if (!(f.hk_ka && f.hk_le && f.hk_ne)) return [['me', '', '（雨の中に、店のネオンだけが、赤くともっている）']];
+        f.hk_done = true;
+        return [['me', '', '（雨と風の音。シャッターを半分おろした店に、帰れない人が、ひとり、またひとり入ってくる）'], ['me', '', '（梁さんが、熱いミルクティーを、だれにでも出す。……ぼくの前にも、一杯。いすで、いつのまにか眠った）'], ['me', '', '（明けがた、雨がやむ。ネオンは、一晩じゅう消えなかった。カーヤンは、店で知りあった人と、坂をのぼっていく）'], ['insight', '', '嵐の夜、しめない店のあかりの下に、帰れない人が集まっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 163 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8941,7 +9050,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 162 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 164 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
