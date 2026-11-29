@@ -8469,7 +8469,7 @@
     id: 'dubaina', shape: '風の塔', name: 'ドバイナ', sub: '風の塔の町', time: 'noon', screens: 5, far: 'desert', farBack: 'city_lights_night', timeBack: 'dusk', map: [25.3, 55.3],
     hill: '#a08868', ground: ['#d0c0a0', '#b0a080', '#e0d0b0'], tint: 'rgba(255,240,215,.07)', bscale: 1.0,
     props: [['palm', 400, 300], ['stool', 1400, 40], ['palm', 2400, 310], ['stone_well', 3300, 90], ['palm', 4500, 300]],
-    buildings: [['city_building', 750, 0.9], ['city_building', 1750, 0.85], ['mideast_white', 2850, 0.8], ['mideast_white', 3800, 0.85]],
+    buildings: [['glass_tower', 750, 1.3], ['glass_tower', 1750, 1.2], ['mideast_white', 2850, 0.8], ['barjeel_house', 3800, 0.75]],
     npcs: [
       { id: 'mariam', name: 'マリアム', actor: 'hijab', x: 950, face: 1 },
       { id: 'rashidae', name: '塔の管理人ラシード', actor: 'postman', x: 2000, face: -1 },
@@ -8481,7 +8481,7 @@
     talk: {
       mariam(S) {
         const f = S.f;
-        if (S.back && f.ae_done) return [['npc', 'normal', '停電がなおるまで、ばあちゃんの家に、とまることにしたの。……風の塔の下で昼寝したら、ぐっすり。'], ['npc', 'normal', 'ばあちゃんに、あやまった。「おかしい」って言って、ごめんって。']];
+        if (S.back && f.ae_done) return [['npc', 'normal', '今夜も、ばあちゃんの家に、とまることにしたの。……風の塔の下で昼寝したら、ぐっすり。'], ['npc', 'normal', 'ばあちゃんに、あやまった。「おかしい」って言って、ごめんって。']];
         if (S.back) return [['npc', 'normal', '……四十階まで、階段。むり。']];
         if (f.ae_done) return [['npc', 'normal', '冷房なしで、すずしい……？ ばあちゃんの家、行ってみる！']];
         if (f.ae_ma) return [['npc', 'normal', '暑い……。ガラスの塔って、温室みたい。']];
@@ -8522,7 +8522,7 @@
   C.push({
     id: 'djibona', shape: 'しずまない湖', name: 'ジブチナ', sub: '塩の湖の国', time: 'morning', screens: 5, far: 'salt_lake_noon', farBack: 'twilight', timeBack: 'dusk', map: [11.6, 42.4],
     hill: '#9a8a78', ground: ['#e8e0d0', '#c8c0b0', '#f8f0e0'], tint: 'rgba(255,250,240,.06)', bscale: 1.0,
-    props: [['rock2', 400, 90], ['cairn_built', 1400, 100], ['rock', 2400, 60], ['rice_basket', 3200, 60], ['rock2', 4450, 90]],
+    props: [['rock2', 400, 90], ['cairn_built', 1400, 100], ['rock', 2400, 60], ['salt_blocks', 3200, 60], ['rock2', 4450, 90]],
     buildings: [['adobe', 750, 0.75], ['sea_shop', 1750, 0.75]],
     npcs: [
       { id: 'hamid', name: 'ハミド', actor: 'boy_kite', x: 950, face: 1 },
@@ -8537,19 +8537,19 @@
         const f = S.f;
         if (S.back && f.dj_done) return [['npc', 'normal', 'うかんだよ！ 手も足も、動かさないのに！ ……空を見ながら、うかんでた。'], ['npc', 'normal', '海は、こんなに、うかばないって。……でも、水がこわくなくなった。それだけで、いいや。']];
         if (S.back) return [['npc', 'normal', '……水は、しずむものだよ。']];
-        if (f.dj_done) return [['npc', 'normal', 'ほんとに、しずまなかったの？ ……ぼくも、入ってみる！']];
-        if (f.dj_ha) return [['npc', 'normal', '水は、しずむものだよ。……ぜったい。']];
+        if (f.dj_done) return [['npc', 'normal', 'ほんとに、しずまなかったの？ ……ぼくも、入ってみる！ きょうのうちに！']];
+        if (f.dj_ha) return [['npc', 'normal', '水は、しずむものだよ。……でも、あしたには、もうこの湖はないんだ。']];
         f.dj_ha = true;
-        return [['me', '', '（男の子が、白い塩の岸で、水をこわごわ見ている）'], ['npc', 'normal', 'ぼく、泳げないんだ。……来月、海の町に引っ越すの。そこの子は、みんな泳げるんだって。'], ['npc', 'normal', 'この湖は、海よりずっとしょっぱくて、しずまないって、父さんは言う。……うそだよ。水は、しずむものだよ。'], ['me', '', '（しずまない湖。……これは、自分で確かめるしかない）']];
+        return [['me', '', '（男の子が、白い塩の岸で、水をこわごわ見ている）'], ['npc', 'normal', 'ぼく、泳げないんだ。……あしたの朝、海の町に引っ越すの。そこの子は、みんな泳げるんだって。'], ['npc', 'normal', 'この湖は、海よりずっとしょっぱくて、しずまないって、父さんは言う。……うそだよ。水は、しずむものだよ。'], ['npc', 'normal', '……でも、確かめられるのは、きょうだけなんだ。荷物は、もうトラックの中。'], ['me', '', '（しずまない湖。……これは、自分で確かめるしかない）']];
       },
       aminadj(S) {
         const f = S.f;
-        if (S.back && f.dj_done) return [['npc', 'normal', 'ハミドと、どっちが長くうかべるか、競争したの。……ふたりとも、日焼けしちゃった。']];
+        if (S.back && f.dj_done) return [['npc', 'normal', 'ハミドと、どっちが長くうかべるか、競争したの。……あしたの朝、見送りに行く。日焼けの顔で。']];
         if (S.back) return [['npc', 'normal', '……わたしも、じつは、まだ入ってないの。']];
         if (f.dj_done) return [['npc', 'normal', 'しずまないって、ほんと？ ……ハミドより先に、わたしが、うかんでやる。']];
         if (f.dj_am) return [['npc', 'normal', '……わたしが泳げないのは、ないしょよ。']];
         f.dj_am = true;
-        return [['npc', 'normal', 'わたし、アミナ。ハミドのとなりの家。……ハミドって、水たまりも、よけて歩くのよ。'], ['npc', 'normal', '海の町に引っ越したら、いじめられちゃうかもね。……かわいそうに。'], ['npc', 'normal', 'でも、わたしも、じつは、泳げないの。……ないしょよ。']];
+        return [['npc', 'normal', 'わたし、アミナ。ハミドのとなりの家。……ハミドって、水たまりも、よけて歩くのよ。'], ['npc', 'normal', 'あした、ハミドがいなくなったら、からかう相手がいなくなっちゃう。……べつに、さみしくないけど。'], ['npc', 'normal', 'でも、わたしも、じつは、泳げないの。……ないしょよ。']];
       },
       daud(S) {
         const f = S.f;
@@ -8558,7 +8558,7 @@
         if (f.dj_done) return [['npc', 'normal', 'うかんだか。……な、昼寝にちょうどいいだろう。']];
         if (f.dj_da) return [['npc', 'normal', '昼休みは、湖で昼寝だ。……しずまんから、安心して眠れる。']];
         f.dj_da = true;
-        return [['npc', 'normal', '塩切りのダウドだ。この白い岸は、ぜんぶ塩だ。四角く切って、ラクダで山の町まで運ぶ。'], ['npc', 'normal', 'しずまない湖？ ……ほんとうさ。わしは毎日、昼休みに、うかんで昼寝しとる。'], ['npc', 'normal', 'ハミドの親父とは、子どものころ、ここでうかんで遊んだ。……あいつらが引っ越したら、昼寝の相手がいなくなる。']];
+        return [['npc', 'normal', '塩切りのダウドだ。この白い岸は、ぜんぶ塩だ。四角く切って、ラクダで山の町まで運ぶ。'], ['npc', 'normal', 'しずまない湖？ ……ほんとうさ。わしは毎日、昼休みに、うかんで昼寝しとる。'], ['npc', 'normal', 'ハミドの親父とは、子どものころ、ここでうかんで遊んだ。……あしたの朝には、あいつらも行っちまう。きょうが、最後の昼寝だ。']];
       },
       saltlake(S) {
         const f = S.f;
