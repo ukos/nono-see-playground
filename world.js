@@ -10198,7 +10198,116 @@
     }
   });
 
-// ---------------------------------------------------------------- 185 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 185 帰って話す（行けない人にも、旅がとどく）
+  C.push({
+    id: 'quisqueyana', shape: '帰って話す', name: 'キスケヤナ', sub: 'ドミノの店の町', time: 'dusk', screens: 5, far: 'harbor_morning', farBack: 'sea_dusk', timeBack: 'night', map: [18.5, -69.9],
+    hill: '#3a6a48', ground: ['#b8a888', '#988868', '#c8b898'], tint: 'rgba(255,230,205,.07)', bscale: 1.0,
+    props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stool', 3750, 40], ['tea_table', 3950, 60, null, 1], ['stool2', 4150, 40], ['palm', 4600, 310]],
+    buildings: [['mx_house', 800, 0.8], ['sea_shop', 1850, 0.75], ['white_plinth_house', 3900, 0.6]],
+    npcs: [
+      { id: 'yunior', name: 'ユニオル', actor: 'backpacker', x: 1000, face: 1 },
+      { id: 'mercedes', name: '店のメルセデス', actor: 'market_woman', x: 2100, face: -1 },
+      { id: 'feliz', name: 'フェリスじいさん', actor: 'oldman', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'colmado', name: 'ドミノの卓', x: 3950, verb: 'はなす' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['cat_orange', 1500], ['hen', 2600]],
+    talk: {
+      yunior(S) {
+        const f = S.f;
+        if (S.back && f.qsq_done) return [['npc', 'normal', '来週、出るよ。……じいちゃんに、ノートをもらった。帰ってきたら、書いた話を、ぜんぶ聞かせろって。']];
+        if (S.back) return [['npc', 'normal', '……じいちゃん、まだ、口をきいてくれない。']];
+        if (f.qsq_done) return [['npc', 'normal', '……じいちゃんが、口をきいた！']];
+        if (f.qsq_yu) return [['npc', 'normal', 'じいちゃん、口をきいてくれないんだ。']];
+        f.qsq_yu = true;
+        return [['npc', 'normal', 'ユニオル。来週、海の向こうの大きな町に、働きに行くんだ。'], ['npc', 'normal', 'じいちゃんは、それを聞いてから、口をきいてくれない。'], ['npc', 'normal', 'じいちゃんは、この町から、一度も出たことがない。……でも、旅の人の話を聞くのは、大好きなんだ。']];
+      },
+      mercedes(S) {
+        const f = S.f;
+        if (S.back && f.qsq_done) return [['npc', 'normal', 'ユニオルの部屋に、父さんが、地図をはったのよ。']];
+        if (S.back) return [['npc', 'normal', '出発の日が、近いのに。']];
+        if (f.qsq_done) return [['npc', 'normal', '父さん、ひさしぶりに、わらってた。']];
+        if (f.qsq_me) return [['npc', 'normal', '父さんに、いっぱい話してあげて。']];
+        f.qsq_me = true;
+        return [['npc', 'normal', 'メルセデスよ。この店のおかみで、ユニオルの母。父さんとユニオル、どっちも頑固で。……出発まで、あと一週間なのに。'], ['npc', 'normal', '旅の人、父さんに、いっぱい話してあげて。父さんは、話を聞いてるときだけ、やさしい顔になるの。']];
+      },
+      feliz(S) {
+        const f = S.f;
+        if (S.back && f.qsq_done) return [['npc', 'normal', '旅の人、帰り道か！ ……行った先の話の、つづきを聞かせろ。']];
+        if (S.back) return [['npc', 'normal', '行ってしまったら、帰ってこん。']];
+        if (f.qsq_done) return [['npc', 'normal', '旅の人の話で、三つ、国を歩いた。……ユニオルの話では、いくつ歩けるかね。']];
+        if (f.qsq_fe) return [['npc', 'normal', '話を聞かせろ。わしは、それで、世界を歩いてきた。']];
+        f.qsq_fe = true;
+        return [['npc', 'normal', 'フェリスだ。この店でドミノを打って、六十年。この町から、出たことがない。'], ['npc', 'normal', '旅の人か。どんな国を通った。話を聞かせろ。わしは、それで、世界を歩いてきた。'], ['npc', 'normal', '……ユニオル？ あいつは、行ってしまったら、帰ってこん。みんな、そうだ。']];
+      },
+      colmado(S) {
+        const f = S.f;
+        if (S.back && f.qsq_done) return [['me', '', '（夜のドミノの卓。じいさんの席のよこに、古いノートが一冊、置いてある）']];
+        if (S.back) return [['me', '', '（夜のドミノの卓。じいさんが、ひとりで、ドミノをならべている）']];
+        if (f.qsq_done) return [['me', '', '（話したぶん、通ってきた国が、近くなった気がする）']];
+        if (!(f.qsq_yu && f.qsq_me && f.qsq_fe)) return [['me', '', '（店の前の卓で、年寄りたちが、ドミノを打っている）']];
+        f.qsq_done = true;
+        return [['me', '', '（ドミノの卓で、フェリスじいさんに、旅の話をする。カモメ号の霧、ヤップナの海の底の石、ナウルナの一日の一周）'], ['me', '', '（じいさんは、目をとじて聞いている。……店の入り口で、ユニオルも、だまって聞いていた）'], ['me', '', '（話しおえると、じいさんが言った。「ユニオル。行ってこい。……そのかわり、帰ってきて、話を聞かせろ」）'], ['insight', '', '行った人が帰って話すと、行けない人にも、旅がとどいた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 186 はじめの一歩（理由はなかった。歩きたいから歩いた）
+  C.push({
+    id: 'bahamana', shape: 'はじめの一歩', name: 'バハマナ', sub: '砂の浜の島', time: 'dusk', screens: 5, far: 'beach_noon', farBack: 'sea_morning', timeBack: 'morning', map: [25.0, -77.3],
+    hill: '#4a7a68', ground: ['#f0e8d0', '#d0c8b0', '#fff8e0'], tint: 'rgba(255,230,210,.07)', bscale: 1.0,
+    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2350, 320], ['canoe', 3300, 50], ['ship_boat', 4400, 200], ['palm', 4650, 310]],
+    buildings: [['house_small', 800, 0.75], ['sea_shop', 1850, 0.7]],
+    npcs: [
+      { id: 'tanisha', name: 'タニシャ', actor: 'girl', x: 1000, face: 1 },
+      { id: 'ivy', name: 'アイヴィーばあちゃん', actor: 'granny_apron', x: 2100, face: -1 },
+      { id: 'rolle', name: 'ロールじいさん', actor: 'na_elder', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'sandwalk', name: '夕方の浜', x: 3950, verb: 'みまもる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['hen', 1500], ['dog_spot', 2600]],
+    talk: {
+      tanisha(S) {
+        const f = S.f;
+        if (S.back && f.bhm_done) return [['npc', 'normal', 'デオン、もう、走るの。……追いかけるのは、わたしのほう。']];
+        if (S.back) return [['npc', 'normal', '……デオン、まだ、すわったまま。']];
+        if (f.bhm_done) return [['npc', 'normal', '父さん、見た！ ……泣いてた！']];
+        if (f.bhm_ta) return [['npc', 'normal', '父さんの舟が帰るまでに、歩いてほしいの。']];
+        f.bhm_ta = true;
+        return [['npc', 'normal', 'タニシャ！ 弟のデオンが、もうすぐ歩きそうなの。'], ['npc', 'normal', '父さんは、二か月、漁に出てて、きょうの夕方に帰ってくるの。……はじめの一歩、父さんに見せたいの。'], ['npc', 'normal', 'でも、デオン、立つと、すぐ、すわっちゃうの。']];
+      },
+      ivy(S) {
+        const f = S.f;
+        if (S.back && f.bhm_done) return [['npc', 'normal', 'デオンとロールさんが、毎朝、ならんで浜を歩いてるのよ。']];
+        if (S.back) return [['npc', 'normal', 'あせらなくていいのよ。']];
+        if (f.bhm_done) return [['npc', 'normal', 'ほらね。歩きたくなったら、歩くのよ。']];
+        if (f.bhm_iv) return [['npc', 'normal', '歩くのは、歩きたくなったときよ。']];
+        f.bhm_iv = true;
+        return [['npc', 'normal', 'アイヴィーだよ。タニシャは、あせりすぎ。歩くのは、歩きたくなったときよ。'], ['npc', 'normal', 'あの子は、なんで、あんなに歩きたがるのかね。……理由なんか、ないんだろうけど。'], ['me', '', '（……ぼくは、どうして、歩きはじめたんだっけ）']];
+      },
+      rolle(S) {
+        const f = S.f;
+        if (S.back && f.bhm_done) return [['npc', 'normal', '杖を、デオンに取られた。……かわりに、手をつないで歩いとる。']];
+        if (S.back) return [['npc', 'normal', '浜を歩くのが、つらくなってきた。']];
+        if (f.bhm_done) return [['npc', 'normal', 'わしより、歩くのが、うまいな。']];
+        if (f.bhm_ro) return [['npc', 'normal', '足のほうが、先に、行きたがったんだ。']];
+        f.bhm_ro = true;
+        return [['npc', 'normal', 'ロールだ。毎朝、杖で、この浜を歩いとる。'], ['npc', 'normal', '去年、たおれてな。……歩くのを、もう一回、おぼえなおした。デオンと、同じだ。'], ['npc', 'normal', 'はじめの一歩は、こわかった。……でも、足のほうが、先に、行きたがったんだ。']];
+      }
+      ,
+      sandwalk(S) {
+        const f = S.f;
+        if (S.back && f.bhm_done) return [['me', '', '（朝の浜。小さな足あとと、大きな足あとと、杖のあとが、ならんで続いている）']];
+        if (S.back) return [['me', '', '（朝の浜。波が、砂をならしている）']];
+        if (f.bhm_done) return [['me', '', '（砂の上に、小さな足あとが、五つ）']];
+        if (!(f.bhm_ta && f.bhm_iv && f.bhm_ro)) return [['me', '', '（夕方の浜。沖のほうに、小さな舟の影が見える）']];
+        f.bhm_done = true;
+        return [['me', '', '（夕方の浜。タニシャが、弟の手をはなす。……一歩、二歩。すとんと、しりもち）'], ['me', '', '（ロールじいさんが、杖をおいて、しゃがむ。「ほら、ここまで」……デオンが、また立ちあがる）'], ['me', '', '（三歩、四歩、五歩。……ちょうど、沖から、父さんの舟が帰ってきた）'], ['insight', '', 'はじめの一歩に、理由はなかった。歩きたいから、歩いていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 187 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10243,7 +10352,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 186 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 188 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
