@@ -9442,7 +9442,7 @@
     id: 'kiribatina', shape: 'いちばん早い朝', name: 'キリバティナ', sub: 'いちばん早い朝の島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [1.9, -157.4],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,225,215,.07)', bscale: 1.0,
     props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['signboard', 3300, 80], ['palm', 4500, 320]],
-    buildings: [['sea_stilt', 800, 0.75], ['sea_barrack', 3850, 0.7]],
+    buildings: [['sea_stilt', 800, 0.75], ['radio_hut', 3900, 0.38]],
     npcs: [
       { id: 'tebano', name: 'テバノ', actor: 'tribekid', x: 1000, face: 1 },
       { id: 'nei', name: 'ネイ（テバノのばあちゃん）', actor: 'fisher_granny', x: 2100, face: -1 },
@@ -9495,7 +9495,7 @@
   C.push({
     id: 'tuvaluna', shape: '満ち潮の島', name: 'ツバルナ', sub: '満ち潮の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-8.5, 179.2],
     hill: '#4a7a68', ground: ['#d8d0b0', '#b8b090', '#e8e0c0'], tint: 'rgba(220,235,255,.07)', bscale: 1.0,
-    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2300, 320], ['bush', 3300, 70], ['palm', 4500, 310]],
+    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2300, 320], ['pulaka_bundle', 3330, 90], ['flood_water', 3950, 40, (f, back) => !back && f.tvl_done], ['palm', 4500, 310]],
     buildings: [['sea_stilt', 800, 0.75], ['house_small', 1850, 0.75], ['sea_shop', 2850, 0.7]],
     npcs: [
       { id: 'selatv', name: 'セラ', actor: 'sailorgirl', x: 1000, face: 1 },
@@ -9549,7 +9549,7 @@
   C.push({
     id: 'nauruna', shape: 'ひと回りの島', name: 'ナウルナ', sub: '一日で一周できる島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-0.5, 166.9],
     hill: '#6a7a68', ground: ['#d8d0b8', '#b8b098', '#e8e0c8'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
-    props: [['palm', 400, 310], ['rock2', 1350, 90], ['palm', 2300, 320], ['rock', 3300, 70], ['signboard', 3750, 80], ['palm', 4500, 320]],
+    props: [['palm', 400, 310], ['rock2', 1350, 90], ['palm', 2300, 320], ['coral_pinnacles', 3300, 170], ['globe', 2250, 55], ['signboard', 3750, 80], ['palm', 4500, 320]],
     buildings: [['house_small', 800, 0.75], ['kr_school', 1850, 0.6]],
     npcs: [
       { id: 'deiro', name: 'デイロ', actor: 'catkid', x: 1000, face: 1 },
@@ -9603,7 +9603,7 @@
   C.push({
     id: 'tahitina', shape: '花の輪がもどる', name: 'タヒチナ', sub: '花かざりの港', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_dusk', timeBack: 'dusk', map: [-17.5, -149.6],
     hill: '#2a5a48', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(255,225,210,.07)', bscale: 1.0,
-    props: [['palm', 400, 320], ['wall_flowers', 1350, 90], ['palm', 2300, 330], ['iso_stall', 2850, 120], ['pier', 3750, 70], ['canoe', 4050, 50], ['palm', 4600, 320]],
+    props: [['palm', 400, 320], ['wall_flowers', 1350, 90], ['palm', 2300, 330], ['lei_stall', 2850, 190], ['pier', 3750, 70], ['lei_post', 3700, 110, (f, back) => back && f.tht_done, 1], ['canoe', 4050, 50], ['lei_water', 4250, 35, (f, back) => !back && f.tht_done], ['palm', 4600, 320]],
     buildings: [['sea_twostory', 800, 0.75], ['sea_shop', 1850, 0.75]],
     npcs: [
       { id: 'vaimiti', name: 'ヴァイミティ', actor: 'kg_girl', x: 1000, face: 1 },
