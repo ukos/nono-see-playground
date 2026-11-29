@@ -1,7 +1,7 @@
 == 国: ガボナ（カバの来る浜）
 〔152番目の国／広さ 5 画面／朝／遠景 beach_noon〕
 〔天候：晴れ 60%、強風 30%、スコール 10%〕
-〔建物：thatched_farm、stilt_house、thatched_farm／小物：palm、big_forest_tree、palm、canoe、palm〕
+〔建物：thatched_farm、stilt_house、thatched_farm／小物：palm、big_forest_tree、palm、canoe、hippo_wave、hippo_sand、palm〕
 〔住人（西から）：ンドン @950、姉のマバリ @2000、漁師のオンドおじさん @3050〕
 
 〔行き〕
