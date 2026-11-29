@@ -274,7 +274,8 @@ function renderMap() {
 function toggleMap(on) { st.map = on ?? !st.map; $('map').classList.toggle('on', st.map); if (st.map) { st.auto = 0; renderMap(); } }
 function warpTo(id) {
   const c = C.find(c => c.id === id); if (!c) return;
-  st.x = c.x0 + 160; st.dir = 1; st.auto = 0; st.run = false; toggleMap(false); save();
+  const back = !!st.flags._end; // 帰り道なら、その国の東のはしから、西向きに歩きだす
+  st.x = back ? c.x1 - 160 : c.x0 + 160; st.dir = back ? -1 : 1; st.auto = 0; st.run = false; toggleMap(false); save();
 }
 $('map').addEventListener('click', e => { const el = e.target.closest('[data-id]'); if (el) warpTo(el.dataset.id); });
 $('bm').addEventListener('click', e => { e.stopPropagation(); toggleJournal(false); toggleMap(); });
@@ -676,7 +677,11 @@ function frame(ts) {
   if (busy) { st.auto = 0; st.run = false; }
   if (st.keyL || st.keyR) st.auto = 0;
   const v = busy ? 0 : ((st.keyR ? 1 : 0) - (st.keyL ? 1 : 0)) || st.auto;
-  const runK = st.auto && st.run ? 1.9 : 1;
+  // 帰り道（世界の果てで折り返したあと）の走りは、住人のいない区間だけ早足になる。人や場所の近くでは、ふつうの走りにもどる
+  const quiet = () => { const c = countryAt(st.x);
+    if (NPCS.some(n => n.c === c && present(n) && Math.abs(n.ax - st.x) < 320)) return false;
+    return !(c.places || []).some(p => Math.abs(c.x0 + p.x - st.x) < 320) && !(c.gap && Math.abs(c.x0 + c.gap.x - st.x) < 500); };
+  const runK = st.auto && st.run ? (st.flags._end && quiet() ? 4.2 : 1.9) : 1;
   st.moving = v !== 0; if (v) st.dir = v;
   const nx = st.x + v * SPEED * runK * windSpeedFactor() * dt;
   st.x = Math.max(60, Math.min(WORLD - 60, nx));
