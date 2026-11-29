@@ -10528,7 +10528,7 @@
   C.push({
     id: 'tombona', shape: 'ペンギンの帰る浜', name: 'トンボナ', sub: 'ペンギンの帰る浜', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-44.0, -65.2],
     hill: '#7a7a60', ground: ['#b8a888', '#988868', '#c8b898'], tint: 'rgba(255,235,215,.06)', bscale: 1.0,
-    props: [['bush', 400, 60], ['rock2', 1350, 90], ['bush', 2300, 60], ['signboard', 3300, 80], ['rock', 3700, 60], ['bush', 4300, 60], ['rock2', 4650, 90]],
+    props: [['bush', 400, 60], ['rock2', 1350, 90], ['bush', 2300, 60], ['penguin', 2450, 50], ['signboard', 3300, 80], ['penguin_burrows', 4050, 85], ['penguin_ringed', 3740, 55, (f, back) => !back && f.ptb_done], ['penguin_chick', 4300, 38, (f, back) => back && f.ptb_done, 1], ['rock2', 4700, 90]],
     buildings: [['house_small', 800, 0.7]],
     npcs: [
       { id: 'camila', name: '見まもり番見習いのカミラ', actor: 'scout', x: 1000, face: 1 },
@@ -10582,7 +10582,7 @@
   C.push({
     id: 'peritona', shape: '氷の壁の音', name: 'ペリトナ', sub: '氷の壁の湖', time: 'dusk', screens: 5, far: 'drift_ice_morning', farBack: 'snow_peaks_noon', timeBack: 'morning', map: [-50.5, -73.0],
     hill: '#5a6a78', ground: ['#8a8a78', '#6a6a58', '#9a9a88'], tint: 'rgba(220,235,255,.08)', bscale: 1.0,
-    props: [['pine', 400, 260], ['rock_moss', 1350, 90], ['pine', 2300, 270], ['signboard', 3300, 80], ['stool2', 3800, 40], ['pine_snow', 4550, 280]],
+    props: [['pine', 400, 260], ['rock_moss', 1350, 90], ['pine', 2300, 270], ['signboard', 3300, 80], ['stool2', 3800, 40], ['glacier_wall', 4450, 250], ['ice_fall', 4250, 150, (f, back) => !back && f.prt_done, 1]],
     buildings: [['lumber_hut', 800, 0.75]],
     npcs: [
       { id: 'ema', name: 'エマ', actor: 'kg_girl', x: 1000, face: 1 },
@@ -10636,8 +10636,8 @@
   C.push({
     id: 'chiloena', shape: 'とってあるいす', name: 'チロエナ', sub: '杭の上の家の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'harbor_morning', timeBack: 'morning', map: [-42.5, -73.8],
     hill: '#3a5a48', ground: ['#8a8a70', '#6a6a58', '#9a9a80'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
-    props: [['pine', 400, 260], ['canoe', 1350, 50], ['pine', 2350, 270], ['stool', 3700, 40], ['canoe', 4450, 50]],
-    buildings: [['sea_stilt', 800, 0.8], ['stilt_house', 1850, 0.75], ['sea_stilt', 3900, 0.85]],
+    props: [['pine', 400, 260], ['canoe', 1350, 50], ['pine', 2350, 270], ['kept_chair', 3760, 55], ['tidal_flat', 3980, 26, (f, back) => !back], ['palafito', 4250, 240], ['canoe', 4600, 50]],
+    buildings: [['sea_stilt', 800, 0.8], ['stilt_house', 1850, 0.75]],
     npcs: [
       { id: 'catalina', name: 'カタリナ', actor: 'schoolgirl', x: 1000, face: 1 },
       { id: 'teresa', name: 'テレサばあちゃん', actor: 'herbgranny', x: 2100, face: -1 },
@@ -10695,8 +10695,8 @@
     id: 'painena', shape: '向かい風の帰り道', name: 'パイネナ', sub: '風の吹く谷', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [-51.0, -73.0],
     hill: '#5a6a58', ground: ['#9a9a78', '#7a7a58', '#aaaa88'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
     weatherBack: { wind: 8, clear: 2 },
-    props: [['bush', 400, 60], ['rock2', 1350, 100], ['tree_dead', 2350, 200], ['rock_moss', 3300, 90], ['cairn_built', 3950, 100, null, 1], ['rock2', 4550, 110]],
-    buildings: [['lumber_hut', 800, 0.8], ['stable', 1850, 0.7]],
+    props: [['refuge_hut', 750, 180], ['rock2', 1350, 100], ['windswept_tree', 2350, 190], ['rock_moss', 3300, 90], ['cairn_built', 3950, 100, null, 1], ['red_kite', 4080, 130, (f) => f.pai_done, 160], ['rock2', 4550, 110]],
+    buildings: [['stable', 1850, 0.7]],
     npcs: [
       { id: 'lola', name: 'ローラ', actor: 'flagkid', x: 1000, face: 1 },
       { id: 'olga', name: '山小屋のオルガ', actor: 'mother', x: 2100, face: -1 },
