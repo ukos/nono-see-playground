@@ -1,7 +1,7 @@
 == 国: セバスチャナ（さかいの小屋）
 〔197番目の国／広さ 5 画面／夕暮れ／遠景 steppe_night〕
 〔天候：晴れ 60%、強風 40%〕
-〔建物：lumber_hut、sea_barrack／小物：nofence、bush、signboard、border_stone、nofence〕
+〔建物：lumber_hut／小物：nofence、bush、bread_table、traveler_pack、border_hut、nofence〕
 〔住人（西から）：西へ行く旅人イナ @1000、パン売りのルシオ @2100、さかいの番のガストン @3150〕
 
 〔行き〕

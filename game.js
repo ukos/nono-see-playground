@@ -288,6 +288,23 @@ function showHome() {
   $('home').classList.add('on');
 }
 function closeHome() { st.home = false; $('home').classList.remove('on'); }
+// 何十年かあと：旅で出会った子どもたちの、その後のうわさや手紙（会った子の分だけ）
+const EPI = [
+  ['zm_done', 'ザンビナから', 'ムティンタの手紙。「滝の案内人になりました。お客さんには、まず言うの。半分だけ信じて、確かめてみてって」'],
+  ['srn_done', 'スリナナから', 'デウィンのうわさ。作文に「まだわからないから」と書いた子が、いまは渡し舟で、川の向こうの村をめぐっているそうだ。'],
+  ['rrm_done', 'ロライマナから', 'ヤニクの手紙。「荷運びの頭になった。見習いに聞かれたら、あの日の答えを、そのまま言ってる」'],
+  ['msh_done', 'マーシャナから', 'ジェブロのうわさ。目の見えないじいさんの波の地図で、いまは子どもたちに、海の道を教えているらしい。'],
+  ['tdc_done', 'トリスタナから', 'エミリーの手紙。「帰りたくなったから、帰ってきた。島の学校の先生になったよ」'],
+  ['blz_done', 'ベリーズナから', 'マーロンのうわさ。森の学校道は、いまも、子どもの足でできた道のままだそうだ。'],
+  ['sbs_done', 'セバスチャナから', 'イナの手紙。「世界のはしの村まで、歩けました。半分だけ信じて、ほんとうに、よかった」']
+];
+function showEpilogue() {
+  const all = EPI.filter(e => st.flags[e[0]]), got = all.length > 5 ? [...all.slice(0, 4), all[all.length - 1]] : all;
+  const list = got.length ? got : [['', '', 'どこか遠くから、知らない旅人のうわさがとどく。「花野の村から来た人に、道を教わった」と。']];
+  $('elist').innerHTML = list.map(e => `<li>${e[1] ? `<b>${esc(e[1])}</b>　` : ''}${esc(e[2])}</li>`).join('');
+  closeHome(); st.home = true; $('epi').classList.add('on');
+}
+function closeEpi() { st.home = false; $('epi').classList.remove('on'); st.flags._epi = true; st.x = Math.max(st.x, 200); st.dir = 1; save(); }
 function toggleJournal(on) { st.journal = on ?? !st.journal; $('journal').classList.toggle('on', st.journal); if (st.journal) renderJournal(); }
 
 // ================= 吊り橋（オランジェの谷） =================
@@ -315,6 +332,7 @@ function nearTarget() {
   return null;
 }
 function act() {
+  if ($('epi').classList.contains('on')) return closeEpi();
   if (st.home) return closeHome();
   if (st.journal) return toggleJournal(false);
   if (st.map) return toggleMap(false);
@@ -357,6 +375,8 @@ try { if (localStorage.getItem('see-swiped')) $('hint').style.opacity = 0; } cat
 $('bt').addEventListener('click', e => { e.stopPropagation(); st.auto = 0; st.run = false; act(); }); $('bj').addEventListener('click', () => { toggleMap(false); toggleJournal(); });
 $('jclose').addEventListener('click', () => toggleJournal(false));
 $('hclose').addEventListener('click', closeHome);
+$('he').addEventListener('click', showEpilogue);
+$('eout').addEventListener('click', closeEpi);
 $('hj').addEventListener('click', () => { closeHome(); toggleJournal(true); });
 talk.addEventListener('click', advance); ins.addEventListener('click', advance);
 

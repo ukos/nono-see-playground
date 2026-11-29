@@ -1,7 +1,7 @@
 == 国: カラファテナ（帰りたくなる実の村）
 〔195番目の国／広さ 5 画面／昼／遠景 snow_peaks_noon〕
 〔天候：晴れ 70%、強風 30%〕
-〔建物：house_small、ar_estancia／小物：bush、bush_berry、signboard、bush_berry、bush_berry、bush〕
+〔建物：house_small、ar_estancia／小物：bush、bush_berry、old_bus、bush_berry、calafate_bush、jam_jars、bush〕
 〔住人（西から）：アイレン @1000、ロサウラばあちゃん @2100、バスのラミロ @3150〕
 
 〔行き〕

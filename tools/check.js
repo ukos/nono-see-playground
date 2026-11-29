@@ -149,7 +149,7 @@ for (const c of world.C) {
   const set = new Set([...src.matchAll(/\bf\.(\w+)\s*=(?!=)/g)].map(m => m[1]));
   const read = new Set([...src.matchAll(/\bf\.(\w+)\b(?!\s*=(?!=))/g)].map(m => m[1]));
   const sys = new Set(['secondGone']);
-  for (const k of read) if (!set.has(k) && !k.endsWith('Gone')) R('_world', 'E', `読むだけで、どこでも立てないフラグ: ${k}`);
+  for (const k of read) if (!set.has(k) && !k.endsWith('Gone') && !['_end', '_home', '_epi'].includes(k)) R('_world', 'E', `読むだけで、どこでも立てないフラグ: ${k}`);
   for (const k of set) if (!read.has(k) && !sys.has(k)) R('_world', 'W', `立てるだけで、どこでも読まないフラグ: ${k}`);
 }
 
