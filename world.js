@@ -9562,7 +9562,7 @@
     id: 'nauruna', shape: 'ひと回りの島', name: 'ナウルナ', sub: '一日で一周できる島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-0.5, 166.9],
     hill: '#6a7a68', ground: ['#d8d0b8', '#b8b098', '#e8e0c8'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
     props: [['palm', 400, 310], ['rock2', 1350, 90], ['palm', 2300, 320], ['coral_pinnacles', 3300, 170], ['globe', 2250, 55], ['signboard', 3750, 80], ['palm', 4500, 320]],
-    buildings: [['house_small', 800, 0.75], ['kr_school', 1850, 0.6]],
+    buildings: [['house_small', 800, 0.75], ['island_school', 1850, 0.65]],
     npcs: [
       { id: 'deiro', name: 'デイロ', actor: 'catkid', x: 1000, face: 1 },
       { id: 'aia', name: 'アイア先生', actor: 'doctor', x: 2100, face: -1 },
@@ -10489,7 +10489,7 @@
     id: 'gaimana', shape: '歌の中のふるさと', name: 'ガイマナ', sub: '遠いふるさとのお茶の町', time: 'dusk', screens: 5, far: 'valley', farBack: 'steppe_night', timeBack: 'night', map: [-43.3, -65.5],
     hill: '#7a7a58', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,235,215,.07)', bscale: 1.0,
     props: [['tree_green', 400, 260], ['wall_flowers', 1350, 90], ['tree_autumn', 2350, 260], ['tea_set', 3700, 65], ['song_stage', 4080, 100, null, 1], ['tree_green', 4600, 260]],
-    buildings: [['uk_terrace', 800, 0.75], ['house_large', 1850, 0.7], ['uk_tudor', 3850, 0.75]],
+    buildings: [['uk_terrace', 800, 0.75], ['house_large', 1850, 0.7], ['tea_house', 3850, 0.8]],
     npcs: [
       { id: 'rhian', name: 'リアン', actor: 'braidgirl', x: 1000, face: 1 },
       { id: 'gwen', name: 'グウェンばあちゃん', actor: 'granny_nordic', x: 2100, face: -1 },
@@ -10821,7 +10821,7 @@
     id: 'williamna', shape: '壁の地図の毛糸', name: 'ウィリアムナ', sub: 'いちばん南の村', time: 'dusk', screens: 5, far: 'fjord_morning2', farBack: 'sea_night', timeBack: 'night', map: [-54.9, -67.6],
     hill: '#3a4a48', ground: ['#7a7a68', '#5a5a48', '#8a8a78'], tint: 'rgba(220,230,245,.08)', bscale: 1.0,
     props: [['pine_snow', 400, 260], ['ship_rope', 1350, 40], ['pine', 2350, 270], ['signboard', 3300, 80], ['yarn_map', 3700, 140], ['pier', 4450, 70]],
-    buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['inn', 4150, 0.75]],
+    buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['end_hostel', 4150, 0.85]],
     npcs: [
       { id: 'nahuel', name: 'ナウエル', actor: 'graykid', x: 1000, face: 1 },
       { id: 'yolanda', name: 'ヨランダばあちゃん', actor: 'ru_granny', x: 2100, face: -1 },
@@ -10927,7 +10927,7 @@
     id: 'tristana', shape: 'みんなで帰ってきた島', name: 'トリスタナ', sub: 'いちばん遠い島', time: 'dusk', screens: 5, far: 'volcano', farBack: 'sea_morning', timeBack: 'morning', map: [-37.1, -12.3],
     hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
     props: [['bush', 400, 60], ['stone_wall_low', 1350, 60], ['haystack', 2300, 100], ['memorial_stone', 3950, 100, null, 1], ['pier', 4450, 70]],
-    buildings: [['house_small', 800, 0.75], ['nordic_red', 1850, 0.7]],
+    buildings: [['house_small', 800, 0.75], ['tristan_cottage', 1850, 0.85]],
     npcs: [
       { id: 'emily', name: 'エミリー', actor: 'sailorgirl', x: 1000, face: 1, when: (f, back) => !back },
       { id: 'joyce', name: '郵便のジョイス', actor: 'ranchwife', x: 2100, face: -1 },
