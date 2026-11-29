@@ -9005,7 +9005,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 163 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 163 屋根の上の帰り道（迷路の町も、上から見ればつながっている）
+  C.push({
+    id: 'delhina', shape: '屋根の上の帰り道', name: 'デリナ', sub: '屋根の鳩の町', time: 'dusk', screens: 5, far: 'kasbah_noon', farBack: 'city_lights_night', timeBack: 'night', map: [28.65, 77.23],
+    hill: '#8a6a58', ground: ['#b89880', '#987860', '#c8a890'], tint: 'rgba(255,220,190,.07)', bscale: 1.0,
+    props: [['textile_stall', 450, 130], ['stool', 1350, 40], ['lantern_pole', 2350, 220], ['signboard', 3250, 90], ['lantern_pole', 4500, 220]],
+    buildings: [['in_haveli', 800, 0.8], ['in_market', 1850, 0.8], ['in_blue', 2850, 0.8], ['in_haveli', 3850, 0.85]],
+    npcs: [
+      { id: 'zoya', name: 'ゾーヤ', actor: 'flagkid', x: 1000, face: 1 },
+      { id: 'hakim', name: 'スパイス屋のハキム', actor: 'grocer', x: 2100, face: -1 },
+      { id: 'faiz', name: 'ファイズ（ゾーヤの兄）', actor: 'boy_student', x: 3200, face: -1 }
+    ],
+    places: [{ id: 'rooftopdl', name: '鳩の屋根', x: 3950, verb: 'のぼる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['crow', 1500], ['cat_orange', 2600], ['cow', 3500]],
+    talk: {
+      zoya(S) {
+        const f = S.f;
+        if (S.back && f.dl_done) return [['npc', 'normal', 'わたしも、屋根にのぼったの！ ……お兄ちゃんが、はしごを押さえててくれた。'], ['npc', 'normal', '上から見たら、うちの路地、ぜんぜん、こわくなかった。']];
+        if (S.back) return [['npc', 'normal', '……スルタン、まだ、帰ってこない。']];
+        if (f.dl_done) return [['npc', 'normal', 'スルタン、帰ってきたの？ ……お兄ちゃん、屋根の上で、泣いてる。']];
+        if (f.dl_zo) return [['npc', 'normal', '旅の人、この道、三回とおったよ。']];
+        f.dl_zo = true;
+        return [['me', '', '（同じ角を、また曲がった。……どっちから来たのか、もう、わからない）'], ['npc', 'normal', 'わたし、ゾーヤ。……旅の人、迷子？ この道、三回とおったよ。'], ['npc', 'normal', 'お兄ちゃんは、屋根の上で、鳩を飛ばしてる。わたしは、高いの、こわいから、のぼったことない。'], ['npc', 'normal', 'いちばん速い鳩のスルタンが、きのうから帰ってこないの。お兄ちゃん、ごはんも食べないで、待ってる。']];
+      },
+      hakim(S) {
+        const f = S.f;
+        if (S.back && f.dl_done) return [['npc', 'normal', '孫ふたりに両方から手を引かれて、四十年ぶりに屋根にのぼった。……ひざより、心がのぼりたがっとった。']];
+        if (S.back) return [['npc', 'normal', '……路地は、夜になると、もっと迷う。']];
+        if (f.dl_done) return [['npc', 'normal', '屋根から見たか。……わしが若いころと、同じ景色だったろう。']];
+        if (f.dl_ha) return [['npc', 'normal', '三つ目の角を右……いや、左だったか。']];
+        f.dl_ha = true;
+        return [['npc', 'normal', 'スパイス屋のハキムだ。道か。……三つ目の角を右。いや、左だったか。'], ['npc', 'normal', '六十年ここで店をしとるが、路地のぜんぶは知らん。知っとるのは、屋根の上の、孫だけだ。'], ['npc', 'normal', 'わしも若いころは、屋根で鳩を飛ばしとった。……もう、ひざが、はしごをのぼらん。']];
+      },
+      faiz(S) {
+        const f = S.f;
+        if (S.back && f.dl_done) return [['npc', 'normal', 'スルタンは、旅の人が来た日に、帰ってきた。……きっと、迷子どうし、気が合ったんだ。']];
+        if (S.back) return [['npc', 'normal', '……屋根さえ見えれば、帰ってくるはずなんだ。']];
+        if (f.dl_done) return [['npc', 'normal', 'スルタン！ ……旅の人、見たろ。まっすぐ、おりてきた。']];
+        if (f.dl_fa) return [['npc', 'normal', 'のぼってきなよ。はしご、押さえててやる。']];
+        f.dl_fa = true;
+        return [['npc', 'normal', 'おーい、旅の人！ ファイズだ。……上から見てたよ。同じところ、ぐるぐるしてたろ。'], ['npc', 'normal', 'のぼってきなよ。はしご、押さえててやる。上から見れば、道なんて、すぐわかる。'], ['npc', 'normal', 'スルタンが、帰ってこないんだ。……でも、鳩は、屋根さえ見えれば、ぜったい帰ってくる。じいちゃんが、そう言ってた。']];
+      },
+      rooftopdl(S) {
+        const f = S.f;
+        if (S.back && f.dl_done) return [['me', '', '（夜の屋根。はしごのいちばん上に、小さなサンダルと、古いサンダルが、ならんでぬいである）']];
+        if (S.back) return [['me', '', '（夜の屋根。鳩小屋の戸が、ひとつだけ、あいたままになっている）']];
+        if (f.dl_done) return [['me', '', '（屋根の上を、鳩の群れが、ぐるりとまわっている）']];
+        if (!(f.dl_zo && f.dl_ha && f.dl_fa)) return [['me', '', '（高い家の壁に、細いはしごが、屋根まで立てかけてある）']];
+        f.dl_done = true;
+        return [['me', '', '（ファイズに手を引かれて、はしごをのぼる。……屋根の上に出た）'], ['me', '', '（夕方の空。屋根、屋根、屋根。下では迷路だった路地が、上から見ると、ちゃんと大通りまでつながっている）'], ['me', '', '（そのとき、遠くの空から、一羽の鳩が、まっすぐおりてきた。ファイズが、声をあげる）'], ['insight', '', '迷路の町も、屋根の上から見れば、帰り道は、ちゃんとつながっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 164 歩かない一日（こぐ舟の上でも、旅は両岸を流れていく）
+  C.push({
+    id: 'keralana', shape: '歩かない一日', name: 'ケララナ', sub: '水路の村', time: 'morning', screens: 5, far: 'mangrove_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [9.5, 76.3],
+    hill: '#3a6a48', ground: ['#7a9a68', '#5a7a50', '#8aaa78'], tint: 'rgba(220,255,230,.06)', bscale: 1.0,
+    props: [['palm', 400, 320], ['reeds', 1350, 80], ['palm', 2300, 330], ['pier', 3500, 70], ['canoe', 3900, 60], ['palm', 4550, 320]],
+    buildings: [['sea_stilt', 800, 0.75], ['thatched_farm', 1850, 0.75]],
+    npcs: [
+      { id: 'anil', name: 'アニル', actor: 'fisherboy', x: 1000, face: 1 },
+      { id: 'lakshmi', name: '舟こぎのラクシュミ', actor: 'market_woman', x: 2100, face: -1 },
+      { id: 'varghese', name: 'アヒル飼いのヴァルギース', actor: 'island_fisher', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'canalkl', name: 'こぐ舟の水路', x: 3950, verb: 'のる' }],
+    weather: { clear: 6, drizzle: 3, wind: 1 },
+    animals: [['duck', 3300], ['duck', 3400], ['hen', 1500]],
+    talk: {
+      anil(S) {
+        const f = S.f;
+        if (S.back && f.kl_done) return [['npc', 'normal', 'エンジンの舟は、速いよ。……でも、ときどき、母さんの舟で学校に行く。帰りに、カワセミを数えるんだ。']];
+        if (S.back) return [['npc', 'normal', '……エンジンの舟、来週からだって。']];
+        if (f.kl_done) return [['npc', 'normal', 'カワセミ、三羽もいた。……毎日、あそこ、とおってたのに。']];
+        if (f.kl_an) return [['npc', 'normal', 'こぐ舟で学校に行くのは、ぼくだけ。……はずかしいよ。']];
+        f.kl_an = true;
+        return [['me', '', '（足の裏の豆が、つぶれた。……でも、歩かなければ、旅じゃない気がする）'], ['npc', 'normal', 'アニル。……母さんの舟、おそいんだ。学校まで、一時間もかかる。'], ['npc', 'normal', 'エンジンの舟なら、十五分。みんな、もう、そっちに乗ってる。……こぐ舟で行くのは、ぼくだけ。はずかしいよ。']];
+      },
+      lakshmi(S) {
+        const f = S.f;
+        if (S.back && f.kl_done) return [['npc', 'normal', '村の人たちが、朝の一便だけ、こぐ舟を残してくれたの。……お年寄りと、急がない人のためにね。']];
+        if (S.back) return [['npc', 'normal', '……こぐ舟も、あと少しね。']];
+        if (f.kl_done) return [['npc', 'normal', 'どう？ 足を、休められた？']];
+        if (f.kl_la) return [['npc', 'normal', '乗っていきなさい。……東の船着き場まで、送るわ。']];
+        f.kl_la = true;
+        return [['npc', 'normal', '舟こぎのラクシュミよ。……旅の人、ひどい歩き方。足の裏ね。'], ['npc', 'normal', '来週から、この村の舟は、ぜんぶエンジンになるの。こぐ舟は、わたしのが最後。'], ['npc', 'normal', 'お代は、いらないわ。……こぐ舟の、最後のお客さんになって。']];
+      },
+      varghese(S) {
+        const f = S.f;
+        if (S.back && f.kl_done) return [['npc', 'normal', '朝の一便のあとを、アヒルたちが、ついて泳いどる。……わしの仕事も、もう少し続けられそうだ。']];
+        if (S.back) return [['npc', 'normal', 'アヒルを、どこへ移すか、考えとる。']];
+        if (f.kl_done) return [['npc', 'normal', 'な、アヒルが、ついてきたろう。']];
+        if (f.kl_va) return [['npc', 'normal', 'エンジンの音で、アヒルは、ばらばらに逃げる。']];
+        f.kl_va = true;
+        return [['npc', 'normal', 'アヒル飼いのヴァルギースだ。……このアヒルたちはな、こぐ舟のあとなら、列になってついてくる。'], ['npc', 'normal', 'エンジンの音がすると、ばらばらに逃げる。……来週から、わしの仕事も、おしまいかもしれん。']];
+      },
+      canalkl(S) {
+        const f = S.f;
+        if (S.back && f.kl_done) return [['me', '', '（夕方の水路。こぐ舟が一そう、船着き場に、ていねいにつないである）']];
+        if (S.back) return [['me', '', '（夕方の水路。エンジンの舟が、波をたてて、とおりすぎる）']];
+        if (f.kl_done) return [['me', '', '（足の裏が、少し、楽になっている）']];
+        if (!(f.kl_an && f.kl_la && f.kl_va)) return [['me', '', '（ヤシの木のあいだを、茶色い水路が、ゆっくり流れている）']];
+        f.kl_done = true;
+        return [['me', '', '（ラクシュミの舟に、アニルとならんですわる。舟が、すうっと岸をはなれる）'], ['me', '', '（岸で洗濯をする人、ヤシの上のカラス、水にとびこむカワセミ。……うしろを、アヒルの列がついてくる）'], ['me', '', '（アニルが、はじめて身をのりだした。「あれ、カワセミだ」。……ぼくは、一歩も歩いていない）'], ['insight', '', '歩かない一日にも、旅は、両岸を流れていった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 165 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9050,7 +9158,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 164 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 166 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
