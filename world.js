@@ -8464,7 +8464,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 153 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 153 風の塔（空の高いところの風を、家の中までおろしていた）
+  C.push({
+    id: 'dubaina', shape: '風の塔', name: 'ドバイナ', sub: '風の塔の町', time: 'noon', screens: 5, far: 'desert', farBack: 'city_lights_night', timeBack: 'dusk', map: [25.3, 55.3],
+    hill: '#a08868', ground: ['#d0c0a0', '#b0a080', '#e0d0b0'], tint: 'rgba(255,240,215,.07)', bscale: 1.0,
+    props: [['palm', 400, 300], ['stool', 1400, 40], ['palm', 2400, 310], ['stone_well', 3300, 90], ['palm', 4500, 300]],
+    buildings: [['city_building', 750, 0.9], ['city_building', 1750, 0.85], ['mideast_white', 2850, 0.8], ['mideast_white', 3800, 0.85]],
+    npcs: [
+      { id: 'mariam', name: 'マリアム', actor: 'hijab', x: 950, face: 1 },
+      { id: 'rashidae', name: '塔の管理人ラシード', actor: 'postman', x: 2000, face: -1 },
+      { id: 'mooza', name: 'ムーザばあちゃん', actor: 'aodai', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'windtower', name: '風の塔の下', x: 3950, verb: '立つ' }],
+    weather: { clear: 9, wind: 1 },
+    animals: [['cat_white', 1500], ['crow', 2600]],
+    talk: {
+      mariam(S) {
+        const f = S.f;
+        if (S.back && f.ae_done) return [['npc', 'normal', '停電がなおるまで、ばあちゃんの家に、とまることにしたの。……風の塔の下で昼寝したら、ぐっすり。'], ['npc', 'normal', 'ばあちゃんに、あやまった。「おかしい」って言って、ごめんって。']];
+        if (S.back) return [['npc', 'normal', '……四十階まで、階段。むり。']];
+        if (f.ae_done) return [['npc', 'normal', '冷房なしで、すずしい……？ ばあちゃんの家、行ってみる！']];
+        if (f.ae_ma) return [['npc', 'normal', '暑い……。ガラスの塔って、温室みたい。']];
+        f.ae_ma = true;
+        return [['me', '', '（女の子が、ガラスの高い建物の下で、ぐったりしている）'], ['npc', 'normal', 'うちは、あのガラスの塔の四十階。……でも、きのうから停電で、冷房が止まっちゃったの。'], ['npc', 'normal', 'エレベーターも止まってる。四十階まで、階段だよ。暑くて、とけそう。'], ['npc', 'normal', 'ばあちゃんは、冷房もない、むかしの家から出ようとしないの。……おかしいよね。'], ['me', '', '（冷房のない家が、すずしい？ ……半分だけ信じて、見に行ってみよう）']];
+      },
+      rashidae(S) {
+        const f = S.f;
+        if (S.back && f.ae_done) return [['npc', 'normal', '停電は、なおった。……でも、きょうは窓をあけて、風を通してみた。住人に、好評だったよ。'], ['npc', 'normal', '新しい塔の図面に、風の通り道を描き足した。……こんどこそ、会議に出してみる。']];
+        if (S.back) return [['npc', 'normal', '……停電、まだ、なおらんのか。']];
+        if (f.ae_done) return [['npc', 'normal', '風の塔の下に、行ったのか。……やっぱり、そうか。図面を、もう一度、出してみるか。']];
+        if (f.ae_ra) return [['npc', 'normal', '冷房がないと、ガラスの塔は、温室みたいなもんさ。']];
+        f.ae_ra = true;
+        return [['npc', 'normal', 'ガラスの塔の管理人、ラシードだ。……停電で、住人みんなに、おこられてる。'], ['npc', 'normal', '冷房がないと、ガラスの塔は、温室みたいなもんさ。……あの古い家のほうが、よっぽどすずしい。'], ['npc', 'normal', 'じつは、新しい塔に、古い風の塔のしくみを入れたいと、ずっと思ってる。……でも、だれも、聞いてくれない。']];
+      },
+      mooza(S) {
+        const f = S.f;
+        if (S.back && f.ae_done) return [['npc', 'normal', 'マリアムが、とまりに来たの。……息子まで、ついてきたわ。冷房が止まったからって。ふふ。'], ['npc', 'normal', '息子が、この家を、駐車場にする話は、やめるって。……風の下で、ぐっすり寝たんですって。']];
+        if (S.back) return [['npc', 'normal', '夕方は、塔の風が、いちばん気持ちいいのよ。']];
+        if (f.ae_done) return [['npc', 'normal', '風の下で、すずんでいったのね。……わたしの父さんも、ああやって、昼寝してたわ。']];
+        if (f.ae_mo) return [['npc', 'normal', 'この家は、冷房より古い知恵で、すずしいのよ。']];
+        f.ae_mo = true;
+        return [['npc', 'normal', 'ムーザよ。この家は、わたしの父さんが建てたの。屋根に、四角い塔があるでしょう。'], ['npc', 'normal', '孫は、冷房のない家は、むかしの家だって言うの。……でも、この家は、冷房より古い知恵で、すずしいのよ。'], ['npc', 'normal', '息子には、毎年、ガラスの塔へ引っ越せって言われるの。……この家をこわして、駐車場にするって。']];
+      },
+      windtower(S) {
+        const f = S.f;
+        if (S.back && f.ae_done) return [['me', '', '（夕方の風の塔の下。ござの上で、三人が、ならんで昼寝している）']];
+        if (S.back) return [['me', '', '（夕方の風の塔の下。風が、すうっと、おりてくる）']];
+        if (f.ae_done) return [['me', '', '（塔の下で、目をとじる。……汗が、すっと引いていく）']];
+        if (!(f.ae_ma && f.ae_ra && f.ae_mo)) return [['me', '', '（古い家の屋根に、四角い塔が立っている）']];
+        f.ae_done = true;
+        return [['me', '', '（ムーザばあちゃんの家の、まん中の部屋。天井の上に、四角い塔がのびている）'], ['me', '', '（塔の下に立つと、上から、すうっと風がおりてくる。……外より、ずっとすずしい）'], ['me', '', '（塔は、空の高いところの風をつかまえて、家の中まで、とどけている）'], ['insight', '', '風の塔は、空の高いところの風を、家の中までおろしていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 154 しずまない湖（水のこわさより先に、空が見えた）
+  C.push({
+    id: 'djibona', shape: 'しずまない湖', name: 'ジブチナ', sub: '塩の湖の国', time: 'morning', screens: 5, far: 'salt_lake_noon', farBack: 'twilight', timeBack: 'dusk', map: [11.6, 42.4],
+    hill: '#9a8a78', ground: ['#e8e0d0', '#c8c0b0', '#f8f0e0'], tint: 'rgba(255,250,240,.06)', bscale: 1.0,
+    props: [['rock2', 400, 90], ['cairn_built', 1400, 100], ['rock', 2400, 60], ['rice_basket', 3200, 60], ['rock2', 4450, 90]],
+    buildings: [['adobe', 750, 0.75], ['sea_shop', 1750, 0.75]],
+    npcs: [
+      { id: 'hamid', name: 'ハミド', actor: 'boy_kite', x: 950, face: 1 },
+      { id: 'aminadj', name: 'となりのアミナ', actor: 'kg_girl', x: 2000, face: -1 },
+      { id: 'daud', name: '塩切りのダウド', actor: 'cowboy', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'saltlake', name: '青緑の湖', x: 3950, verb: 'うかぶ' }],
+    weather: { clear: 9, wind: 1 },
+    animals: [['camel', 2600], ['crow', 1600]],
+    talk: {
+      hamid(S) {
+        const f = S.f;
+        if (S.back && f.dj_done) return [['npc', 'normal', 'うかんだよ！ 手も足も、動かさないのに！ ……空を見ながら、うかんでた。'], ['npc', 'normal', '海は、こんなに、うかばないって。……でも、水がこわくなくなった。それだけで、いいや。']];
+        if (S.back) return [['npc', 'normal', '……水は、しずむものだよ。']];
+        if (f.dj_done) return [['npc', 'normal', 'ほんとに、しずまなかったの？ ……ぼくも、入ってみる！']];
+        if (f.dj_ha) return [['npc', 'normal', '水は、しずむものだよ。……ぜったい。']];
+        f.dj_ha = true;
+        return [['me', '', '（男の子が、白い塩の岸で、水をこわごわ見ている）'], ['npc', 'normal', 'ぼく、泳げないんだ。……来月、海の町に引っ越すの。そこの子は、みんな泳げるんだって。'], ['npc', 'normal', 'この湖は、海よりずっとしょっぱくて、しずまないって、父さんは言う。……うそだよ。水は、しずむものだよ。'], ['me', '', '（しずまない湖。……これは、自分で確かめるしかない）']];
+      },
+      aminadj(S) {
+        const f = S.f;
+        if (S.back && f.dj_done) return [['npc', 'normal', 'ハミドと、どっちが長くうかべるか、競争したの。……ふたりとも、日焼けしちゃった。']];
+        if (S.back) return [['npc', 'normal', '……わたしも、じつは、まだ入ってないの。']];
+        if (f.dj_done) return [['npc', 'normal', 'しずまないって、ほんと？ ……ハミドより先に、わたしが、うかんでやる。']];
+        if (f.dj_am) return [['npc', 'normal', '……わたしが泳げないのは、ないしょよ。']];
+        f.dj_am = true;
+        return [['npc', 'normal', 'わたし、アミナ。ハミドのとなりの家。……ハミドって、水たまりも、よけて歩くのよ。'], ['npc', 'normal', '海の町に引っ越したら、いじめられちゃうかもね。……かわいそうに。'], ['npc', 'normal', 'でも、わたしも、じつは、泳げないの。……ないしょよ。']];
+      },
+      daud(S) {
+        const f = S.f;
+        if (S.back && f.dj_done) return [['npc', 'normal', 'ハミドが、わしのとなりで、うかんで昼寝しとった。……親父と、そっくりな、いびきでな。']];
+        if (S.back) return [['npc', 'normal', '夕方の塩は、桃色に光る。']];
+        if (f.dj_done) return [['npc', 'normal', 'うかんだか。……な、昼寝にちょうどいいだろう。']];
+        if (f.dj_da) return [['npc', 'normal', '昼休みは、湖で昼寝だ。……しずまんから、安心して眠れる。']];
+        f.dj_da = true;
+        return [['npc', 'normal', '塩切りのダウドだ。この白い岸は、ぜんぶ塩だ。四角く切って、ラクダで山の町まで運ぶ。'], ['npc', 'normal', 'しずまない湖？ ……ほんとうさ。わしは毎日、昼休みに、うかんで昼寝しとる。'], ['npc', 'normal', 'ハミドの親父とは、子どものころ、ここでうかんで遊んだ。……あいつらが引っ越したら、昼寝の相手がいなくなる。']];
+      },
+      saltlake(S) {
+        const f = S.f;
+        if (S.back && f.dj_done) return [['me', '', '（夕方の湖。白い岸に、小さな足あとと大きな足あとが、水の中まで、ならんで続いている）']];
+        if (S.back) return [['me', '', '（夕方の湖。水面が、空の色をそのままうつしている）']];
+        if (f.dj_done) return [['me', '', '（体じゅうが、塩で、ざらざらする）']];
+        if (!(f.dj_ha && f.dj_am && f.dj_da)) return [['me', '', '（白い塩の岸の先に、青緑の湖が広がっている）']];
+        f.dj_done = true;
+        return [['me', '', '（白い塩の岸から、青緑の水に、そっと入ってみる）'], ['me', '', '（……体が、勝手に、うきあがった。手も足も動かさないのに、しずまない）'], ['me', '', '（あおむけになると、空しか見えない。……水の上で、ねころんでいる）'], ['insight', '', 'しずまない湖では、水のこわさより先に、空が見えた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 155 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8509,7 +8617,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 154 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 156 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
