@@ -9634,6 +9634,7 @@
       },
       teva(S) {
         const f = S.f;
+        if (S.back && f.glp_done) return [['npc', 'normal', '郵便樽の手紙……五十年前、わしが乗らなかった船の、友だちからだ。'], ['npc', 'normal', '「おまえのぶんも、海を見てくる」と書いてあった。……旅の人、運んでくれて、ありがとう。']];
         if (S.back && f.tht_done) return [['npc', 'normal', 'ヘイアタのレイを見て、わしも、五十年ぶりに船に乗った。……となりの島まで、だがな。']];
         if (S.back) return [['npc', 'normal', '夕方の潮は、きょうも、岸へむかっとる。']];
         if (f.tht_done) return [['npc', 'normal', 'な、もどったろう。……行った者のレイだけが、もどるんだ。']];
@@ -9653,7 +9654,116 @@
     }
   });
 
-// ---------------------------------------------------------------- 175 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 175 小舟でむかえる船（こわいまま、みんなとこぐ）
+  C.push({
+    id: 'pitcairna', shape: '小舟でむかえる船', name: 'ピトケアナ', sub: '港のない島', time: 'noon', screens: 5, far: 'storm_sea', farBack: 'sea_dusk', timeBack: 'dusk', map: [-25.1, -130.1],
+    hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(220,230,240,.07)', bscale: 1.0,
+    weatherBack: { clear: 8, wind: 2 },
+    props: [['palm', 400, 300], ['ship_crates', 1350, 60], ['tree_green', 2300, 260], ['ship_rope', 3300, 40], ['canoe', 3900, 60], ['rock2', 4500, 100]],
+    buildings: [['house_small', 800, 0.75], ['nordic_red', 1850, 0.7]],
+    npcs: [
+      { id: 'mia', name: 'ミア', actor: 'baker_girl', x: 1000, face: 1 },
+      { id: 'nigel', name: '舵とりのナイジェル', actor: 'oldsmith', x: 2100, face: -1 },
+      { id: 'carleen', name: 'カーリーンばあちゃん', actor: 'granny_nordic', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'longboat', name: '荒れた浜の小舟', x: 3950, verb: 'こぐ' }],
+    weather: { wind: 6, drizzle: 4 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      mia(S) {
+        const f = S.f;
+        if (S.back && f.ptc_done) return [['npc', 'normal', 'めがね、かけてるの！ 黒板の字、ぜんぶ読める。……旅の人の顔も、はじめて、はっきり見えた。']];
+        if (S.back) return [['npc', 'normal', '……めがね、また、三か月先。']];
+        if (f.ptc_done) return [['npc', 'normal', 'とどいた！ ……まだ、あけてない。家で、ゆっくりあける。']];
+        if (f.ptc_mi) return [['npc', 'normal', '小舟を出さなかったら、また三か月。']];
+        f.ptc_mi = true;
+        return [['me', '', '（波が、高い。……こわい。でも、こわいと思うのに、少し、なれてきた）'], ['npc', 'normal', 'ミア。三か月前に、めがねを注文したの。黒板の字が、ぜんぜん見えなくて。'], ['npc', 'normal', 'きょう、三か月に一度の船が、沖に来るの。この島には港がないから、小舟でこいで、荷物を取りに行くのよ。'], ['npc', 'normal', 'でも、海が荒れてて、出すかどうか、まよってる。……出さなかったら、また三か月。']];
+      },
+      nigel(S) {
+        const f = S.f;
+        if (S.back && f.ptc_done) return [['npc', 'normal', 'こぎ手の足りん日は、ミアが手伝うと言いだした。……あの子は、もう、波がよく見えるからな。']];
+        if (S.back) return [['npc', 'normal', '舟は、出さんかった。']];
+        if (f.ptc_done) return [['npc', 'normal', 'こいだな、旅の人。……ふるえとったが。']];
+        if (f.ptc_ni) return [['npc', 'normal', 'こぎ手が、ひとり足りん。']];
+        f.ptc_ni = true;
+        return [['npc', 'normal', '舵とりのナイジェルだ。……この波で小舟を出すのは、正直、こわい。'], ['npc', 'normal', 'それに、こぎ手が、ひとり足りん。漁で、肩をいためた者がおってな。'], ['npc', 'normal', '旅の人、こいだことは、あるか？ ……ないか。だろうな。']];
+      },
+      carleen(S) {
+        const f = S.f;
+        if (S.back && f.ptc_done) return [['npc', 'normal', 'あの日は、崖の上で、はじめて、息を止めずに見ていられたの。']];
+        if (S.back) return [['npc', 'normal', '崖の上で、ずっと、海を見てたの。']];
+        if (f.ptc_done) return [['npc', 'normal', 'おかえり。……みんな、ずぶぬれね。']];
+        if (f.ptc_ca) return [['npc', 'normal', '舟が帰るまで、わたし、息が止まってるの。']];
+        f.ptc_ca = true;
+        return [['npc', 'normal', 'カーリーンよ。この島には、四十人しかいない。だれかが休めば、そのぶん、だれかがこぐの。'], ['npc', 'normal', '息子も、こぎ手なの。舟が出る日は、崖の上から見てて、帰るまで、わたし、息が止まってるの。'], ['npc', 'normal', 'こわい海に、知らない人を乗せるのは……わたしたちも、こわいのよ。']];
+      },
+      longboat(S) {
+        const f = S.f;
+        if (S.back && f.ptc_done) return [['me', '', '（夕方の浜。小舟が引きあげてあり、オールが一本、ほかより新しい）']];
+        if (S.back) return [['me', '', '（夕方の浜。波は、おさまっている）']];
+        if (f.ptc_done) return [['me', '', '（手のひらに、オールのあとが、赤くのこっている）']];
+        if (!(f.ptc_mi && f.ptc_ni && f.ptc_ca)) return [['me', '', '（荒れた浜に、大きな木の小舟が、波を待っている）']];
+        f.ptc_done = true;
+        return [['me', '', '（ナイジェルの合図で、小舟が波につっこむ。ぼくも、オールをにぎる）'], ['me', '', '（大きな波に、舟が持ちあがる。こわい。……でも、みんなと同じ速さで、こぎつづける）'], ['me', '', '（沖の船から、箱がおろされる。小さな包みに「ミアへ」。……崖の上で、カーリーンばあちゃんが手をふっている）'], ['insight', '', 'こわいまま、みんなとこいだ。三か月に一度の船まで、とどいた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 176 郵便樽（樽の底の手紙は、旅人の足で海をこえる）
+  C.push({
+    id: 'galapagona', shape: '郵便樽', name: 'ガラパゴナ', sub: '郵便樽の島', time: 'morning', screens: 5, far: 'beach_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-1.3, -90.4],
+    hill: '#5a5a48', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
+    props: [['cactus', 400, 180], ['rock2', 1350, 90], ['cactus', 2300, 200], ['ship_barrels', 3950, 80], ['rock', 4500, 70]],
+    buildings: [['sea_shop', 800, 0.7], ['house_small', 1850, 0.75]],
+    npcs: [
+      { id: 'luciagp', name: 'ルシア', actor: 'girl', x: 1000, face: 1 },
+      { id: 'pedro', name: '漁師のペドロ', actor: 'sailor_boy', x: 2100, face: -1 },
+      { id: 'jacinto', name: '樽の番のハシント', actor: 'hermit', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'barrel', name: '郵便樽', x: 3950, verb: 'さがす' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['turtle', 1600], ['crow', 2600]],
+    talk: {
+      luciagp(S) {
+        const f = S.f;
+        if (S.back && f.glp_done) return [['npc', 'normal', 'お父さんから、返事が来たの！ ……ペドロさんが、北の町で、ちゃんと手わたしてくれたって。']];
+        if (S.back) return [['npc', 'normal', '……わたしの手紙、まだ、樽の中。']];
+        if (f.glp_done) return [['npc', 'normal', 'ペドロさん、持っていってくれるって！ ……宛名、わたしが読んであげたの。']];
+        if (f.glp_lu) return [['npc', 'normal', 'わたしの手紙、もう一年も、樽の中なの。']];
+        f.glp_lu = true;
+        return [['npc', 'normal', 'ルシア。この浜の樽は、郵便樽なの。宛名を書いて入れておくと、その町へ行く人が、手で運んでくれるの。'], ['npc', 'normal', 'わたしの手紙は、北の大きな町で働いてる、お父さんあて。……でも、もう一年も、樽の中。'], ['npc', 'normal', 'だれも、北の町には行かないのかな。……それとも、だれも、わたしの手紙なんか、見てないのかな。']];
+      },
+      pedro(S) {
+        const f = S.f;
+        if (S.back && f.glp_done) return [['npc', 'normal', 'ルシアの親父さん、手紙を読んで、泣いとった。……字の読めん、おれの前でな。']];
+        if (S.back) return [['npc', 'normal', 'あしたも、北の町まで、魚を運ぶ。']];
+        if (f.glp_done) return [['npc', 'normal', 'ルシアが、宛名を三回読んでくれた。……もう、おぼえた。']];
+        if (f.glp_pe) return [['npc', 'normal', '……おれは、字が読めんのだ。']];
+        f.glp_pe = true;
+        return [['npc', 'normal', '漁師のペドロだ。あした、北の町まで、魚を運ぶ。'], ['npc', 'normal', '樽の手紙？ ……持っていってやりたいが、おれは、字が読めんのだ。宛名が、わからん。'], ['npc', 'normal', 'だれにも言ってないから、だまっててくれよ。']];
+      },
+      jacinto(S) {
+        const f = S.f;
+        if (S.back && f.glp_done) return [['npc', 'normal', '樽の底が、少し、軽くなった。……旅の人、あの手紙は、とどいたかね。']];
+        if (S.back) return [['npc', 'normal', '樽の底の手紙は、きょうも、そのままだ。']];
+        if (f.glp_done) return [['npc', 'normal', '五十年ぶりに、樽の底が見えた。']];
+        if (f.glp_ja) return [['npc', 'normal', 'いちばん古い手紙は、五十年、樽の底にある。']];
+        f.glp_ja = true;
+        return [['npc', 'normal', 'ハシントだ。この郵便樽の番を、四十年しとる。'], ['npc', 'normal', 'いちばん古い手紙は、五十年、樽の底にある。……西の遠い島あてでな。だれも、そっちへは行かん。'], ['npc', 'normal', 'わしが番をやめる前に、あれだけは、出してやりたいんだが。']];
+      },
+      barrel(S) {
+        const f = S.f;
+        if (S.back && f.glp_done) return [['me', '', '（夕方の郵便樽。中に、新しい手紙が、何通もふえている）']];
+        if (S.back) return [['me', '', '（夕方の郵便樽。ふたが、しまっている）']];
+        if (f.glp_done) return [['me', '', '（かばんの中に、黄ばんだ封筒が一通）']];
+        if (!(f.glp_lu && f.glp_pe && f.glp_ja)) return [['me', '', '（浜に、古い木の樽がひとつ、置いてある）']];
+        f.glp_done = true;
+        return [['me', '', '（ルシアが、ペドロに、手紙の宛名を読んで聞かせている。ペドロが、くりかえす）'], ['me', '', '（樽のいちばん底から、黄ばんだ封筒が出てきた。「タヒチナの港の、テヴァへ」……あの港の、テヴァじいさんだ）'], ['me', '', '（帰り道に、あの港を通る。封筒を、かばんにしまう）'], ['insight', '', '樽の底の手紙は、通りかかる旅人の足で、海をこえていく。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 177 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9698,7 +9808,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 176 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 178 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
