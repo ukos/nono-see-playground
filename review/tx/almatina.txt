@@ -1,7 +1,7 @@
 == 国: アルマティナ（りんごの森の町）
 〔166番目の国／広さ 5 画面／朝／遠景 autumn_morning〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：house_small、stable／小物：tree_autumn、berry_basket、tree_autumn、stump、big_tree2〕
+〔建物：house_small、stable／小物：tree_autumn、berry_basket、tree_autumn、stump、wild_apple_tree、apple_sack〕
 〔住人（西から）：ダナ @1000、りんご畑のアルマン @2100、ジャナルばあちゃん @3150〕
 
 〔行き〕

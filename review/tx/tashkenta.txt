@@ -1,7 +1,7 @@
 == 国: タシケンタ（丸屋根の地下鉄の町）
 〔165番目の国／広さ 5 画面／夕暮れ／遠景 kasbah_noon〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：city_building、caravan_gate、mideast_white／小物：tree_green、stool、lantern_pole、tree_old_roots、flatbread_table、tree_green〕
+〔建物：city_building、caravan_gate、uz_dome／小物：tree_green、stool、lantern_pole、tree_old_roots、tapchan、kazan_stove、tree_green〕
 〔住人（西から）：マリカ @1000、オイディンばあちゃん @2100、地下鉄の駅員ルスタム @3150〕
 
 〔行き〕

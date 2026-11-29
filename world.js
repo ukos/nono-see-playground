@@ -9221,7 +9221,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 167 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 167 どこへも行かない輪の道（足が、また歩きたがる）
+  C.push({
+    id: 'kathmana', shape: 'どこへも行かない輪の道', name: 'カトマンズナ', sub: '仏の目の町', time: 'morning', screens: 5, far: 'mountains', farBack: 'city_lights_night', timeBack: 'dusk', map: [27.7, 85.3],
+    hill: '#7a6a58', ground: ['#a89880', '#887860', '#b8a890'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
+    props: [['prayer_flags', 450, 160], ['stool', 1350, 40], ['prayer_flags', 2350, 160], ['lantern_pole', 3300, 200], ['temple_gold', 4250, 320]],
+    buildings: [['white_plinth_house', 800, 0.6], ['cn_house', 1850, 0.75], ['ladakh_house', 2850, 0.55]],
+    npcs: [
+      { id: 'tenzin', name: 'テンジン', actor: 'boy_cap', x: 1000, face: 1 },
+      { id: 'dolkar', name: 'ドルカルばあちゃん', actor: 'granny_broom', x: 2100, face: -1 },
+      { id: 'pemba', name: 'もと荷運びのペンバ', actor: 'hunter', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'kora', name: '塔のまわりの道', x: 3950, verb: 'まわる' }],
+    weather: { clear: 7, fog: 2, wind: 1 },
+    animals: [['dog_brown', 1500], ['crow', 2600], ['cow', 3500]],
+    talk: {
+      tenzin(S) {
+        const f = S.f;
+        if (S.back && f.ktm_done) return [['npc', 'normal', 'ばあちゃんのひざがなおるまで、毎朝、ぼくがまわったよ。……サッカーは、そのあと。']];
+        if (S.back) return [['npc', 'normal', '……きょうも、まわらなかった。']];
+        if (f.ktm_done) return [['npc', 'normal', 'もう一回、まわってこようかな。……ひまだし。']];
+        if (f.ktm_te) return [['npc', 'normal', 'ぐるぐるまわって、何になるの。']];
+        f.ktm_te = true;
+        return [['me', '', '（……このまま、引き返そうか。ふと、そう思った）'], ['npc', 'normal', 'テンジン。ばあちゃんと、毎朝、あの白い塔のまわりを三回まわるんだ。……どこにも行かないのに。'], ['npc', 'normal', 'ぐるぐるまわって、何になるの。友だちは、サッカーしてるのに。'], ['npc', 'normal', 'きょうは、ばあちゃん、ひざが痛くて、まわれないって。……かわりに、ぼくが行けって。ひとりで。']];
+      },
+      dolkar(S) {
+        const f = S.f;
+        if (S.back && f.ktm_done) return [['npc', 'normal', 'ひざがなおって、テンジンと、ふたりでまわってる。……あの子のほうが、速いよ。']];
+        if (S.back) return [['npc', 'normal', 'ひざが、痛むねえ。']];
+        if (f.ktm_done) return [['npc', 'normal', 'まわってくれたかい。……足音が、聞こえた気がしたよ。']];
+        if (f.ktm_do) return [['npc', 'normal', 'だれかの足が、わしのかわりにまわってくれたら、それでいいんだよ。']];
+        f.ktm_do = true;
+        return [['npc', 'normal', 'ドルカルだよ。六十年、毎朝、あの塔をまわってきた。……きょうは、ひざが、だめでね。'], ['npc', 'normal', 'テンジンに、まわってきておくれって頼んだ。あの子、いやがってね。'], ['npc', 'normal', 'だれかの足が、わしのかわりにまわってくれたら、それでいいんだよ。']];
+      },
+      pemba(S) {
+        const f = S.f;
+        if (S.back && f.ktm_done) return [['npc', 'normal', '旅の人、帰り道か。……顔が、晴れとるな。']];
+        if (S.back) return [['npc', 'normal', '……ここで引き返す旅人も、多いよ。']];
+        if (f.ktm_done) return [['npc', 'normal', '足は、動いたろう。']];
+        if (f.ktm_pe) return [['npc', 'normal', '重い日は、次の一歩だけ見ればいい。']];
+        f.ktm_pe = true;
+        return [['npc', 'normal', 'ペンバだ。四十年、山の荷物を運んだ。……てっぺんには、一度も立っとらん。'], ['npc', 'normal', '旅の人、引き返そうか、って顔をしとる。わしも、そういう日は、何百回もあった。'], ['npc', 'normal', '重い日は、次の一歩だけ見ればいい。……塔のまわりなら、迷わんぞ。テンジンと、まわってこい。']];
+      },
+      kora(S) {
+        const f = S.f;
+        if (S.back && f.ktm_done) return [['me', '', '（夕方の塔のまわり。小さな足と、ゆっくりの足が、ならんで、同じ向きにまわっている）']];
+        if (S.back) return [['me', '', '（夕方の塔のまわり。人の流れが、ゆっくりまわっている）']];
+        if (f.ktm_done) return [['me', '', '（塔の上の大きな目が、町を見おろしている）']];
+        if (!(f.ktm_te && f.ktm_do && f.ktm_pe)) return [['me', '', '（白い大きな塔のまわりを、人が、同じ向きに歩いている）']];
+        f.ktm_done = true;
+        return [['me', '', '（テンジンと、人の流れにまじって、白い塔のまわりを歩きはじめる）'], ['me', '', '（おじいさんも、赤ん坊を抱いた母親も、犬も、同じ向きに歩いている。……だれも、急いでいない）'], ['me', '', '（三回まわりおえると、テンジンが言った。「なんか、足が、かってに動いた」……ぼくの足も、まだ動く）'], ['insight', '', 'どこへも行かない輪の道で、足が、また歩きたがっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 168 船を海へおろす（引っぱる手のひとつになる）
+  C.push({
+    id: 'bugisana', shape: '船を海へおろす', name: 'ブギサナ', sub: '浜で船をつくる村', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-5.5, 120.2],
+    hill: '#5a6a58', ground: ['#d8c8a0', '#b8a880', '#e8d8b0'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
+    props: [['palm', 400, 310], ['ship_rope', 1350, 50], ['palm', 2300, 320], ['ship_barrels', 3200, 60], ['ship_boat', 4200, 220], ['palm', 4650, 310]],
+    buildings: [['sea_stilt', 800, 0.75], ['stilt_house', 1850, 0.75]],
+    npcs: [
+      { id: 'ilham', name: 'イルハム', actor: 'islandboy', x: 1000, face: 1 },
+      { id: 'baso', name: '船大工のバソ', actor: 'builder', x: 2100, face: -1 },
+      { id: 'sitti', name: 'シッティ（バソのおかみさん）', actor: 'mother', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'launch', name: '船のおりる浜', x: 3950, verb: 'ひく' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      ilham(S) {
+        const f = S.f;
+        if (S.back && f.bgs_done) return [['npc', 'normal', 'あの船、東の島まで行ったって。……ぼく、大きくなったら、乗るんだ。']];
+        if (S.back) return [['npc', 'normal', '……満潮、すぎちゃった。']];
+        if (f.bgs_done) return [['npc', 'normal', 'うかんだ！ ……ぼくの手も、旅の人の手も、入ってたよ。']];
+        if (f.bgs_il) return [['npc', 'normal', '引っぱる人が、足りないんだ。']];
+        f.bgs_il = true;
+        return [['me', '', '（体が、軽い。……ここのところ、たくさんの人に、助けてもらった）'], ['npc', 'normal', 'イルハム。……おじいちゃんの船、きょうの満潮のうちに、海へおろすの。'], ['npc', 'normal', 'でも、引っぱる人が、足りないんだ。若い人は、みんな、町に行っちゃった。'], ['npc', 'normal', 'ぼくも、引っぱるよ。……ぼくの手、一本ぶんだけど。']];
+      },
+      baso(S) {
+        const f = S.f;
+        if (S.back && f.bgs_done) return [['npc', 'normal', '旅の人も、海を行くんだろう。……海は、遠いぞ。でも、船は、ちゃんとうかぶ。']];
+        if (S.back) return [['npc', 'normal', '次の満潮は、ひと月先だ。']];
+        if (f.bgs_done) return [['npc', 'normal', '百人いると言われとる。……でも、六十一人で、うかんだ。']];
+        if (f.bgs_ba) return [['npc', 'normal', '満潮は、きょうの夕方だけだ。']];
+        f.bgs_ba = true;
+        return [['npc', 'normal', '船大工のバソだ。この船は、図面なしで、わしの頭の中から作った。'], ['npc', 'normal', '浜から海へおろすには、百人の手がいると言われとる。……きょう集まったのは、六十人だ。'], ['npc', 'normal', '満潮は、きょうの夕方だけだ。次は、ひと月先。……そのあいだに、注文主は、ほかの船を買うだろう。']];
+      },
+      sitti(S) {
+        const f = S.f;
+        if (S.back && f.bgs_done) return [['npc', 'normal', '進水の話を聞いて、息子たちが、次の船のときは帰ってくるって。']];
+        if (S.back) return [['npc', 'normal', 'ごはん、あまっちゃった。']];
+        if (f.bgs_done) return [['npc', 'normal', 'さあ、食べて。……引っぱったぶん、おなかすいたでしょ。']];
+        if (f.bgs_si) return [['npc', 'normal', '手が一本でも、多いほうがいいの。']];
+        f.bgs_si = true;
+        return [['npc', 'normal', 'シッティよ。バソのおかみさん。進水の日は、村じゅうに、ごはんを炊くの。'], ['npc', 'normal', 'わたしの息子たちも、町に出たきり。……進水の日くらい、帰ってきてくれたらね。'], ['npc', 'normal', '旅の人、食べてから、引っぱっていって。……手が一本でも、多いほうがいいの。']];
+      },
+      launch(S) {
+        const f = S.f;
+        if (S.back && f.bgs_done) return [['me', '', '（朝の浜。丸太のレールだけが、波打ちぎわまで残っている）']];
+        if (S.back) return [['me', '', '（朝の浜。大きな船が、まだ、浜の上にのっている）']];
+        if (f.bgs_done) return [['me', '', '（船が、波の上で、ゆっくりゆれている）']];
+        if (!(f.bgs_il && f.bgs_ba && f.bgs_si)) return [['me', '', '（浜の上に、木の大きな船が、海を向いてのっている）']];
+        f.bgs_done = true;
+        return [['me', '', '（夕方の満潮。太い綱を、村じゅうの人とならんで、肩にかける）'], ['me', '', '（「せーの！」……ぼくの手も、綱を引く。船が、丸太の上を、少しずつすべっていく）'], ['me', '', '（最後のひと引きで、船が海にうかんだ。その向こうに、島も見えない海。……はじめて、遠い、と思った）'], ['insight', '', '引っぱる手のひとつになって、船を海へおろした。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 169 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9266,7 +9374,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 168 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 170 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
