@@ -9763,7 +9763,117 @@
     }
   });
 
-// ---------------------------------------------------------------- 177 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 177 分け前の島（よそ者も、島の数のひとりに入る）
+  C.push({
+    id: 'tokelauna', shape: '分け前の島', name: 'トケラウナ', sub: '分け前の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-9.2, -171.8],
+    hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,250,235,.05)', bscale: 1.0,
+    props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['bucket', 3300, 40], ['ship_crates', 3800, 50], ['palm', 4550, 320]],
+    buildings: [['sea_stilt', 800, 0.75], ['thatched_farm', 1850, 0.7]],
+    npcs: [
+      { id: 'sionetk', name: 'シオネ', actor: 'swimboy', x: 1000, face: 1 },
+      { id: 'meletk', name: 'メレばあちゃん', actor: 'granny_apron', x: 2100, face: -1 },
+      { id: 'ioane', name: '分け前の番のイオアネ', actor: 'na_elder', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'sharing', name: '浜の分け前の場', x: 3950, verb: 'うけとる' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      sionetk(S) {
+        const f = S.f;
+        if (S.back && f.tkl_done) return [['npc', 'normal', 'メレばあちゃんが、ぼくに、つり針の結び方を教えてくれた。……魚の、お返しなんだって。']];
+        if (S.back) return [['npc', 'normal', '……ぼくの魚、みんなに取られた。']];
+        if (f.tkl_done) return [['npc', 'normal', 'メレばあちゃんが、「きょうの魚は、いちばんおいしい」って。……ぼくのだって、言わなかった。']];
+        if (f.tkl_si) return [['npc', 'normal', 'ぼくが、はじめてつった魚なのに。']];
+        f.tkl_si = true;
+        return [['npc', 'normal', 'シオネ！ 見て、この魚。ぼくが、生まれてはじめて、ひとりでつったんだ。'], ['npc', 'normal', 'でも、この島では、とれた魚は、ぜんぶ浜に出して、島じゅうで分けるきまりなんだ。'], ['npc', 'normal', 'ぼくが、はじめてつった魚なのに。……ぼくの家で、ぜんぶ食べたかった。']];
+      },
+      meletk(S) {
+        const f = S.f;
+        if (S.back && f.tkl_done) return [['npc', 'normal', 'シオネに、夫の結び方を教えたの。……やっと、お返しができた。']];
+        if (S.back) return [['npc', 'normal', 'お返しが、まだ、できないの。']];
+        if (f.tkl_done) return [['npc', 'normal', 'だれの魚か、知らないけど……いちばん、おいしかったよ。']];
+        if (f.tkl_me) return [['npc', 'normal', 'だれのつった魚か、知らないまま、食べるのよ。']];
+        f.tkl_me = true;
+        return [['npc', 'normal', 'メレよ。わたしの家には、もう、海に出る人がいないの。夫が死んでから。'], ['npc', 'normal', 'それでも、毎日、ひとり分の魚がとどく。……だれのつった魚か、知らないまま、食べるのよ。'], ['npc', 'normal', 'いつか、お返しがしたいって、ずっと思ってるの。でも、返す相手が、わからない。']];
+      },
+      ioane(S) {
+        const f = S.f;
+        if (S.back && f.tkl_done) return [['npc', 'normal', 'また来たか。……きょうは、百四十四だ。赤ん坊が、ひとり、ふえた。旅の人も、入れてな。']];
+        if (S.back) return [['npc', 'normal', '数えるのが、つらくなってきた。']];
+        if (f.tkl_done) return [['npc', 'normal', '百四十三。……数え、まちがえなかったぞ。']];
+        if (f.tkl_io) return [['npc', 'normal', '赤ん坊も、年寄りも、きょう島にいる客も、ひとり分だ。']];
+        f.tkl_io = true;
+        return [['npc', 'normal', 'イオアネだ。分け前の番を、三十年。とれた魚は、島にいる人の数で分ける。'], ['npc', 'normal', '赤ん坊も、年寄りも、きょう島にいる客も、ひとり分だ。……きょうは、百四十二人。'], ['npc', 'normal', '旅の人を入れて、百四十三だな。……目が悪くなって、数えまちがえんか、それだけが心配だ。'], ['me', '', '（……よそ者のぼくにも、ひとり分？）']];
+      },
+      sharing(S) {
+        const f = S.f;
+        if (S.back && f.tkl_done) return [['me', '', '（夕方の浜。分け前の山のあとに、子どもたちが、貝がらで数をならべて遊んでいる）']];
+        if (S.back) return [['me', '', '（夕方の浜。魚のあぶらの匂いがする）']];
+        if (f.tkl_done) return [['me', '', '（手の中の、ひと切れの魚が、まだ、あたたかい）']];
+        if (!(f.tkl_si && f.tkl_me && f.tkl_io)) return [['me', '', '（浜に、葉を敷いて、とれた魚がならべてある）']];
+        f.tkl_done = true;
+        return [['me', '', '（浜に、とれた魚がならぶ。イオアネが、家ごとの山に、ひとつずつ分けていく）'], ['me', '', '（シオネの大きな魚も、切りわけられて、山の中へ。……そのひと切れが、メレばあちゃんの山にのる）'], ['me', '', '（さいごに、イオアネが、ぼくの手にも、ひと切れのせた。「百四十三人目」）'], ['insight', '', 'よそから来たぼくも、島の数のひとりに、入っていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 178 陸からいちばん遠い海（いちばん近い人は、空の上）
+  C.push({
+    id: 'albatross', ride: 'ship', shape: '陸からいちばん遠い海', name: 'アルバトロス号', sub: '船の上・陸からいちばん遠い海', time: 'night', screens: 5, far: 'sea_night', fore: false,
+    farBack: 'sea_morning', timeBack: 'morning', weatherBack: { clear: 8, wind: 2 },
+    ship: true, sea: true, map: [-48.9, -123.4],
+    hill: '#1a2030', ground: ['#7a5e44', '#4e3a2a', '#8a6e50'], tint: 'rgba(30,40,70,.08)', bscale: 1.0,
+    props: [['ship_crates', 450, 100], ['ship_mast', 1500, 430], ['ship_rope', 2100, 50], ['ship_wheel', 2950, 130], ['ship_mast', 3900, 440], ['ship_lantern', 4400, 150]],
+    buildings: [],
+    npcs: [
+      { id: 'kaialb', name: '見習いのカイ', actor: 'apprentice', x: 1000, face: 1 },
+      { id: 'margit', name: 'マルギット船長', actor: 'scarfwoman', x: 2100, face: -1 },
+      { id: 'ollie', name: 'コックのオリー', actor: 'chef', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'deck', name: '夜の甲板', x: 3950, verb: 'みあげる' }],
+    weather: { clear: 7, wind: 3 },
+    animals: [],
+    talk: {
+      kaialb(S) {
+        const f = S.f;
+        if (S.back && f.alb_done) return [['npc', 'normal', 'おりなかったよ。……あの夜から、夜の見張り番が、好きになった。']];
+        if (S.back) return [['npc', 'normal', '次の港で、おりるよ。']];
+        if (f.alb_done) return [['npc', 'normal', '……ほんとに、いたな。空に。']];
+        if (f.alb_ka) return [['npc', 'normal', 'こんなに遠いところ、こわくて、いやなんだ。']];
+        f.alb_ka = true;
+        return [['me', '', '（陸が、どこにも見えない。……でも、ふしぎと、前ほどこわくない）'], ['npc', 'normal', 'カイ。この船の見習いだ。はじめての、長い航海でさ。'], ['npc', 'normal', '今夜、陸からいちばん遠い海を通るんだって。いちばん近い陸まで、二千七百キロ。'], ['npc', 'normal', 'おれ、次の港で、船をおりる。……こんなに遠いところ、こわくて、いやなんだ。']];
+      },
+      margit(S) {
+        const f = S.f;
+        if (S.back && f.alb_done) return [['npc', 'normal', 'カイは、次の航海にも乗るって。……こわいまま、ね。']];
+        if (S.back) return [['npc', 'normal', '……また、ひとり、海をこわがって、おりていく。']];
+        if (f.alb_done) return [['npc', 'normal', '見たわね。……あれを見ると、ひとりじゃないって思えるのよ。']];
+        if (f.alb_ma) return [['npc', 'normal', 'こわいまま、今夜だけは、見ておいてほしいの。']];
+        f.alb_ma = true;
+        return [['npc', 'normal', '船長のマルギットよ。三十年、この海を渡ってる。'], ['npc', 'normal', 'カイがおりたいって？ ……わたしも、はじめての航海で、同じことを言った。'], ['npc', 'normal', 'こわいのは、まちがいじゃないの。でも、こわいまま、今夜だけは、見ておいてほしいものがあるのよ。']];
+      },
+      ollie(S) {
+        const f = S.f;
+        if (S.back && f.alb_done) return [['npc', 'normal', '帰りの航海でも、空の船を見た。……カイが、手をふっとった。向こうは、気づかんだろうがな。']];
+        if (S.back) return [['npc', 'normal', '雲で、何も見えんかった。']];
+        if (f.alb_done) return [['npc', 'normal', '晴れた！ ……祈りが、きいたな。']];
+        if (f.alb_ol) return [['npc', 'normal', '雲が出たら、見えん。……祈っててくれ。']];
+        f.alb_ol = true;
+        return [['npc', 'normal', 'コックのオリーだ。星を見るのが、趣味でな。'], ['npc', 'normal', '今夜、このあたりの空を、宇宙の船がとおる。人が住んどる、あの船だ。……わしが、時間を計算した。'], ['npc', 'normal', 'ただし、雲が出たら、見えん。……祈っててくれ。']];
+      },
+      deck(S) {
+        const f = S.f;
+        if (S.back && f.alb_done) return [['me', '', '（朝の甲板。カイが、空を見あげたまま、モップを動かしている）']];
+        if (S.back) return [['me', '', '（朝の甲板。まわりは、どこまでも、海）']];
+        if (f.alb_done) return [['me', '', '（星が、甲板の上まで、おりてきそうだ）']];
+        if (!(f.alb_ka && f.alb_ma && f.alb_ol)) return [['me', '', '（夜の甲板。雲のあいだに、星がのぞいている）']];
+        f.alb_done = true;
+        return [['me', '', '（夜の甲板。まわり二千七百キロ、陸はひとつもない。カイと、ならんで寝ころぶ）'], ['me', '', '（オリーが時計を見て、空の一点を指さす。……星のあいだを、明るい点が一つ、すうっと動いていく）'], ['me', '', '（「あそこに、人がいるんだ」とカイ。……いちばん近い陸より、ずっと近い）'], ['insight', '', '陸からいちばん遠い海で、いちばん近い人は、空の上にいた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 179 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9808,7 +9918,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 178 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 180 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
