@@ -1,7 +1,7 @@
 == 国: パンパナ（地平線の草原）
-〔189番目の国／広さ 5 画面／夕暮れ／遠景 steppe_night〕
+〔189番目の国／広さ 5 画面／夕暮れ／遠景 wheat_noon〕
 〔天候：晴れ 70%、強風 30%〕
-〔建物：ar_estancia、stable／小物：haystack、nofence、haystack、nofence、big_tree3、nofence〕
+〔建物：ar_estancia、stable／小物：haystack、nofence、haystack、nofence、pickup_truck、ombu_tree、horse_luna、nofence〕
 〔住人（西から）：ソル @1000、パウラ（ソルの母さん） @2100、アンセルモじいさん @3150〕
 
 〔行き〕

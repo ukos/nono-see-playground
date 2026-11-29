@@ -10524,7 +10524,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 191 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 191 ペンギンの帰る浜（何千キロ泳いでも、巣穴まで歩いて帰る）
+  C.push({
+    id: 'tombona', shape: 'ペンギンの帰る浜', name: 'トンボナ', sub: 'ペンギンの帰る浜', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-44.0, -65.2],
+    hill: '#7a7a60', ground: ['#b8a888', '#988868', '#c8b898'], tint: 'rgba(255,235,215,.06)', bscale: 1.0,
+    props: [['bush', 400, 60], ['rock2', 1350, 90], ['bush', 2300, 60], ['signboard', 3300, 80], ['rock', 3700, 60], ['bush', 4300, 60], ['rock2', 4650, 90]],
+    buildings: [['house_small', 800, 0.7]],
+    npcs: [
+      { id: 'camila', name: '見まもり番見習いのカミラ', actor: 'scout', x: 1000, face: 1 },
+      { id: 'marco', name: '漁師のマルコ', actor: 'island_fisher', x: 2100, face: -1 },
+      { id: 'ruben', name: '見まもり番のルベン', actor: 'ca_elder', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'burrow', name: '百一番の巣穴', x: 3950, verb: 'まつ' }],
+    weather: { clear: 6, wind: 4 },
+    animals: [['crow', 1500]],
+    talk: {
+      camila(S) {
+        const f = S.f;
+        if (S.back && f.ptb_done) return [['npc', 'normal', '百一番に、ひなが生まれたの！ ……ルベンさん、泣いてた。']];
+        if (S.back) return [['npc', 'normal', '……百一番、まだ。']];
+        if (f.ptb_done) return [['npc', 'normal', '帰ってきた！ ……二十年目も、ちゃんと。']];
+        if (f.ptb_ca) return [['npc', 'normal', '巣の季節が、もうすぐ、おわっちゃう。']];
+        f.ptb_ca = true;
+        return [['npc', 'normal', 'カミラ。ペンギンの見まもり番の見習いよ。この浜には、毎年、何十万羽ものペンギンが、遠い海から、同じ巣穴に帰ってくるの。'], ['npc', 'normal', 'でも、足環の「百一番」のおばあちゃんペンギンが、まだ帰ってこないの。二十年、毎年、いちばんに帰ってきたのに。'], ['npc', 'normal', '巣の季節が、もうすぐ、おわっちゃう。……きょう来なかったら、もう、ことしは来ない。']];
+      },
+      marco(S) {
+        const f = S.f;
+        if (S.back && f.ptb_done) return [['npc', 'normal', '沖で、百一番が、ひなに泳ぎを教えとった。……わしの舟のよこでな。']];
+        if (S.back) return [['npc', 'normal', '沖には、何もおらんかった。']];
+        if (f.ptb_done) return [['npc', 'normal', '沖で見たのは、やっぱり、あいつだったか。']];
+        if (f.ptb_ma) return [['npc', 'normal', 'ずいぶん、ゆっくり泳いどった。']];
+        f.ptb_ma = true;
+        return [['npc', 'normal', '漁師のマルコだ。……百一番？ 足環のついたやつなら、けさ、沖の岩で一羽見たぞ。'], ['npc', 'normal', 'ずいぶん、ゆっくり泳いどった。……年寄りの泳ぎだ。'], ['npc', 'normal', 'わしも、もう、若いころほど、沖まで出られん。……わかるよ、あの泳ぎ。']];
+      },
+      ruben(S) {
+        const f = S.f;
+        if (S.back && f.ptb_done) return [['npc', 'normal', '来年も、待つ。……わしのほうが、先にいなくなるかもしれんがな。']];
+        if (S.back) return [['npc', 'normal', '番は、ことしで、やめる。']];
+        if (f.ptb_done) return [['npc', 'normal', '……番、やめられんな。']];
+        if (f.ptb_ru) return [['npc', 'normal', 'あいつが帰らんかったら、わしも、番をやめる。']];
+        f.ptb_ru = true;
+        return [['npc', 'normal', '見まもり番のルベンだ。百一番に足環をつけたのは、わしだ。二十年前の、この浜でな。'], ['npc', 'normal', 'ペンギンも、年をとる。……あいつが帰らんかったら、わしも、番をやめようと思っとる。'], ['me', '', '（……花野の村の、ぼくの家の戸も、ぼくが帰るのを、待っているだろうか）']];
+      },
+      burrow(S) {
+        const f = S.f;
+        if (S.back && f.ptb_done) return [['me', '', '（朝の巣穴。入り口から、灰色の小さな頭が、のぞいている）']];
+        if (S.back) return [['me', '', '（朝の巣穴。入り口に、風で砂がつもっている）']];
+        if (f.ptb_done) return [['me', '', '（巣穴の中から、二羽の声が、かわるがわる聞こえる）']];
+        if (!(f.ptb_ca && f.ptb_ma && f.ptb_ru)) return [['me', '', '（茂みの根もとに、ペンギンの巣穴が、いくつも口をあけている）']];
+        f.ptb_done = true;
+        return [['me', '', '（夕方、百一番の巣穴の前で、カミラとルベンと待つ。まわりの巣穴から、ペンギンの鳴き声）'], ['me', '', '（波打ちぎわから、一羽、よちよちと上がってくる。……足に、色あせた輪。百一番だ）'], ['me', '', '（百一番は、まっすぐ自分の巣穴まで歩いてきて、もぐりこんだ。中から、もう一羽の声が、こたえた）'], ['insight', '', '何千キロ泳いでも、ペンギンは、自分の巣穴まで、歩いて帰ってきた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 192 氷の壁の音（三百年歩いてきた氷が、ふるさとの音を立てる）
+  C.push({
+    id: 'peritona', shape: '氷の壁の音', name: 'ペリトナ', sub: '氷の壁の湖', time: 'dusk', screens: 5, far: 'drift_ice_morning', farBack: 'snow_peaks_noon', timeBack: 'morning', map: [-50.5, -73.0],
+    hill: '#5a6a78', ground: ['#8a8a78', '#6a6a58', '#9a9a88'], tint: 'rgba(220,235,255,.08)', bscale: 1.0,
+    props: [['pine', 400, 260], ['rock_moss', 1350, 90], ['pine', 2300, 270], ['signboard', 3300, 80], ['stool2', 3800, 40], ['pine_snow', 4550, 280]],
+    buildings: [['lumber_hut', 800, 0.75]],
+    npcs: [
+      { id: 'ema', name: 'エマ', actor: 'kg_girl', x: 1000, face: 1 },
+      { id: 'valeria', name: 'ガイドのバレリア', actor: 'postwoman', x: 2100, face: -1 },
+      { id: 'augusto', name: 'アウグストじいさん', actor: 'oldsmith', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'icewall', name: '氷の壁の見はらし', x: 3950, verb: 'まつ' }],
+    weather: { clear: 6, wind: 3, snow: 1 },
+    animals: [['crow', 1500]],
+    talk: {
+      ema(S) {
+        const f = S.f;
+        if (S.back && f.prt_done) return [['npc', 'normal', 'おじいちゃんと、来年も来る約束したの。こんどは、テントで、夜の音も聞くの。']];
+        if (S.back) return [['npc', 'normal', '……氷、落ちなかった。']];
+        if (f.prt_done) return [['npc', 'normal', 'おじいちゃん、泣いてた。……でも、わらってた。']];
+        if (f.prt_em) return [['npc', 'normal', 'あしたの朝には、帰りのバスなの。']];
+        f.prt_em = true;
+        return [['npc', 'normal', 'エマ。おじいちゃんと、氷の壁を見に来たの。遠い町から、バスで二日。'], ['npc', 'normal', 'おじいちゃんは、子どものころ、ここに住んでたんだって。氷が湖に落ちる音を、もう一回、聞きたいって。'], ['npc', 'normal', 'でも、いつ落ちるか、だれにもわからないの。……あしたの朝には、帰りのバス。']];
+      },
+      valeria(S) {
+        const f = S.f;
+        if (S.back && f.prt_done) return [['npc', 'normal', '待つお客さんが、少しふえたの。「氷が落ちるまで、帰らない」って。']];
+        if (S.back) return [['npc', 'normal', '閉める時間よ。']];
+        if (f.prt_done) return [['npc', 'normal', '閉めるの、ちょっとおくれたわ。……いいの、待つ人のためだから。']];
+        if (f.prt_va) return [['npc', 'normal', '氷は、待つ人にしか、落ちないのに。']];
+        f.prt_va = true;
+        return [['npc', 'normal', 'ガイドのバレリアよ。この氷は、山の上にふった雪が、三百年かけて、ここまで歩いてきたもの。'], ['npc', 'normal', 'みんな、写真をとったら、すぐ帰っちゃうの。……氷は、待つ人にしか、落ちないのに。'], ['npc', 'normal', '見はらしは、日が沈んだら、閉めなきゃいけないの。']];
+      },
+      augusto(S) {
+        const f = S.f;
+        if (S.back && f.prt_done) return [['npc', 'normal', 'また来てしまった。……あの音が、呼ぶんだ。']];
+        if (S.back) return [['npc', 'normal', '音は、もう、残っとらんのかもしれん。']];
+        if (f.prt_done) return [['npc', 'normal', '家はなくても、音は、残っとった。']];
+        if (f.prt_au) return [['npc', 'normal', 'あの音だけは、残っとるはずだ。']];
+        f.prt_au = true;
+        return [['npc', 'normal', 'アウグストだ。七十年ぶりに、ふるさとに帰ってきた。'], ['npc', 'normal', '子どものころ、夜中に、氷の落ちる音で目がさめた。……雷みたいな音でな。'], ['npc', 'normal', 'ふるさとの家は、もうない。……でも、あの音だけは、残っとるはずだ。'], ['me', '', '（……七十年。ぼくが花野の村に帰るとき、何が、残っているだろう）']];
+      },
+      icewall(S) {
+        const f = S.f;
+        if (S.back && f.prt_done) return [['me', '', '（朝の見はらし。湖に、青い氷のかけらが、いくつも、うかんでいる）']];
+        if (S.back) return [['me', '', '（朝の見はらし。氷の壁は、しずかだ）']];
+        if (f.prt_done) return [['me', '', '（湖に、氷の波紋が、まだ、ひろがっている）']];
+        if (!(f.prt_em && f.prt_va && f.prt_au)) return [['me', '', '（湖の向こうに、青い氷の壁が、どこまでも続いている）']];
+        f.prt_done = true;
+        return [['me', '', '（夕方まで、三人で、青い氷の壁を見つめる。何も起きない。ほかの人は、みんな帰っていった）'], ['me', '', '（日が沈むころ、ぴしっ、と音がした。……大きな氷のかたまりが、ゆっくりかたむいて、湖に落ちる。雷みたいな音）'], ['me', '', '（アウグストじいさんが、目をとじた。「……これだ。ふるさとの音だ」）'], ['insight', '', '三百年歩いてきた氷が、ふるさとの音を立てて、湖に帰った。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 193 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10569,7 +10677,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 192 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 194 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

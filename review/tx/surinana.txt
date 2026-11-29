@@ -1,7 +1,7 @@
 == 国: スリナナ（川のほとりの木の町）
 〔187番目の国／広さ 5 画面／夕暮れ／遠景 mangrove_noon〕
 〔天候：晴れ 70%、小雨 30%〕
-〔建物：white_mansion、house_large／小物：palm、stool、tree_green、pier、tea_table、canoe、palm〕
+〔建物：white_mansion、house_large／小物：palm、stool、tree_green、pier、river_desk、river_ferry、palm〕
 〔住人（西から）：デウィン @1000、シタばあちゃん @2100、川の渡し舟のクワシ @3150〕
 
 〔行き〕

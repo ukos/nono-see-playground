@@ -1,7 +1,7 @@
 == 国: ロライマナ（三つの国のさかいの山）
 〔188番目の国／広さ 5 画面／朝／遠景 mesa_noon〕
 〔天候：霧 70%、小雨 30%〕
-〔建物：／小物：rock2、rock_moss、rock、rock2、border_stone、rock_moss〕
+〔建物：／小物：rock2、rock_moss、rock、tepui_rocks、pebble_toad、porter_basket、triple_marker、rock_moss〕
 〔住人（西から）：荷運び見習いのヤニク @1000、テワじいさん @2100、カエル学者のヘレナ @3150〕
 
 〔行き〕
