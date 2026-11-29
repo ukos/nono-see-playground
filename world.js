@@ -9437,7 +9437,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 171 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 171 いちばん早い朝（きのうにいる人へ、きょうを話す）
+  C.push({
+    id: 'kiribatina', shape: 'いちばん早い朝', name: 'キリバティナ', sub: 'いちばん早い朝の島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [1.9, -157.4],
+    hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,225,215,.07)', bscale: 1.0,
+    props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['signboard', 3300, 80], ['palm', 4500, 320]],
+    buildings: [['sea_stilt', 800, 0.75], ['sea_barrack', 3850, 0.7]],
+    npcs: [
+      { id: 'tebano', name: 'テバノ', actor: 'tribekid', x: 1000, face: 1 },
+      { id: 'nei', name: 'ネイ（テバノのばあちゃん）', actor: 'fisher_granny', x: 2100, face: -1 },
+      { id: 'kaure', name: 'ラジオ番のカウレ', actor: 'mechanic', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'radiohut', name: '島のラジオ小屋', x: 3950, verb: 'はなす' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['dog_spot', 1500], ['hen', 2600]],
+    talk: {
+      tebano(S) {
+        const f = S.f;
+        if (S.back && f.kbt_done) return [['npc', 'normal', '毎朝、きょうのことを、三つ話すことにした。……話すことをさがして、早起きになったよ。']];
+        if (S.back) return [['npc', 'normal', '……きょうも、話すこと、なんにもない。']];
+        if (f.kbt_done) return [['npc', 'normal', '母さん、わらってた！ ……犬の話、もっと、すればよかった。']];
+        if (f.kbt_te) return [['npc', 'normal', '毎日、同じだから、話すことなんてないよ。']];
+        f.kbt_te = true;
+        return [['me', '', '（世界の、いちばんはしの島。……ふるさとは、もう、あしたとか、きのうとかいうくらい、遠い）'], ['npc', 'normal', 'テバノ。この島は、世界でいちばん早く、あしたになるんだ。'], ['npc', 'normal', '母さんは、海のずっと向こうの国で、はたらいてる。あっちは、まだ、きのうなんだって。'], ['npc', 'normal', '毎朝ラジオで、母さんが「そっちのきょうは、どんな日？」って聞く。……でも、毎日、同じだから、話すことなんてないよ。']];
+      },
+      nei(S) {
+        const f = S.f;
+        if (S.back && f.kbt_done) return [['npc', 'normal', '母さんが、来年、帰ってくるって。……あの子の話の島を、自分の目で見たくなったって。']];
+        if (S.back) return [['npc', 'normal', 'ラジオの前で、だまっとったよ。']];
+        if (f.kbt_done) return [['npc', 'normal', '……ひさしぶりに、あの子の、はしゃいだ声を聞いたよ。']];
+        if (f.kbt_ne) return [['npc', 'normal', 'あの子は、ラジオの前で、何も話さんようになった。']];
+        f.kbt_ne = true;
+        return [['npc', 'normal', 'ネイだよ。テバノのばあちゃん。……あの子の母さんは、もう三年、帰ってこない。'], ['npc', 'normal', 'ラジオの向こうで、母さんは、あの子のきょうを、たのしみに待っとる。'], ['npc', 'normal', 'でも、あの子は、ラジオの前で、何も話さんようになった。……わしが話しても、しかたないのにね。']];
+      },
+      kaure(S) {
+        const f = S.f;
+        if (S.back && f.kbt_done) return [['npc', 'normal', '電池は、次の船で届いた。……テバノの朝の話は、いまじゃ、島じゅうの人がラジオで聞いとる。']];
+        if (S.back) return [['npc', 'normal', '電池が、もう、ない。']];
+        if (f.kbt_done) return [['npc', 'normal', '電池、もったな。……ぎりぎりだった。']];
+        if (f.kbt_ka) return [['npc', 'normal', 'つなげるのは、あと一回か、二回だ。']];
+        f.kbt_ka = true;
+        return [['npc', 'normal', 'ラジオ番のカウレだ。毎朝、海の向こうの人と、島の人を、このラジオでつなぐ。'], ['npc', 'normal', 'でも、電池が弱っとる。次の船が来るまで、つなげるのは、あと一回か、二回だ。'], ['npc', 'normal', 'テバノの母さんは、毎朝、まだ暗いうちから、向こうでラジオの前に座っとるそうだ。']];
+      },
+      radiohut(S) {
+        const f = S.f;
+        if (S.back && f.kbt_done) return [['me', '', '（夕方のラジオ小屋。壁に、テバノの字で「あしたの話」と書いた紙が、はってある）']];
+        if (S.back) return [['me', '', '（夕方のラジオ小屋。ラジオは、しずかだ）']];
+        if (f.kbt_done) return [['me', '', '（ラジオの向こうで、まだ、わらい声がしている）']];
+        if (!(f.kbt_te && f.kbt_ne && f.kbt_ka)) return [['me', '', '（ヤシの葉の屋根の小屋に、古いラジオと、マイクが一本）']];
+        f.kbt_done = true;
+        return [['me', '', '（ラジオがつながる。テバノは、マイクの前で、だまってしまう）'], ['me', '', '（かわりに、ぼくが話す。「この島の朝は、空が、海から桃色になります。ヤシの葉が、光ります」）'], ['me', '', '（テバノが、マイクをうばった。「それから、ぼくの犬が、カニを追いかけて、ころんだ！」）'], ['me', '', '（……ラジオの向こうで、母さんが、わらった）'], ['insight', '', 'いちばん早い朝の島から、きのうにいる人へ、きょうを話した。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 172 満ち潮の島（帰れない旅に出る子の手に）
+  C.push({
+    id: 'tuvaluna', shape: '満ち潮の島', name: 'ツバルナ', sub: '満ち潮の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-8.5, 179.2],
+    hill: '#4a7a68', ground: ['#d8d0b0', '#b8b090', '#e8e0c0'], tint: 'rgba(220,235,255,.07)', bscale: 1.0,
+    props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2300, 320], ['bush', 3300, 70], ['palm', 4500, 310]],
+    buildings: [['sea_stilt', 800, 0.75], ['house_small', 1850, 0.75], ['sea_shop', 2850, 0.7]],
+    npcs: [
+      { id: 'selatv', name: 'セラ', actor: 'sailorgirl', x: 1000, face: 1 },
+      { id: 'talia', name: 'タリアじいさん', actor: 'island_fisher', x: 2100, face: -1 },
+      { id: 'seini', name: 'いも畑のセイニ', actor: 'ranchwife', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'kingtide', name: '満ち潮の道', x: 3950, verb: 'まつ' }],
+    weather: { clear: 6, wind: 3, drizzle: 1 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      selatv(S) {
+        const f = S.f;
+        if (S.back && f.tvl_done) return [['npc', 'normal', 'あした、船が出るの。……いもの株は、ぬれた布でつつんで、ずっと持ってる。']];
+        if (S.back) return [['npc', 'normal', '……行きたくないって、まだ、言えない。']];
+        if (f.tvl_done) return [['npc', 'normal', '……こわいって、言っていいんだね。']];
+        if (f.tvl_lo) return [['npc', 'normal', '行きたくないって言ったら、父さんが、こまる。']];
+        f.tvl_lo = true;
+        return [['npc', 'normal', 'セラ。……来月、家族で、遠い国に引っ越すの。もう、帰ってこない。'], ['npc', 'normal', 'この島は、海が満ちる日、道まで水が来るの。父さんは、ここにいたら、あぶないって。'], ['npc', 'normal', 'わたし、行きたくない。……でも、行きたくないって言ったら、父さんが、こまる。'], ['me', '', '（ぼくは、いつか、ふるさとに帰れる。……帰れない人も、いるんだ）']];
+      },
+      talia(S) {
+        const f = S.f;
+        if (S.back && f.tvl_done) return [['npc', 'normal', 'セラが行っても、わしは毎朝、海を見る。……向こうの国も、同じ海につながっとる。']];
+        if (S.back) return [['npc', 'normal', '何を持たせてやればいいか、まだ、わからん。']];
+        if (f.tvl_done) return [['npc', 'normal', 'あの株なら、どこでも育つ。……わしより、強い。']];
+        if (f.tvl_ta) return [['npc', 'normal', 'セラに、何を持たせてやればいいか、わからん。']];
+        f.tvl_ta = true;
+        return [['npc', 'normal', 'タリアだ。セラのじいさんだ。……わしは、この島に残る。'], ['npc', 'normal', '海がこわくないのか、と聞かれる。……こわいさ。でも、ここで生まれて、ここで年をとった。'], ['npc', 'normal', 'セラに、何を持たせてやればいいか、わからん。島ごと、持たせてやれたらいいのにな。']];
+      },
+      seini(S) {
+        const f = S.f;
+        if (S.back && f.tvl_done) return [['npc', 'normal', 'セラにあげた株のあとに、新しい株を植えたの。……ここも、まだ、育つのよ。']];
+        if (S.back) return [['npc', 'normal', '畑の水が、まだ、しょっぱいの。']];
+        if (f.tvl_done) return [['npc', 'normal', 'あの子に、いちばんいい株をあげたの。']];
+        if (f.tvl_se) return [['npc', 'normal', 'この株は、生きのこったの。……強いのよ。']];
+        f.tvl_se = true;
+        return [['npc', 'normal', 'いも畑のセイニよ。……満ち潮で、しょっぱい水が畑に入って、いもが半分、だめになった。'], ['npc', 'normal', 'でも、この株は、生きのこったの。……強いのよ。'], ['npc', 'normal', 'タリアじいさんが、セラに持たせるものを、さがしてるって。……島のものは、なんでも重いからねえ。']];
+      },
+      kingtide(S) {
+        const f = S.f;
+        if (S.back && f.tvl_done) return [['me', '', '（朝の道。水はひいて、ぬれた砂の上に、小さな足あとと、大きな足あとが、ならんで残っている）']];
+        if (S.back) return [['me', '', '（朝の道。水たまりに、空がうつっている）']];
+        if (f.tvl_done) return [['me', '', '（水が、ゆっくりひいていく）']];
+        if (!(f.tvl_lo && f.tvl_ta && f.tvl_se)) return [['me', '', '（島のまん中を通る道。両側に、海が近い）']];
+        f.tvl_done = true;
+        return [['me', '', '（夕方、満ち潮。海が、道のまん中まで、しずかにのぼってくる。くるぶしまで、水につかる）'], ['me', '', '（セラが、ぼくに聞く。「旅の人も、遠いのは、こわい？」……「こわいよ」と答えると、セラは、少しわらった）'], ['me', '', '（タリアじいさんが、セイニの畑のいもの株を、セラの手にのせる。「しょっぱい水にも、負けなかった株だ」）'], ['insight', '', '帰れない旅に出る子の手に、しょっぱい水に負けなかった株がのった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 173 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -9482,7 +9590,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 172 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 174 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,

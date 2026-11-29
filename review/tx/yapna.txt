@@ -1,7 +1,7 @@
 == 国: ヤップナ（石のお金の島）
 〔170番目の国／広さ 5 画面／昼／遠景 sea_noon〕
 〔天候：晴れ 70%、小雨 20%、強風 10%〕
-〔建物：thatched_farm、stilt_house／小物：palm、stone_wall_low、palm、stone_tablet、stone_tablet、palm〕
+〔建物：thatched_farm、stilt_house／小物：palm、stone_wall_low、palm、rai_big、rai_row、rai_new、palm〕
 〔住人（西から）：タマグ @1000、マラ（タマグのおば） @2100、石の番のファラン @3100〕
 
 〔行き〕

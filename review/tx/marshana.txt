@@ -1,7 +1,7 @@
 == 国: マーシャナ（波の地図の島）
 〔169番目の国／広さ 5 画面／夕暮れ／遠景 sea_dusk〕
 〔天候：晴れ 70%、強風 30%〕
-〔建物：sea_stilt、sea_shop／小物：palm、ship_rope、palm、pier、canoe、palm〕
+〔建物：sea_stilt、sea_shop／小物：palm、ship_rope、palm、pier、outrigger_canoe、stick_chart、palm〕
 〔住人（西から）：ジェブロ @1000、ラジョンじいさん @2100、リネジ（ジェブロの母さん） @3150〕
 
 〔行き〕
