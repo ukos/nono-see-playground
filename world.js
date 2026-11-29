@@ -10632,7 +10632,120 @@
     }
   });
 
-// ---------------------------------------------------------------- 193 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 193 とってあるいす（帰ってくる人のいすは、十年とってあった）
+  C.push({
+    id: 'chiloena', shape: 'とってあるいす', name: 'チロエナ', sub: '杭の上の家の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'harbor_morning', timeBack: 'morning', map: [-42.5, -73.8],
+    hill: '#3a5a48', ground: ['#8a8a70', '#6a6a58', '#9a9a80'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
+    props: [['pine', 400, 260], ['canoe', 1350, 50], ['pine', 2350, 270], ['stool', 3700, 40], ['canoe', 4450, 50]],
+    buildings: [['sea_stilt', 800, 0.8], ['stilt_house', 1850, 0.75], ['sea_stilt', 3900, 0.85]],
+    npcs: [
+      { id: 'catalina', name: 'カタリナ', actor: 'schoolgirl', x: 1000, face: 1 },
+      { id: 'teresa', name: 'テレサばあちゃん', actor: 'herbgranny', x: 2100, face: -1 },
+      { id: 'hernan', name: 'エルナンじいさん', actor: 'old_fisher', x: 3150, face: -1 },
+      { id: 'lalo', name: 'ラロ（カタリナの父さん）', actor: 'wrench', x: 3500, face: -1, when: (f, back) => back && f.chl_done }
+    ],
+    places: [{ id: 'tideflat', name: '潮の引いた浜', x: 3950, verb: 'むかえる' }],
+    weather: { clear: 5, drizzle: 4, fog: 1 },
+    animals: [['crow', 1500], ['dog_brown', 2600]],
+    talk: {
+      catalina(S) {
+        const f = S.f;
+        if (S.back && f.chl_done) return [['npc', 'normal', '父さん、毎朝、わたしを舟で学校まで送ってくれるの。……まだ、ちょっと、はずかしい。']];
+        if (S.back) return [['npc', 'normal', '……父さん、まだ、来ない。']];
+        if (f.chl_done) return [['npc', 'normal', '「おかえり」って、言えた。……小さい声だったけど。']];
+        if (f.chl_ca) return [['npc', 'normal', 'なんて言えばいいのか、わかんない。']];
+        f.chl_ca = true;
+        return [['npc', 'normal', 'カタリナ。……きょう、父さんが帰ってくるの。十年ぶり。わたしが四つのときに、遠い港へ働きに行ったの。'], ['npc', 'normal', '顔、ほとんど、おぼえてない。……なんて言えばいいのか、わかんない。'], ['npc', 'normal', '潮が引いたら、浜を歩いてくるって。'], ['me', '', '（……ぼくが帰ったら、ゴンジは、なんて言うだろう）']];
+      },
+      teresa(S) {
+        const f = S.f;
+        if (S.back && f.chl_done) return [['npc', 'normal', 'もう、いすを、ふかなくてよくなった。……毎朝、だれかが座ってるからね。']];
+        if (S.back) return [['npc', 'normal', '……きょうも、いすを、ふいたよ。']];
+        if (f.chl_done) return [['npc', 'normal', '……座った。あの子が、あのいすに。']];
+        if (f.chl_te) return [['npc', 'normal', 'あの子のいすは、十年、だれにも座らせなかった。']];
+        f.chl_te = true;
+        return [['npc', 'normal', 'テレサだよ。ラロの母さん。……あの子のいすは、十年、だれにも座らせなかった。毎朝、ふいとるよ。'], ['npc', 'normal', 'ばかみたいでしょう。……あの子は、手紙に「もう、ぼくのことなんか、わすれられてる」って書いてきた。'], ['npc', 'normal', 'わすれるもんかね。']];
+      },
+      hernan(S) {
+        const f = S.f;
+        if (S.back && f.chl_done) return [['npc', 'normal', 'ラロと、また、二人で舟に乗っとる。……歌は、あいかわらず、へただ。']];
+        if (S.back) return [['npc', 'normal', '……歌の練習でも、しておくか。']];
+        if (f.chl_done) return [['npc', 'normal', 'あいつ、歌の文句、おぼえとった。……へたなのも、変わらん。']];
+        if (f.chl_he) return [['npc', 'normal', 'あいつ、おれの顔、わかるかな。']];
+        f.chl_he = true;
+        return [['npc', 'normal', 'エルナンだ。ラロとは、ガキのころ、いっしょに舟に乗った。'], ['npc', 'normal', '十年ぶりか。……あいつ、おれの顔、わかるかな。'], ['npc', 'normal', '浜で、むかしの歌を歌ってやるつもりだ。二人で歌った、へたくそな歌をな。']];
+      },
+      lalo(S) {
+        return [['npc', 'normal', 'ラロだ。……旅の人、あの日、浜にいたな。帰るのは、出ていくより、こわかったよ。'], ['npc', 'normal', 'でも、いすが、とってあった。……旅の人のぶんも、どこかに、とってあるさ。']];
+      },
+      tideflat(S) {
+        const f = S.f;
+        if (S.back && f.chl_done) return [['me', '', '（朝の浜。杭の上の家の窓に、三つのいすがならんで見える）']];
+        if (S.back) return [['me', '', '（朝の浜。潮が、杭の足もとまで満ちている）']];
+        if (f.chl_done) return [['me', '', '（家の窓から、三人の声が聞こえる）']];
+        if (!(f.chl_ca && f.chl_te && f.chl_he)) return [['me', '', '（海の上に、杭に乗った家がならんでいる。潮が、少しずつ引いていく）']];
+        f.chl_done = true;
+        return [['me', '', '（潮が引いて、杭の上の家の下まで、ぬれた砂の道ができる。遠くから、ひとりの男が、歩いてくる）'], ['me', '', '（エルナンが、へたくそな歌を歌いだす。男が、立ちどまって、いっしょに歌いはじめた）'], ['me', '', '（家にあがると、テレサばあちゃんが、ふいたばかりのいすを、だまって引いた。カタリナが、小さな声で「おかえり」と言った）'], ['insight', '', '帰ってくる人のいすは、十年、だれも座らずに、とってあった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 194 向かい風の帰り道（向かい風が、家の近さを教える）
+  C.push({
+    id: 'painena', shape: '向かい風の帰り道', name: 'パイネナ', sub: '風の吹く谷', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [-51.0, -73.0],
+    hill: '#5a6a58', ground: ['#9a9a78', '#7a7a58', '#aaaa88'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
+    weatherBack: { wind: 8, clear: 2 },
+    props: [['bush', 400, 60], ['rock2', 1350, 100], ['tree_dead', 2350, 200], ['rock_moss', 3300, 90], ['cairn_built', 3950, 100, null, 1], ['rock2', 4550, 110]],
+    buildings: [['lumber_hut', 800, 0.8], ['stable', 1850, 0.7]],
+    npcs: [
+      { id: 'lola', name: 'ローラ', actor: 'flagkid', x: 1000, face: 1 },
+      { id: 'olga', name: '山小屋のオルガ', actor: 'mother', x: 2100, face: -1 },
+      { id: 'cirilo', name: 'シリロじいさん', actor: 'hermit', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'windpass', name: '風の峠', x: 3950, verb: 'のぼる' }],
+    weather: { wind: 8, clear: 2 },
+    animals: [['horse_bay', 1600], ['crow', 2600]],
+    talk: {
+      lola(S) {
+        const f = S.f;
+        if (S.back && f.pai_done) return [['npc', 'normal', 'じいちゃんと、毎日、峠で凧をあげてる。……帰り道の向かい風、きらいじゃなくなった。']];
+        if (S.back) return [['npc', 'normal', '……凧、まだ、あげてない。']];
+        if (f.pai_done) return [['npc', 'normal', 'あがった！ ……ちぎれなかった！']];
+        if (f.pai_lo) return [['npc', 'normal', '峠の上で、あげてみたいの。']];
+        f.pai_lo = true;
+        return [['npc', 'normal', 'ローラ。この谷は、いつも西から風がふくの。東へ行くときは追い風、帰りは、ずっと向かい風。'], ['npc', 'normal', 'じいちゃんが作ってくれた凧、一回も、あがったことないの。風が強すぎて、すぐ、ちぎれちゃう。'], ['npc', 'normal', 'きょう、峠の上で、あげてみたいの。……じいちゃんが、糸を、強いのに変えてくれたから。']];
+      },
+      olga(S) {
+        const f = S.f;
+        if (S.back && f.pai_done) return [['npc', 'normal', '峠は、きょうも、お昼まで。……でも、凧の日は、ちょっとだけ、のばすの。']];
+        if (S.back) return [['npc', 'normal', '峠は、しめたわ。']];
+        if (f.pai_done) return [['npc', 'normal', 'お昼、ぎりぎりだったわね。……おかえり。']];
+        if (f.pai_ol) return [['npc', 'normal', '風が、お昼に向かって、強くなるの。']];
+        f.pai_ol = true;
+        return [['npc', 'normal', 'オルガよ。この山小屋の番で、ローラの母。'], ['npc', 'normal', '風が、お昼に向かって、どんどん強くなるの。お昼をすぎたら、峠は、しめるわ。'], ['npc', 'normal', '……ローラの凧？ 父さんたら、毎年、あきらめないのよ。']];
+      },
+      cirilo(S) {
+        const f = S.f;
+        if (S.back && f.pai_done) return [['npc', 'normal', '旅の人も、帰り道か。……向かい風だろう。家が、近いぞ。']];
+        if (S.back) return [['npc', 'normal', '向かい風の帰り道は、家が近づく道だ。']];
+        if (f.pai_done) return [['npc', 'normal', '凧は、向かい風で、あがるもんだ。……知っとったか。']];
+        if (f.pai_ci) return [['npc', 'normal', '向かい風の帰り道のほうが、好きだった。']];
+        f.pai_ci = true;
+        return [['npc', 'normal', 'シリロだ。五十年、朝は追い風で牧場に出て、夕方は向かい風で、家に帰った。'], ['npc', 'normal', '向かい風の帰り道のほうが、好きだった。……一歩ごとに、家が近づくのが、わかるからな。'], ['me', '', '（……帰り道は、向かい風になる。それでも、一歩ごとに、花野の村が近づく）']];
+      },
+      windpass(S) {
+        const f = S.f;
+        if (S.back && f.pai_done) return [['me', '', '（夕方の峠。向かい風の中、石積みの上で、赤い凧が、ぴんと立っている）']];
+        if (S.back) return [['me', '', '（夕方の峠。向かい風で、前に、なかなか進めない）']];
+        if (f.pai_done) return [['me', '', '（峠の上の空に、凧が、まだ、うなっている）']];
+        if (!(f.pai_lo && f.pai_ol && f.pai_ci)) return [['me', '', '（谷の上に、石を積んだ峠が見える。風が、ごうごうと鳴っている）']];
+        f.pai_done = true;
+        return [['me', '', '（追い風に背中をおされて、ローラと峠をのぼる。足が、かってに前に出る）'], ['me', '', '（峠の上で、ローラが振りかえって、風に向かって凧をはなす。……ぶわっと、空へ。糸がうなる。ちぎれない）'], ['me', '', '（シリロじいさんが、うしろから、いっしょに糸をつかんだ。「帰りは、向かい風だぞ。……家が、近づく風だ」）'], ['insight', '', '行きは、風が背中をおした。帰りは、向かい風が、家の近さを教える。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 195 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10677,7 +10790,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 194 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 196 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
