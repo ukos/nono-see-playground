@@ -8572,7 +8572,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 155 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 155 砂をはく図書館（三百年前の旅人の書きこみ）
+  C.push({
+    id: 'shingetta', shape: '砂をはく図書館', name: 'シンゲティナ', sub: '砂の図書館の町', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'oasis_night', timeBack: 'dusk', map: [20.5, -12.4],
+    hill: '#a07850', ground: ['#d8b888', '#b89868', '#e8c898'], tint: 'rgba(255,235,200,.07)', bscale: 1.0,
+    props: [['sand_dune', 400, 120], ['palm', 1400, 300], ['iso_adobe', 2450, 120], ['salt_pile', 3300, 50], ['stone_well', 4300, 90]],
+    buildings: [['adobe', 800, 0.8], ['caravan_wall', 1850, 0.7], ['adobe', 3750, 0.85]],
+    npcs: [
+      { id: 'sidi', name: 'シディ', actor: 'boyscholar', x: 950, face: 1 },
+      { id: 'lallamr', name: 'ラッラ', actor: 'braidgirl', x: 2050, face: -1 },
+      { id: 'mahfoud', name: '図書館守のマフムード', actor: 'sage', x: 3050, face: -1 }
+    ],
+    places: [{ id: 'oldbooks', name: '古い本棚', x: 3900, verb: 'ひらく' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['camel', 2700], ['cat_white', 1600]],
+    talk: {
+      sidi(S) {
+        const f = S.f;
+        if (S.back && f.mr_done) return [['npc', 'normal', '博物館の人には、帰ってもらった。……砂は、ぼくが毎朝はく。夜は、ラッラと一冊ずつ読む。'], ['npc', 'normal', '書きこみ、ほかにもあったよ。「この先の砂漠では、星が近い」って。……ぼくも、いつか、書きこむんだ。']];
+        if (S.back) return [['npc', 'normal', '……博物館の箱、来ちゃった。じいちゃん、ずっと、だまってる。']];
+        if (f.mr_done) return [['npc', 'normal', '井戸の水が甘い？ ……あんなの、毎日飲んでるよ。……え、三百年前から？']];
+        if (f.mr_si) return [['npc', 'normal', 'どうせ、むかしの人の、むずかしい話だよ。……読んだこと、ないけど。']];
+        f.mr_si = true;
+        return [['me', '', '（男の子が、ほうきを放り出して、砂の上にすわっている）'], ['npc', 'normal', 'ぼく、シディ。じいちゃんの図書館の、砂はき係。……毎朝はいても、次の朝には、また砂がたまってる。'], ['npc', 'normal', '「こんな古い本、だれも読まない」って言ったら、じいちゃん、本を首都の博物館にあげるって決めたんだ。'], ['npc', 'normal', 'どうせ、むかしの人の、むずかしい話だよ。……読んだこと、ないけど。'], ['me', '', '（読んだことは、ない。……ひらいてみれば、わかる）']];
+      },
+      lallamr(S) {
+        const f = S.f;
+        if (S.back && f.mr_done) return [['npc', 'normal', 'シディが、わたしに「字を教えて」って。……ふつう、逆よね。']];
+        if (S.back) return [['npc', 'normal', '……博物館に行ったら、もう、こっそりは読めないね。']];
+        if (f.mr_done) return [['npc', 'normal', '井戸、あそこだったの！ ……毎日、前を通ってたのに。']];
+        if (f.mr_la) return [['npc', 'normal', 'しーっ。……わたしが本を読んでるのは、ないしょよ。']];
+        f.mr_la = true;
+        return [['npc', 'normal', 'しーっ。わたし、ラッラ。……図書館に、こっそり入ってるの。'], ['npc', 'normal', 'うちでは、女の子は字なんか読まなくていいって言われる。だから、マフムードさんに、ないしょで教わったの。'], ['npc', 'normal', 'いちばん好きなのは、旅の人の書きこみ。……でも、本がなくなったら、わたし、何を読めばいいの。']];
+      },
+      mahfoud(S) {
+        const f = S.f;
+        if (S.back && f.mr_done) return [['npc', 'normal', 'シディが、本を読んで聞かせてくれる。……わしの目のかわりだ。']];
+        if (S.back) return [['npc', 'normal', '箱は、来た。……あとは、ふたをするだけだ。']];
+        if (f.mr_done) return [['npc', 'normal', 'その書きこみは、わしのじいさんも読んでいた。……井戸は、ずっと甘いままか。']];
+        if (f.mr_ma) return [['npc', 'normal', 'ガラスの中の本は、だれもひらかない。……それが、本にとって、いいのかどうか。']];
+        f.mr_ma = true;
+        return [['npc', 'normal', 'わしは図書館守のマフムード。この家の本を守って、六代目だ。'], ['npc', 'normal', '本は、砂と虫に食われる。わしの目も、もう字が読めん。シディは、読まんと言う。……博物館なら、ガラスで守ってくれる。'], ['npc', 'normal', 'でも、ガラスの中の本は、だれもひらかない。……それが、本にとって、いいのかどうか。']];
+      },
+      oldbooks(S) {
+        const f = S.f;
+        if (S.back && f.mr_done) return [['me', '', '（夕方の井戸。ふたりの子どもが、本をかかえて、水をくんでいる）']];
+        if (S.back) return [['me', '', '（本棚の前に、ふたのあいた木の箱が、いくつもならんでいる）']];
+        if (f.mr_done) return [['me', '', '（ひらいた本のあいだから、まだ、砂がさらさら落ちてくる）']];
+        if (!(f.mr_si && f.mr_la && f.mr_ma)) return [['me', '', '（土の家の奥に、古い本がぎっしりならんでいる。どれも、砂をかぶっている）']];
+        f.mr_done = true;
+        return [['me', '', '（古い本棚から、一冊をそっとひらく。紙のあいだから、砂がさらさら落ちる）'], ['me', '', '（余白に、小さな字の書きこみ。「町の東の井戸の水は、甘い。旅人よ、ここで休め」……三百年前の日づけ）'], ['me', '', '（外に出ると、東に、石の井戸。くんで飲んでみると……ほんとうに、少し甘い）'], ['insight', '', '三百年前の旅人の書きこみは、いまも同じ井戸の水を、甘いと言っていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 156 ならんで流れる川（混ざらないまま、ひとつになる）
+  C.push({
+    id: 'sudana', shape: 'ならんで流れる川', name: 'スーダナ', sub: 'ふたつの川の町', time: 'noon', screens: 5, far: 'savanna_morning', farBack: 'river_bridge_night', timeBack: 'dusk', map: [15.6, 32.5],
+    hill: '#8a7858', ground: ['#c8b088', '#a89068', '#d8c098'], tint: 'rgba(255,240,210,.06)', bscale: 1.0,
+    props: [['palm', 400, 300], ['clay_oven', 1250, 80], ['palm', 2350, 310], ['reeds', 3500, 80], ['canoe', 3900, 60], ['reeds2', 4400, 80]],
+    buildings: [['mideast_white', 800, 0.8], ['adobe', 1850, 0.8], ['house_small', 2850, 0.8]],
+    npcs: [
+      { id: 'nafisa', name: 'ナフィーサ', actor: 'schoolgirl', x: 1000, face: 1 },
+      { id: 'habooba', name: 'ハブーバ（花嫁のばあちゃん）', actor: 'granny_apron', x: 2050, face: -1 },
+      { id: 'osman', name: '渡し守のオスマン', actor: 'old_fisher', x: 3300, face: -1 }
+    ],
+    places: [{ id: 'confluence', name: 'ふたつの川の出会うところ', x: 3950, verb: 'ながめる' }],
+    weather: { clear: 9, wind: 1 },
+    animals: [['crow', 1600], ['cow', 2650]],
+    talk: {
+      nafisa(S) {
+        const f = S.f;
+        if (S.back && f.sdn_done) return [['npc', 'normal', 'アシーダは、ふたつのなべで作って、ひとつの大皿に半分ずつもったの。'], ['npc', 'normal', '……食べてるうちに、まん中は、もう、どっちの味か、わかんなくなってた。']];
+        if (S.back) return [['npc', 'normal', '……結婚式、はじまっちゃう。ばあちゃん、まだ、なべの前から動かない。']];
+        if (f.sdn_done) return [['npc', 'normal', 'ほんとに？ 最後は、混ざってた？ ……ばあちゃんに、言ってくる！']];
+        if (f.sdn_na) return [['npc', 'normal', 'わたし、どっちのアシーダも、好きなのに。']];
+        f.sdn_na = true;
+        return [['me', '', '（女の子が、ふたつの大きななべを、かわるがわる見ている）'], ['npc', 'normal', 'わたし、ナフィーサ。今夜、おばさんの結婚式なの。'], ['npc', 'normal', 'でも、ばあちゃんふたりが、お祝いのアシーダをどっちの味にするかで、けんかしてる。'], ['npc', 'normal', 'このままだと、どっちのばあちゃんも、式に来ないって。……わたし、どっちのも好きなのに。']];
+      },
+      habooba(S) {
+        const f = S.f;
+        if (S.back && f.sdn_done) return [['npc', 'normal', '向こうのばあさんのも、ひと口食べた。……塩が足りん。でもまあ、食べられる。']];
+        if (S.back) return [['npc', 'normal', '……まぜるもんかね。']];
+        if (f.sdn_done) return [['npc', 'normal', '……混ざったか。ずっと先で、か。……そうか。']];
+        if (f.sdn_ha) return [['npc', 'normal', '白い川と青い川が混ざらんように、うちの味も、混ざらんのさ。']];
+        f.sdn_ha = true;
+        return [['npc', 'normal', 'わしはハブーバ。花嫁の、母方のばあさんだ。'], ['npc', 'normal', '今夜のアシーダは、うちの味で作る。向こうのばあさんの味なんか、まぜるもんかね。'], ['npc', 'normal', 'このへんじゃ、白い川と青い川は、出会っても混ざらんと言う。……うちと向こうも、同じだよ。'], ['me', '', '（川は、混ざらない？ ……舟で行けば、この目で見られる）']];
+      },
+      osman(S) {
+        const f = S.f;
+        if (S.back && f.sdn_done) return [['npc', 'normal', 'ばあさんふたりを、はじめて同じ舟に乗せた。……舟の上でも、けんかしとったがな。']];
+        if (S.back) return [['npc', 'normal', '夕方の川は、どっちも、金色だ。']];
+        if (f.sdn_done) return [['npc', 'normal', 'な。川だって、何十キロもかけて、ひとつになる。……急がんでいい。']];
+        if (f.sdn_os) return [['npc', 'normal', '舟は、そこの岸だ。川の出会うところまで、すぐだよ。']];
+        f.sdn_os = true;
+        return [['npc', 'normal', '渡し守のオスマンだ。向こうのばあさんの、弟でな。'], ['npc', 'normal', '混ざらん？ ……ふたりとも、自分の目で見たことはないんだ。舟がこわいと言って、乗らん。'], ['npc', 'normal', 'わしは、姉さんとハブーバのあいだで、四十年、板ばさみだ。……旅の人、乗っていくか。']];
+      },
+      confluence(S) {
+        const f = S.f;
+        if (S.back && f.sdn_done) return [['me', '', '（夕方の川。舟の上で、ばあちゃんふたりが、川の色を指さして、何か言いあっている）']];
+        if (S.back) return [['me', '', '（夕方の川。どちらの水も、金色に光っている）']];
+        if (f.sdn_done) return [['me', '', '（白い川と青い川が、まだ、ならんで流れている）']];
+        if (!(f.sdn_na && f.sdn_ha && f.sdn_os)) return [['me', '', '（岸の先で、ふたつの大きな川が、ぶつかっている）']];
+        f.sdn_done = true;
+        return [['me', '', '（オスマンの舟で、ふたつの川が出会うところへ）'], ['me', '', '（右は白っぽい茶色、左は青黒い。……ほんとうに、くっきり分かれて、ならんで流れている）'], ['me', '', '（でも、下流をずっと見ていくと、境目が少しずつゆらいで……いつのまにか、ひとつの色になっていた）'], ['insight', '', 'ふたつの川は、混ざらないまま、ならんで流れて、いつのまにか、ひとつになっていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 157 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8617,7 +8725,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 156 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 158 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
