@@ -1,7 +1,7 @@
 == 国: ツバルナ（満ち潮の島）
 〔172番目の国／広さ 5 画面／夕暮れ／遠景 sea_dusk〕
 〔天候：晴れ 60%、強風 30%、小雨 10%〕
-〔建物：sea_stilt、house_small、sea_shop／小物：palm、bucket、palm、bush、palm〕
+〔建物：sea_stilt、house_small、sea_shop／小物：palm、bucket、palm、pulaka_bundle、flood_water、palm〕
 〔住人（西から）：セラ @1000、タリアじいさん @2100、いも畑のセイニ @3150〕
 
 〔行き〕

@@ -1,7 +1,7 @@
 == 国: キリバティナ（いちばん早い朝の島）
 〔171番目の国／広さ 5 画面／朝／遠景 sea_morning〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：sea_stilt、sea_barrack／小物：palm、canoe、palm、signboard、palm〕
+〔建物：sea_stilt、radio_hut／小物：palm、canoe、palm、signboard、palm〕
 〔住人（西から）：テバノ @1000、ネイ（テバノのばあちゃん） @2100、ラジオ番のカウレ @3150〕
 
 〔行き〕

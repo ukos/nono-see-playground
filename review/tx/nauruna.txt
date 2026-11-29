@@ -1,7 +1,7 @@
 == 国: ナウルナ（一日で一周できる島）
 〔173番目の国／広さ 5 画面／朝／遠景 sea_morning〕
 〔天候：晴れ 80%、強風 20%〕
-〔建物：house_small、kr_school／小物：palm、rock2、palm、rock、signboard、palm〕
+〔建物：house_small、kr_school／小物：palm、rock2、palm、coral_pinnacles、globe、signboard、palm〕
 〔住人（西から）：デイロ @1000、アイア先生 @2100、エイギグばあちゃん @3150〕
 
 〔行き〕
