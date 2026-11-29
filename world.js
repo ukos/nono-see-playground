@@ -10416,7 +10416,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 189 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 189 帰りたくなる場所（馬は、どこまで走っても知っている）
+  C.push({
+    id: 'pampana', shape: '帰りたくなる場所', name: 'パンパナ', sub: '地平線の草原', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-36.6, -61.5],
+    hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
+    props: [['haystack', 450, 110], ['nofence', 1350, 60], ['haystack', 2350, 120], ['nofence', 3300, 60], ['tree_olive', 4000, 280], ['nofence', 4650, 60]],
+    buildings: [['ar_estancia', 800, 0.75], ['stable', 1850, 0.75]],
+    npcs: [
+      { id: 'solpa', name: 'ソル', actor: 'farmgirl', x: 1000, face: 1 },
+      { id: 'paula', name: 'パウラ（ソルの母さん）', actor: 'ranchwife', x: 2100, face: -1 },
+      { id: 'anselmopa', name: 'アンセルモじいさん', actor: 'cowboy', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'querencia', name: '一本の木の下', x: 3950, verb: 'まつ' }],
+    weather: { clear: 7, wind: 3 },
+    animals: [['horse', 1600], ['cow', 2700]],
+    talk: {
+      solpa(S) {
+        const f = S.f;
+        if (S.back && f.pmp_done) return [['npc', 'normal', 'ルナは、毎晩、あの木の下で寝てるの。……わたしも、ときどき、となりで。']];
+        if (S.back) return [['npc', 'normal', '……ルナ、帰ってこない。']];
+        if (f.pmp_done) return [['npc', 'normal', 'ルナ！ ……ほんとに、帰ってきた！']];
+        if (f.pmp_so) return [['npc', 'normal', '日が暮れたら、もう、見つからない。']];
+        f.pmp_so = true;
+        return [['npc', 'normal', 'ソル。……ゆうべの嵐で、わたしの馬のルナが、柵をこえて、どこかへ行っちゃったの。'], ['npc', 'normal', 'この草原は、どっちを見ても、地平線。日が暮れたら、もう、見つからない。'], ['npc', 'normal', 'じいちゃんは「待っていれば、帰ってくる」って。……そんなの、信じられない。']];
+      },
+      paula(S) {
+        const f = S.f;
+        if (S.back && f.pmp_done) return [['npc', 'normal', 'トラックで探さなくて、よかった。……馬のほうが、道を知ってたのね。']];
+        if (S.back) return [['npc', 'normal', 'トラックで、もう一回、探してくる。']];
+        if (f.pmp_done) return [['npc', 'normal', '……父さんの言うとおりだった。くやしいけど。']];
+        if (f.pmp_pa) return [['npc', 'normal', '待ってるだけなんて、できないわ。']];
+        f.pmp_pa = true;
+        return [['npc', 'normal', 'パウラよ。ソルの母。……トラックで、もう三時間、探してるの。'], ['npc', 'normal', '父さんは、木の下で待てばいいって言うけど……待ってるだけなんて、できないわ。'], ['npc', 'normal', 'ガソリンも、あと少し。……日が暮れる前に、もう一回りだけ。']];
+      },
+      anselmopa(S) {
+        const f = S.f;
+        if (S.back && f.pmp_done) return [['npc', 'normal', '旅の人の、帰りたくなる場所は、どこだね。……ほう、花野の村か。いい名だ。']];
+        if (S.back) return [['npc', 'normal', '馬は、帰りたくなる場所を、知っとる。']];
+        if (f.pmp_done) return [['npc', 'normal', 'な。……どこまで走っても、ここに帰ってくる。']];
+        if (f.pmp_an) return [['npc', 'normal', '馬には、帰りたくなる場所がある。']];
+        f.pmp_an = true;
+        return [['npc', 'normal', 'アンセルモだ。この草原で、牛を追って五十年。'], ['npc', 'normal', '馬にはな、帰りたくなる場所がある。ルナのは、あの一本の木の下だ。子馬のころから、あそこで寝とった。'], ['npc', 'normal', '旅の人にも、あるだろう。……帰りたくなる場所が。'], ['me', '', '（……ある。花野の村の、花の原っぱだ）']];
+      },
+      querencia(S) {
+        const f = S.f;
+        if (S.back && f.pmp_done) return [['me', '', '（朝の一本の木の下。草が、馬の形に、まるくへこんでいる）']];
+        if (S.back) return [['me', '', '（朝の一本の木の下。だれも、いない）']];
+        if (f.pmp_done) return [['me', '', '（木の下で、ルナが、草を食べている）']];
+        if (!(f.pmp_so && f.pmp_pa && f.pmp_an)) return [['me', '', '（地平線まで草原。そのまん中に、大きな木が一本だけ、立っている）']];
+        f.pmp_done = true;
+        return [['me', '', '（ソルとならんで、一本の木の下にすわる。日が、地平線に近づいていく）'], ['me', '', '（夕日のまん中に、小さな点。……だんだん大きくなる。馬だ。たてがみを、風になびかせて）'], ['me', '', '（ルナは、まっすぐ木の下まで来て、立ちどまった。ソルが、首にだきつく。トラックの音が、遠くで止まった）'], ['insight', '', 'どんなに遠くまで走っても、馬は、帰りたくなる場所を知っていた。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 190 歌の中のふるさと（行ったことのないふるさとが、歌にはある）
+  C.push({
+    id: 'gaimana', shape: '歌の中のふるさと', name: 'ガイマナ', sub: '遠いふるさとのお茶の町', time: 'dusk', screens: 5, far: 'valley', farBack: 'steppe_night', timeBack: 'night', map: [-43.3, -65.5],
+    hill: '#7a7a58', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,235,215,.07)', bscale: 1.0,
+    props: [['tree_green', 400, 260], ['wall_flowers', 1350, 90], ['tree_autumn', 2350, 260], ['tea_table', 3700, 60], ['stool', 3900, 40], ['tree_green', 4600, 260]],
+    buildings: [['uk_terrace', 800, 0.75], ['house_large', 1850, 0.7], ['uk_tudor', 3850, 0.75]],
+    npcs: [
+      { id: 'rhian', name: 'リアン', actor: 'braidgirl', x: 1000, face: 1 },
+      { id: 'gwen', name: 'グウェンばあちゃん', actor: 'granny_nordic', x: 2100, face: -1 },
+      { id: 'hughes', name: 'お茶の家のヒューズさん', actor: 'innkeeper', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'teasong', name: 'お茶の家の歌の集まり', x: 3950, verb: 'きく' }],
+    weather: { clear: 7, wind: 3 },
+    animals: [['sheep', 1500], ['crow', 2600]],
+    talk: {
+      rhian(S) {
+        const f = S.f;
+        if (S.back && f.gmn_done) return [['npc', 'normal', '来年も、歌うことにしたの。……ばあちゃんに、つぎの歌も、教わってる。']];
+        if (S.back) return [['npc', 'normal', '……歌わなかった。']];
+        if (f.gmn_done) return [['npc', 'normal', '……声、ふるえてたでしょ。でも、さいごまで、歌った。']];
+        if (f.gmn_rh) return [['npc', 'normal', 'わたしのふるさとは、ここなのに。']];
+        f.gmn_rh = true;
+        return [['npc', 'normal', 'リアン。この町は、百五十年前に、海の向こうの遠い国から来た人たちが、つくったの。'], ['npc', 'normal', '今夜、歌の集まりがあって、むかしのことばの歌を歌うの。……ばあちゃんは、声が出なくなって、ことしは歌えない。'], ['npc', 'normal', 'あの歌をおぼえてるのは、わたしだけ。……でも、わたしのふるさとは、ここなのに。知らない国の歌なんて。']];
+      },
+      gwen(S) {
+        const f = S.f;
+        if (S.back && f.gmn_done) return [['npc', 'normal', '（声の出ない口で、ゆっくり、「ありがとう」と動かす）']];
+        if (S.back) return [['npc', 'normal', '（だまって、窓の外を見ている）']];
+        if (f.gmn_done) return [['npc', 'normal', '（目をとじて、うなずいている）']];
+        if (f.gmn_gw) return [['npc', 'normal', '（紙に書く。「リアンに、むりは、させないで」）']];
+        f.gmn_gw = true;
+        return [['me', '', '（おばあさんが、声の出ない口で、ほほえむ。紙に、ゆっくり字を書いてくれる）'], ['npc', 'normal', '（「六十年、毎年、あの歌を歌ってきたの。ことしは、声が出ない」）'], ['npc', 'normal', '（「リアンに、むりは、させないで。……あの子の、ふるさとは、ここだから」）']];
+      },
+      hughes(S) {
+        const f = S.f;
+        if (S.back && f.gmn_done) return [['npc', 'normal', '来年、あっちの国から、お客が来るそうだ。……この町の歌を聞きにな。']];
+        if (S.back) return [['npc', 'normal', '……お茶は、きょうも、四時だ。']];
+        if (f.gmn_done) return [['npc', 'normal', '……口ずさんじまった。行ったこともない国の歌なのにな。']];
+        if (f.gmn_hu) return [['npc', 'normal', '行ったことはない。でも、毎日、お茶をいれとる。']];
+        f.gmn_hu = true;
+        return [['npc', 'normal', 'お茶の家のヒューズだ。ひいひいじいさんの国の作り方で、毎日、四時にお茶をいれとる。'], ['npc', 'normal', 'あっちの国？ ……行ったことはない。写真で見ただけだ。'], ['me', '', '（ぼくには、帰れるふるさとがある。花野の村は、地図の上に、ちゃんとある）']];
+      },
+      teasong(S) {
+        const f = S.f;
+        if (S.back && f.gmn_done) return [['me', '', '（夜のお茶の家。窓の中で、リアンとばあちゃんが、ならんで、歌の紙をめくっている）']];
+        if (S.back) return [['me', '', '（夜のお茶の家。窓に、あかりがひとつ）']];
+        if (f.gmn_done) return [['me', '', '（耳の奥に、まだ、知らないことばの歌がのこっている）']];
+        if (!(f.gmn_rh && f.gmn_gw && f.gmn_hu)) return [['me', '', '（お茶の家に、町の人が集まりはじめている）']];
+        f.gmn_done = true;
+        return [['me', '', '（夕方の歌の集まり。リアンが立ちあがって、ばあちゃんの古いことばの歌を、小さな声で歌いはじめる）'], ['me', '', '（年寄りたちが、目をとじる。ヒューズさんが、そっと、いっしょに口ずさむ）'], ['me', '', '（歌がおわると、グウェンばあちゃんが、声の出ない口で、ありがとう、と動かした）'], ['insight', '', '行ったことのないふるさとが、歌の中には、ちゃんとあった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 191 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -10461,7 +10569,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 190 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 192 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
