@@ -10749,7 +10749,7 @@
   C.push({
     id: 'calafatena', shape: '帰りたくなる実', name: 'カラファテナ', sub: '帰りたくなる実の村', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'steppe_night', timeBack: 'dusk', map: [-50.3, -72.3],
     hill: '#6a6a50', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(245,235,255,.06)', bscale: 1.0,
-    props: [['bush', 400, 70], ['bush_berry', 1350, 80], ['signboard', 2300, 80], ['bush_berry', 3300, 80], ['bush_berry', 3950, 90, null, 1], ['bush', 4550, 70]],
+    props: [['bush', 400, 70], ['bush_berry', 1350, 80], ['old_bus', 2600, 130, (f, back) => !back], ['bush_berry', 3300, 80], ['calafate_bush', 3950, 95, null, 1], ['jam_jars', 2250, 38, (f) => f.clf_done], ['bush', 4550, 70]],
     buildings: [['house_small', 800, 0.75], ['ar_estancia', 1850, 0.7]],
     npcs: [
       { id: 'ailen', name: 'アイレン', actor: 'tribekid', x: 1000, face: 1 },
@@ -10803,8 +10803,8 @@
   C.push({
     id: 'williamna', shape: '壁の地図の毛糸', name: 'ウィリアムナ', sub: 'いちばん南の村', time: 'dusk', screens: 5, far: 'fjord_morning2', farBack: 'sea_night', timeBack: 'night', map: [-54.9, -67.6],
     hill: '#3a4a48', ground: ['#7a7a68', '#5a5a48', '#8a8a78'], tint: 'rgba(220,230,245,.08)', bscale: 1.0,
-    props: [['pine_snow', 400, 260], ['ship_rope', 1350, 40], ['pine', 2350, 270], ['signboard', 3300, 80], ['pier', 4450, 70]],
-    buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['inn', 3900, 0.75]],
+    props: [['pine_snow', 400, 260], ['ship_rope', 1350, 40], ['pine', 2350, 270], ['signboard', 3300, 80], ['yarn_map', 3700, 140], ['pier', 4450, 70]],
+    buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['inn', 4150, 0.75]],
     npcs: [
       { id: 'nahuel', name: 'ナウエル', actor: 'graykid', x: 1000, face: 1 },
       { id: 'yolanda', name: 'ヨランダばあちゃん', actor: 'ru_granny', x: 2100, face: -1 },
@@ -10857,8 +10857,8 @@
   C.push({
     id: 'sebastiana', shape: 'すれちがう旅人', name: 'セバスチャナ', sub: 'さかいの小屋', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-53.3, -68.6],
     hill: '#6a6a58', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(240,230,220,.07)', bscale: 1.0,
-    props: [['nofence', 400, 60], ['bush', 1350, 60], ['signboard', 2300, 90], ['border_stone', 3700, 80], ['nofence', 4550, 60]],
-    buildings: [['lumber_hut', 1850, 0.7], ['sea_barrack', 3950, 0.65]],
+    props: [['nofence', 400, 60], ['bush', 1350, 60], ['bread_table', 2300, 60], ['traveler_pack', 1150, 50, (f, back) => !back], ['border_hut', 4000, 170], ['nofence', 4650, 60]],
+    buildings: [['lumber_hut', 1850, 0.7]],
     npcs: [
       { id: 'ina', name: '西へ行く旅人イナ', actor: 'backpacker', x: 1000, face: 1, when: (f, back) => !back },
       { id: 'lucio', name: 'パン売りのルシオ', actor: 'boy_kite', x: 2100, face: -1 },
@@ -10909,7 +10909,7 @@
   C.push({
     id: 'tristana', shape: 'みんなで帰ってきた島', name: 'トリスタナ', sub: 'いちばん遠い島', time: 'dusk', screens: 5, far: 'volcano', farBack: 'sea_morning', timeBack: 'morning', map: [-37.1, -12.3],
     hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
-    props: [['bush', 400, 60], ['stone_wall_low', 1350, 60], ['haystack', 2300, 100], ['stone_tablet', 3950, 110, null, 1], ['pier', 4450, 70]],
+    props: [['bush', 400, 60], ['stone_wall_low', 1350, 60], ['haystack', 2300, 100], ['memorial_stone', 3950, 100, null, 1], ['pier', 4450, 70]],
     buildings: [['house_small', 800, 0.75], ['nordic_red', 1850, 0.7]],
     npcs: [
       { id: 'emily', name: 'エミリー', actor: 'sailorgirl', x: 1000, face: 1, when: (f, back) => !back },
