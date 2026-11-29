@@ -8680,7 +8680,115 @@
     }
   });
 
-// ---------------------------------------------------------------- 157 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
+// ---------------------------------------------------------------- 157 月の虹（月の光でも、しぶきがあれば、虹はかかる）
+  C.push({
+    id: 'zambina', shape: '月の虹', name: 'ザンビナ', sub: '雷の煙の滝', time: 'dusk', screens: 5, far: 'valley', farBack: 'mystic_night', timeBack: 'night', map: [-17.9, 25.9],
+    hill: '#4a6a48', ground: ['#8a9a68', '#6a7a50', '#9aaa78'], tint: 'rgba(230,240,255,.06)', bscale: 1.0,
+    props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['palm', 2300, 300], ['signboard', 3350, 80], ['waterfall', 4300, 340]],
+    buildings: [['rondavel', 800, 0.8], ['rondavel', 1850, 0.75]],
+    npcs: [
+      { id: 'mutinta', name: 'ムティンタ', actor: 'girl', x: 1000, face: 1 },
+      { id: 'ambuya', name: 'ムティンタのばあちゃん', actor: 'herbgranny', x: 2050, face: -1 },
+      { id: 'bandazm', name: '見張りのバンダ', actor: 'scout', x: 3150, face: -1 }
+    ],
+    places: [{ id: 'moonfalls', name: '夜の滝の道', x: 3900, verb: 'まつ' }],
+    weather: { clear: 8, wind: 2 },
+    animals: [['hen', 1500], ['crow', 2600]],
+    talk: {
+      mutinta(S) {
+        const f = S.f;
+        if (S.back && f.zm_done) return [['npc', 'normal', 'ばあちゃんを連れて、もう一回、見に行ったの。……ばあちゃん、泣いてた。'], ['npc', 'normal', 'こんど、だれかに話すときは、言うんだ。「半分だけ信じて、確かめてみて」って。']];
+        if (S.back) return [['npc', 'normal', '……満月、すぎちゃった。']];
+        if (f.zm_done) return [['npc', 'normal', 'ほんとに？ 出たの？ ……ばあちゃん、起こしてくる！']];
+        if (f.zm_mu) return [['npc', 'normal', '夜に虹なんて……。でも、確かめるなら、今夜しかないんだ。']];
+        f.zm_mu = true;
+        return [['me', '', '（女の子が、滝の音のするほうを、じっと見ている）'], ['npc', 'normal', 'わたし、ムティンタ。……ばあちゃんがね、結婚した晩、滝に月の虹がかかってたって言うの。'], ['npc', 'normal', '夜に虹なんて、出るわけないでしょ。でも、今夜は満月。水がいちばん多い季節の。……旅の人なら、どうする？'], ['me', '', '（……半分だけ信じて、確かめてみよう）']];
+      },
+      ambuya(S) {
+        const f = S.f;
+        if (S.back && f.zm_done) return [['npc', 'normal', 'じいさんと見たのと、同じ虹だった。……四十年、見まちがいじゃなかった。']];
+        if (S.back) return [['npc', 'normal', '……四十年も前の話だよ。']];
+        if (f.zm_done) return [['npc', 'normal', '……出たか。そうか、出たか。']];
+        if (f.zm_am) return [['npc', 'normal', '見まちがいだったら、と思うと、こわくてな。']];
+        f.zm_am = true;
+        return [['npc', 'normal', 'ムティンタのばあちゃんだよ。……月の虹の話か。あの子は、信じんのよ。'], ['npc', 'normal', 'じいさんと、ふたりで見た。もう四十年も前だ。じいさんが死んでからは、夜の滝へは行っとらん。'], ['npc', 'normal', '……もし、あれが、わしの見まちがいだったら、と思うと、こわくてな。']];
+      },
+      bandazm(S) {
+        const f = S.f;
+        if (S.back && f.zm_done) return [['npc', 'normal', '十年目で、はじめて見た。……門にかぎをかけるのが、ちょっと、さみしくなった。']];
+        if (S.back) return [['npc', 'normal', '門は、閉めた。']];
+        if (f.zm_done) return [['npc', 'normal', '見たか。……門の前からでも、ちらっと見えた。']];
+        if (f.zm_ba) return [['npc', 'normal', '見張りがいっしょなら、夜の道に入ってもいいことになっとる。']];
+        f.zm_ba = true;
+        return [['npc', 'normal', '見張りのバンダだ。夜の滝の道は、日が暮れたら閉める。きまりだ。'], ['npc', 'normal', '月の虹？ ……聞いたことはある。でも、わしは十年、毎晩、門にかぎをかけるだけだ。見たことはない。'], ['npc', 'normal', '見張りがいっしょなら、夜の道に入ってもいいことになっとる。……今夜は、わしもついていこう。']];
+      },
+      moonfalls(S) {
+        const f = S.f;
+        if (S.back && f.zm_done) return [['me', '', '（夜の滝の道。三人の足あとが、しぶきでぬれた岩の上に、まだ残っている）']];
+        if (S.back) return [['me', '', '（夜の滝の道。門は、閉まっている）']];
+        if (f.zm_done) return [['me', '', '（月のしぶきの中に、まだ、白い弧がうかんでいる）']];
+        if (!(f.zm_mu && f.zm_am && f.zm_ba)) return [['me', '', '（滝の道の入り口。ごうごうと、しぶきが煙のようにのぼっている）']];
+        f.zm_done = true;
+        return [['me', '', '（日が暮れて、バンダと、滝の道で月がのぼるのを待つ）'], ['me', '', '（満月が、しぶきの向こうにのぼる。……白いしぶきの中に、うすい、うすい、白い弧がうかびあがった）'], ['me', '', '（よく見ると、ほんのかすかに、色がある。……月の虹だ）'], ['insight', '', '月の光でも、しぶきがあれば、虹はかかる。四十年前と、同じ場所に。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 158 千年の杉（確かめられないことは、木かげで休ませてもらう）
+  C.push({
+    id: 'lebanona', shape: '千年の杉', name: 'レバノナ', sub: '杉の森の村', time: 'morning', screens: 5, far: 'misty_pines_dawn', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 36.0],
+    hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(230,245,235,.06)', bscale: 1.0,
+    props: [['pine', 400, 280], ['stump', 1350, 50], ['pine', 2350, 300], ['stone_wall_low', 3200, 60], ['big_forest_tree', 4200, 400]],
+    buildings: [['med_white', 800, 0.8], ['it_tuscan', 1850, 0.75]],
+    npcs: [
+      { id: 'elie', name: 'エリー', actor: 'greenboy', x: 1000, face: 1 },
+      { id: 'nadalb', name: '森番のナダ', actor: 'forager', x: 2050, face: -1 },
+      { id: 'boutros', name: 'ブトロスじいさん', actor: 'oldman', x: 3100, face: -1 }
+    ],
+    places: [{ id: 'oldcedar', name: '大きな杉の下', x: 3950, verb: 'すわる' }],
+    weather: { clear: 6, fog: 3, wind: 1 },
+    animals: [['sheep', 1500], ['crow', 2700]],
+    talk: {
+      elie(S) {
+        const f = S.f;
+        if (S.back && f.lb_done) return [['npc', 'normal', '苗木、植えたよ。札に、名前を書いた。'], ['npc', 'normal', '千年後に、だれかが「うそだ」って言うかもね。……それで、いいや。']];
+        if (S.back) return [['npc', 'normal', '……苗木、まだ持ってる。']];
+        if (f.lb_done) return [['npc', 'normal', '大きい杉の下、すずしかった？ ……千年かどうかは、わかんないんだね。']];
+        if (f.lb_el) return [['npc', 'normal', '千年なんて、だれが数えたのさ。']];
+        f.lb_el = true;
+        return [['me', '', '（男の子が、小さな苗木を、つまらなそうに持っている）'], ['npc', 'normal', 'ぼく、エリー。きょうは、学校の植樹の日なんだ。……杉って、百年たっても、まだ細いんだって。'], ['npc', 'normal', 'あそこの大きいのは、千年生きてるって言うけど……だれも、数えてないよ。'], ['npc', 'normal', 'ぼくがじいちゃんになっても、ちっちゃいままなんだ。……植えるの、やめようかな。']];
+      },
+      nadalb(S) {
+        const f = S.f;
+        if (S.back && f.lb_done) return [['npc', 'normal', '年輪を数えるのは、やめたの。……かわりに、エリーの苗木に、水をやってる。']];
+        if (S.back) return [['npc', 'normal', '年輪は、まだ八百で、とまってる。']];
+        if (f.lb_done) return [['npc', 'normal', 'わからないでしょう。……でも、すわると、わかる気がするのよ。']];
+        if (f.lb_na) return [['npc', 'normal', '切るくらいなら、知らないままでいい。']];
+        f.lb_na = true;
+        return [['npc', 'normal', '森番のナダよ。……千年の杉？ 数えてみたいのは、わたしのほう。'], ['npc', 'normal', '冬の嵐で倒れた杉の年輪を、数えたの。八百まで数えたら、まん中がくさって、わからなくなった。'], ['npc', 'normal', 'あの大きいのは、切らないと数えられない。……切るくらいなら、知らないままでいい。']];
+      },
+      boutros(S) {
+        const f = S.f;
+        if (S.back && f.lb_done) return [['npc', 'normal', 'わしの植えた杉の下で、子どもらが弁当を食べとった。……七十年、待ったかいがあった。']];
+        if (S.back) return [['npc', 'normal', '夕方の森は、杉のにおいが強い。']];
+        if (f.lb_done) return [['npc', 'normal', '数えんでも、木は、知っとる。']];
+        if (f.lb_bo) return [['npc', 'normal', '大きくなるのを見るのは、わしじゃない。……顔も知らん、だれかだ。']];
+        f.lb_bo = true;
+        return [['npc', 'normal', 'わしはブトロス。七十年前、子どものころに、この斜面に杉を植えた。'], ['npc', 'normal', 'ほら、あれだ。……まだ、わしの胴まわりくらいだろう。'], ['npc', 'normal', '大きくなるのを見るのは、わしじゃない。……顔も知らん、だれかだ。']];
+      },
+      oldcedar(S) {
+        const f = S.f;
+        if (S.back && f.lb_done) return [['me', '', '（夕方の大きな杉。根もとの近くに、名前の札をつけた小さな苗木が、一本ふえている）']];
+        if (S.back) return [['me', '', '（夕方の大きな杉。根もとに、長い影がのびている）']];
+        if (f.lb_done) return [['me', '', '（杉の根もとは、ひんやりしている）']];
+        if (!(f.lb_el && f.lb_na && f.lb_bo)) return [['me', '', '（見あげるほど大きな杉が、斜面に一本、立っている）']];
+        f.lb_done = true;
+        return [['me', '', '（杉の幹に、手をあてる。……ふた抱えでも、まわりきらない）'], ['me', '', '（何年生きているのか、確かめる方法はない。幹の中の年輪は、だれにも見えない）'], ['me', '', '（根もとにすわると、冷たい風と、木のにおい。……数えなくても、ずっと前からここにいたのは、わかる）'], ['insight', '', '確かめられないことは、確かめずに、その木かげで休ませてもらった。']];
+      }
+    }
+  });
+
+// ---------------------------------------------------------------- 159 行けない人の手紙をあずかる（旅人の背中で、世界の果てまで）
   C.push({
     id: 'kapuna', shape: '行けない人の手紙をあずかる', name: 'ケープナ', sub: '岬の町', time: 'noon', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-34.4, 18.5],
     hill: '#4a6a5a', ground: ['#b8b098', '#989078', '#c8c0a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
@@ -8725,7 +8833,7 @@
     }
   });
 
-// ---------------------------------------------------------------- 158 世界の果ては、来た道が新しくなる場所（旅の折り返し）
+// ---------------------------------------------------------------- 160 世界の果ては、来た道が新しくなる場所（旅の折り返し）
   C.push({
     id: 'fuegina', shape: '世界の果ては、来た道が新しくなる場所', name: 'フエギナ', sub: '世界の果ての町', time: 'morning', screens: 5, far: 'fjord_morning', farBack: 'aurora_night', timeBack: 'dusk', map: [-54.8, -68.3],
     hill: '#4a5a6a', ground: ['#a8b0b8', '#88909a', '#b8c0c8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
