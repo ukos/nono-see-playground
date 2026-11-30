@@ -65,6 +65,7 @@ function simulate(world) {
     st.maxX = Math.max(st.maxX, c.x1 - 60);
   }
   st.maxX = WORLD;
+  st.flags._end = true; // ゲームと同じく、世界の東端に着いたら「帰り道」（game.js: st.x >= WORLD - 320）
   for (const c of [...C].reverse()) {
     const ts = targets(c).sort((a, b) => b.x - a.x);
     for (const t of ts) talk(c, t, '帰り', false);

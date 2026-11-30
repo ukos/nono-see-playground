@@ -1,7 +1,7 @@
 == 国: ガイマナ（遠いふるさとのお茶の町）
 〔190番目の国／広さ 5 画面／夕暮れ／遠景 valley〕
 〔天候：晴れ 70%、強風 30%〕
-〔建物：uk_terrace、house_large、uk_tudor／小物：tree_green、wall_flowers、tree_autumn、tea_set、song_stage、tree_green〕
+〔建物：uk_terrace、house_large、tea_house／小物：tree_green、wall_flowers、tree_autumn、tea_set、song_stage、tree_green〕
 〔住人（西から）：リアン @1000、グウェンばあちゃん @2100、お茶の家のヒューズさん @3150〕
 
 〔行き〕

@@ -3678,8 +3678,8 @@
       },
       ridge(S) {
         const f = S.f;
-        if (S.back && f.kz_yes) return [['me', '', '（夕焼けの岩場の上を、鷹が三羽、輪をかいている）']];
-        if (S.back) return [['me', '', '（岩場の上を、二羽の鷹が、日の沈むほうへ帰っていく）']];
+        if (S.back && f.kz_yes) return [['me', '', '（夕焼けの岩場の上を、鷹が三羽、輪をかいている）'], ['me', '', '（アラビアナの砂丘では、鷹が、人のあいだに降りてきた。……ここの鷹は、空へ帰る）']];
+        if (S.back) return [['me', '', '（岩場の上を、二羽の鷹が、日の沈むほうへ帰っていく）'], ['me', '', '（アラビアナの砂丘では、鷹が、人のあいだに降りてきた。……ここの鷹は、空へ帰る）']];
         f.kz_ridge = true;
         return [['me', '', '（見上げると、岩場の上で、野生の鷹が二羽、ゆっくり輪をかいている）'], ['me', '', '（足もとの石の上に、大きな羽根が一本。……アクのものとは、色がちがう）']];
       },
@@ -4358,13 +4358,17 @@
     props: [['tea_tree', 400, 120], ['tea_tree', 900, 120], ['tea_table', 2100, 70], ['tea_tree', 3600, 120], ['tea_tree', 4200, 120]],
     buildings: [['in_market', 2150, 0.95], ['in_blue', 3900, 0.85]],
     npcs: [
-      { id: 'nimal', name: '試験帰りのニマル', actor: 'boy_student', x: 1750, face: 1 },
+      { id: 'nimal', name: '試験帰りのニマル', actor: 'boy_student', x: 1750, face: 1, when: (f, back) => !(back && f._end && f.sl_done) },
+      { id: 'nimal2', name: '試験帰りのニマル', actor: 'boy_student', x: 350, face: 1, when: (f, back) => back && f._end && f.sl_done }, // 見送り（帰り道）
       { id: 'kumari', name: '茶摘みのクマリ', actor: 'sari', x: 2150, face: -1 },
       { id: 'silva', name: '仕立て屋のシルバじいさん', actor: 'in_elder', x: 2550, face: -1 }
     ],
     places: [],
     animals: [['cat_siamese', 2350, { mode: 'stay' }], ['crow', 3700]],
     talk: {
+      nimal2(S) {
+        return [['me', '', '（町はずれの茶畑の道で、ニマルくんが、バナナの葉を一枚持って待っている）'], ['npc', 'normal', '答案、ぬれなかった。先生に「字がきれいだ」って言われたよ。'], ['npc', 'normal', 'これ、旅の人の分。雨の日は、旅日誌をこれで包んで。'], ['me', '', '（バナナの葉を、旅日誌といっしょに、かばんにしまう）']];
+      },
       nimal(S) {
         const f = S.f;
         if (S.back && f.sl_done) return [['npc', 'normal', '答案、ぬれなかった。……バナナの葉っぱ、先生に返さなくていいよね。']];
@@ -4960,7 +4964,8 @@
     buildings: [['mideast_white', 900, 0.85], ['caravan_wall', 2200, 0.85], ['adobe', 3900, 0.85]],
     npcs: [
       { id: 'khalid', name: 'ハーリド', actor: 'boy_kite', x: 950, face: 1, leaveWhen: f => f.pt_hearth && f.pt_kha, leaveDir: 1 },
-      { id: 'khalid2', name: 'ハーリド', actor: 'boy_kite', x: 3250, face: 1, when: f => f.pt_hearth && f.pt_kha },
+      { id: 'khalid2', name: 'ハーリド', actor: 'boy_kite', x: 3250, face: 1, when: (f, back) => f.pt_hearth && f.pt_kha && !(back && f._end && f.pt_done) },
+      { id: 'khalid3', name: 'ハーリド', actor: 'boy_kite', x: 350, face: 1, when: (f, back) => back && f._end && f.pt_done && f.pt_kha }, // 見送り（帰り道）
       { id: 'ummrami', name: 'となりのウンム・ラーミ', actor: 'hijab', x: 2000, face: -1 },
       { id: 'abusalem', name: 'アブ・サーレムじいさん', actor: 'tuareg', x: 3500, face: -1 }
     ],
@@ -4976,6 +4981,9 @@
         if (f.pt_kha) return [['npc', 'normal', '言えないよ。じいちゃんのコーヒーは、この谷の自慢なんだ。']];
         f.pt_kha = true;
         return [['me', '', '（男の子が、小さな陶の杯を手に、顔をしかめている）'], ['npc', 'normal', '旅の人。今夜、婚礼の客人が、じいちゃんのコーヒーを飲みに来るの。谷でいちばんのコーヒー。'], ['npc', 'normal', 'でも、先週から、すごく苦いの。こげてるみたいに。……みんな、だまって飲んでる。'], ['npc', 'normal', 'じいちゃんに、言えない。……じいちゃんの誇りを、きずつけたくない。']];
+      },
+      khalid3(S) {
+        return [['me', '', '（谷の出口の岩かげで、ハーリドくんが、小さな火で豆を焼いている）'], ['npc', 'normal', '言えた。……じいちゃん、怒るどころか、笑ってた。'], ['npc', 'normal', 'ちょうど焼けた。谷を出ていく客人には、一杯。ぼくの焼いた豆だよ。'], ['me', '', '（火のそばで、ひと口。……苦くない。カルダモンの香りが、口の中に残る）']];
       },
       khalid2(S) {
         const f = S.f;
@@ -5141,8 +5149,8 @@
       },
       yorgos(S) {
         const f = S.f;
-        if (S.back && f.gr_done) return [['npc', 'normal', 'ニコス兄ちゃんの船、来た！ 甲板で、桃色の家に手をふってたよ。']];
-        if (S.back) return [['npc', 'normal', '船が見えた！ ……でも、まだ、どの家がどれか、わからないくらい遠い。']];
+        if (S.back && f.gr_done) return [['npc', 'normal', 'ニコス兄ちゃんの船、来た！ 甲板で、桃色の家に手をふってたよ。'], ['me', '', '（坂の上から、海を見下ろす。……チリーノでは鈴の音が、ここでは家の色が、帰り道になる）']];
+        if (S.back) return [['npc', 'normal', '船が見えた！ ……でも、まだ、どの家がどれか、わからないくらい遠い。'], ['me', '', '（坂の上から、海を見下ろす。……チリーノでは鈴の音が、ここでは家の色が、帰り道になる）']];
         if (f.gr_done) return [['npc', 'normal', '役場の人に、話してくれる？ ……ぼく、子どもだから、役場の人には言えなくて。']];
         if (!f.gr_ele) return [['npc', 'normal', 'ぼく、桟橋で、船を待ってるの。……毎日、港に入る船を、数えてる。']];
         f.gr_done = true;
@@ -5214,7 +5222,8 @@
     npcs: [
       { id: 'sok', name: '村長のソック', actor: 'mustache', x: 950, face: 1, leaveWhen: f => f.kh_done, leaveDir: 1 },
       { id: 'sok2', name: '村長のソック', actor: 'mustache', x: 2500, face: 1, when: f => f.kh_done },
-      { id: 'srey', name: 'スレイ', actor: 'aodai', x: 1900, face: -1 },
+      { id: 'srey', name: 'スレイ', actor: 'aodai', x: 1900, face: -1, when: (f, back) => !(back && f._end && f.kh_done) },
+      { id: 'srey2', name: 'スレイ', actor: 'aodai', x: 350, face: 1, when: (f, back) => back && f._end && f.kh_done }, // 見送り（帰り道）
       { id: 'yay', name: 'もち売りのヤイばあさん', actor: 'granny_broom', x: 2700, face: -1 }
     ],
     places: [{ id: 'root', name: '道をまたぐ大きな根', x: 2350, verb: '見る' }],
@@ -5234,6 +5243,9 @@
         if (f.kh_sok) return [['npc', 'normal', '根で、道がもり上がって、割れている。……祭りの行列が、つまずいたら、たいへんだ。']];
         f.kh_sok = true;
         return [['me', '', '（村長らしい男の人が、地図を広げて、森の道を指でなぞっている）'], ['npc', 'normal', '旅の人。あしたは寺の祭り。村じゅうの行列が、森の道を通って遺跡まで行く。'], ['npc', 'normal', 'その道を、大木の根がまたいで、割ってしまった。……あしたの朝、木を切ることにした。'], ['npc', 'normal', '子どもたちは泣くし、もち売りのばあさんは、口をきいてくれん。……でも、道は、村の命だからな。']];
+      },
+      srey2(S) {
+        return [['me', '', '（森の出口の道の石の上で、スレイが、片足で立って待っている）'], ['npc', 'normal', '根っこ、切られなかった！ 行列のみんな、ぴょんって、またいで通ったよ。'], ['npc', 'normal', '旅の人の帰り道にも、根っこ、ある？ あったら、いちばん高いとこで、ぴょんだよ。'], ['me', '', '（……うん。帰り道の根っこは、ひとつずつ、またいで帰ろう）']];
       },
       srey(S) {
         const f = S.f;
@@ -5294,8 +5306,8 @@
       },
       riverbed(S) {
         const f = S.f;
-        if (S.back && f.ml_done) return [['me', '', '（川底に、小さな手でほじった穴が、ひとつ）']];
-        if (S.back) return [['me', '', '（夕日で、川底の石が、ひとつずつ赤く光っている）']];
+        if (S.back && f.ml_done) return [['me', '', '（川底に、小さな手でほじった穴が、ひとつ）'], ['me', '', '（泥の塔を見上げる。……マロッカの迷路の町は、曲がっても曲がっても、壁だった）']];
+        if (S.back) return [['me', '', '（夕日で、川底の石が、ひとつずつ赤く光っている）'], ['me', '', '（泥の塔を見上げる。……マロッカの迷路の町は、曲がっても曲がっても、壁だった）']];
         f.ml_river = true;
         return [['me', '', '（干上がった川底に、丸い小石が、いちめんに転がっている）'], ['me', '', '（どれも、手のひらにちょうどおさまる大きさ。……おまもりの袋に、入りそうだ）']];
       },
@@ -9005,8 +9017,8 @@
       },
       teahouse(S) {
         const f = S.f;
-        if (S.back && f.hk_done) return [['me', '', '（朝の店。看板のはずされた壁に、四角い跡だけが、白く残っている）']];
-        if (S.back) return [['me', '', '（朝の店。シャッターが、半分だけあいている）']];
+        if (S.back && f.hk_done) return [['me', '', '（朝の店。看板のはずされた壁に、四角い跡だけが、白く残っている）'], ['me', '', '（……キャセイの都の、赤い灯りの列を思い出す。あの灯りは、まだ、ともっているだろうか）']];
+        if (S.back) return [['me', '', '（朝の店。シャッターが、半分だけあいている）'], ['me', '', '（……キャセイの都の、赤い灯りの列を思い出す。あの灯りは、まだ、ともっているだろうか）']];
         if (f.hk_done) return [['me', '', '（ネオンの赤いあかりが、ぬれた道にうつっている）']];
         if (!(f.hk_ka && f.hk_le && f.hk_ne)) return [['me', '', '（雨の中に、店のネオンだけが、赤くともっている）']];
         f.hk_done = true;
@@ -9221,8 +9233,8 @@
       },
       wildapple(S) {
         const f = S.f;
-        if (S.back && f.aml_done) return [['me', '', '（夕方の森の道。小さな足あとと、杖のあとが、ならんで続いている）']];
-        if (S.back) return [['me', '', '（夕方の森の道。落ちたりんごの、あまずっぱい匂い）']];
+        if (S.back && f.aml_done) return [['me', '', '（夕方の森の道。小さな足あとと、杖のあとが、ならんで続いている）'], ['me', '', '（森の先は、草原の風。……カザフナでは、鷹を手放した。ここでは、ならんで、いっしょに歩く）']];
+        if (S.back) return [['me', '', '（夕方の森の道。落ちたりんごの、あまずっぱい匂い）'], ['me', '', '（森の先は、草原の風。……カザフナでは、鷹を手放した。ここでは、ならんで、いっしょに歩く）']];
         if (f.aml_done) return [['me', '', '（ふくろの中で、小さなりんごが、ころころ鳴る）']];
         if (!(f.aml_da && f.aml_ar && f.aml_zh)) return [['me', '', '（山の斜面に、野生のりんごの森が広がっている）']];
         f.aml_done = true;
@@ -9275,8 +9287,8 @@
       },
       kora(S) {
         const f = S.f;
-        if (S.back && f.ktm_done) return [['me', '', '（夕方の塔のまわり。小さな足と、ゆっくりの足が、ならんで、同じ向きにまわっている）']];
-        if (S.back) return [['me', '', '（夕方の塔のまわり。人の流れが、ゆっくりまわっている）']];
+        if (S.back && f.ktm_done) return [['me', '', '（夕方の塔のまわり。小さな足と、ゆっくりの足が、ならんで、同じ向きにまわっている）'], ['me', '', '（どこへも行かない輪の道。……ジャポネの棚田の曲がった一列は、人を帰らせる道だった）']];
+        if (S.back) return [['me', '', '（夕方の塔のまわり。人の流れが、ゆっくりまわっている）'], ['me', '', '（どこへも行かない輪の道。……ジャポネの棚田の曲がった一列は、人を帰らせる道だった）']];
         if (f.ktm_done) return [['me', '', '（塔の上の大きな目が、町を見おろしている）']];
         if (!(f.ktm_te && f.ktm_do && f.ktm_pe)) return [['me', '', '（白い大きな塔のまわりを、人が、同じ向きに歩いている）']];
         f.ktm_done = true;
@@ -9329,8 +9341,8 @@
       },
       launch(S) {
         const f = S.f;
-        if (S.back && f.bgs_done) return [['me', '', '（朝の浜。丸太のレールだけが、波打ちぎわまで残っている）']];
-        if (S.back) return [['me', '', '（朝の浜。大きな船が、まだ、浜の上にのっている）']];
+        if (S.back && f.bgs_done) return [['me', '', '（朝の浜。丸太のレールだけが、波打ちぎわまで残っている）'], ['me', '', '（……シャムラの水上の町では、舟が、そのまま道だった）']];
+        if (S.back) return [['me', '', '（朝の浜。大きな船が、まだ、浜の上にのっている）'], ['me', '', '（……シャムラの水上の町では、舟が、そのまま道だった）']];
         if (f.bgs_done) return [['me', '', '（船が、波の上で、ゆっくりゆれている）']];
         if (!(f.bgs_il && f.bgs_ba && f.bgs_si)) return [['me', '', '（浜の上に、木の大きな船が、海を向いてのっている）']];
         f.bgs_done = true;
@@ -9383,8 +9395,8 @@
       },
       outrigger(S) {
         const f = S.f;
-        if (S.back && f.msh_done) return [['me', '', '（朝の浜。カヌーの中に、ヤシの葉の格子が、だいじそうにしまってある）']];
-        if (S.back) return [['me', '', '（朝の浜。カヌーが、浜に引きあげてある）']];
+        if (S.back && f.msh_done) return [['me', '', '（朝の浜。カヌーの中に、ヤシの葉の格子が、だいじそうにしまってある）'], ['me', '', '（カナディアの湖は、自分で漕いで渡れた。……この海は、波の地図がないと、渡れない）']];
+        if (S.back) return [['me', '', '（朝の浜。カヌーが、浜に引きあげてある）'], ['me', '', '（カナディアの湖は、自分で漕いで渡れた。……この海は、波の地図がないと、渡れない）']];
         if (f.msh_done) return [['me', '', '（体が、まだ、波にゆられている気がする）']];
         if (!(f.msh_je && f.msh_la && f.msh_li)) return [['me', '', '（浜に、片側にうきのついた、細いカヌーがある）']];
         f.msh_done = true;
@@ -9819,8 +9831,8 @@
       },
       sharing(S) {
         const f = S.f;
-        if (S.back && f.tkl_done) return [['me', '', '（夕方の浜。分け前の山のあとに、子どもたちが、貝がらで数をならべて遊んでいる）']];
-        if (S.back) return [['me', '', '（夕方の浜。魚のあぶらの匂いがする）']];
+        if (S.back && f.tkl_done) return [['me', '', '（夕方の浜。分け前の山のあとに、子どもたちが、貝がらで数をならべて遊んでいる）'], ['me', '', '（ヤップナでは、海の底の石も、島じゅうが覚えていた。……ここでは、だれも、数からもれない）']];
+        if (S.back) return [['me', '', '（夕方の浜。魚のあぶらの匂いがする）'], ['me', '', '（ヤップナでは、海の底の石も、島じゅうが覚えていた。……ここでは、だれも、数からもれない）']];
         if (f.tkl_done) return [['me', '', '（手の中の、ひと切れの魚が、まだ、あたたかい）']];
         if (!(f.tkl_si && f.tkl_me && f.tkl_io)) return [['me', '', '（浜に、葉を敷いて、とれた魚がならべてある）']];
         f.tkl_done = true;
@@ -9896,7 +9908,7 @@
       { id: 'benjamin', name: '案内人のベンジャミン', actor: 'ca_elder', x: 2100, face: -1 },
       { id: 'lorna', name: 'ローナばあちゃん', actor: 'ru_granny', x: 3150, face: -1 }
     ],
-    places: [{ id: 'boilinglake', name: '煮えたつ湖', x: 3950, verb: 'のぞく' }],
+    places: [{ id: 'boilinglake', name: '煮えたつ湖', x: 3950, verb: 'のぞく' }, { id: 'treehut', name: '木の上の小屋', x: 900, verb: 'のぼる', when: (f, back) => back && f._end }], // なわばしごは帰り道だけ
     weather: { clear: 5, drizzle: 4, fog: 1 },
     animals: [['crow', 1500], ['hen', 2600]],
     talk: {
@@ -9926,6 +9938,9 @@
         if (f.dmn_lo) return [['npc', 'normal', 'ゆっくりで、よければ、まぜてもらえるかしら。']];
         f.dmn_lo = true;
         return [['npc', 'normal', 'ローナよ。煮えたつ湖まで、三回、行きかけて、三回とも、とちゅうの谷で、ひきかえしたの。'], ['npc', 'normal', 'もう七十。……四回目が、最後かもしれない。'], ['npc', 'normal', 'ジェイスの試験に、まぜてもらえるかしら。……ゆっくりで、よければ。']];
+      },
+      treehut(S) {
+        return [['me', '', '（木の上の小屋に、きょうは、なわばしごが下りている）'], ['me', '', '（のぼると、森の上に、湖まで歩いた道が、一本の細い線になって見える）'], ['me', '', '（……歩いているあいだは、こんな形の道だとは、知らなかった）']];
       },
       boilinglake(S) {
         const f = S.f;
@@ -10054,7 +10069,8 @@
     props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stone_wall_low', 3300, 60], ['chattel_house', 4000, 170, (f, back) => !(back && f.brb_done)], ['empty_foundation', 4000, 30, (f, back) => back && f.brb_done], ['palm', 4550, 310]],
     buildings: [['house_small', 800, 0.75], ['mx_house', 1850, 0.75]],
     npcs: [
-      { id: 'keishabb', name: 'キーシャ', actor: 'kg_girl', x: 1000, face: 1 },
+      { id: 'keishabb', name: 'キーシャ', actor: 'kg_girl', x: 1000, face: 1, when: (f, back) => !(back && f._end && f.brb_done) },
+      { id: 'keishabb2', name: 'キーシャ', actor: 'kg_girl', x: 350, face: 1, when: (f, back) => back && f._end && f.brb_done }, // 見送り（帰り道）
       { id: 'clyde', name: 'クライドじいさん', actor: 'in_elder', x: 2100, face: -1 },
       { id: 'pearlbb', name: 'パールおばさん', actor: 'wa_woman', x: 3150, face: -1 }
     ],
@@ -10062,6 +10078,9 @@
     weather: { clear: 8, wind: 2 },
     animals: [['hen', 1500], ['dog_spot', 2600]],
     talk: {
+      keishabb2(S) {
+        return [['npc', 'normal', '旅の人、帰るの？ ……わたし、毎朝、窓のすきまの海に、おはようって言ってる。'], ['npc', 'normal', '旅の人の、動かない家の窓は、どっち向き？'], ['me', '', '（……おぼえていない。帰ったら、まっ先に、確かめてみよう）'], ['npc', 'normal', 'わかったら、教えてね。……海の向こうからでも、いいから。']];
+      },
       keishabb(S) {
         const f = S.f;
         if (S.back && f.brb_done) return [['npc', 'normal', '毎朝、窓のすきまの海に、おはようって言ってるの。']];
@@ -10382,7 +10401,8 @@
     props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['tepui_rocks', 3300, 140], ['pebble_toad', 3620, 24], ['porter_basket', 1160, 55], ['triple_marker', 3960, 105, null, 1], ['rock_moss', 4550, 100]],
     buildings: [],
     npcs: [
-      { id: 'yanik', name: '荷運び見習いのヤニク', actor: 'chullo', x: 1000, face: 1 },
+      { id: 'yanik', name: '荷運び見習いのヤニク', actor: 'chullo', x: 1000, face: 1, when: (f, back) => !(back && f._end && f.rrm_done) },
+      { id: 'yanik2', name: '荷運び見習いのヤニク', actor: 'chullo', x: 350, face: 1, when: (f, back) => back && f._end && f.rrm_done }, // 見送り（帰り道）
       { id: 'tewa', name: 'テワじいさん', actor: 'andean_man', x: 2100, face: -1 },
       { id: 'helena', name: 'カエル学者のヘレナ', actor: 'researcher', x: 3150, face: -1 }
     ],
@@ -10391,6 +10411,9 @@
     weatherBack: { clear: 7, wind: 3 },
     animals: [['crow', 1500]],
     talk: {
+      yanik2(S) {
+        return [['me', '', '（山をおりる道の入り口で、ヤニクが、空の背負いかごを持って待っている）'], ['npc', 'normal', 'あの日の答え、ぼくも使ってるよ。「なんで荷運びになるの」って聞かれたら。'], ['npc', 'normal', '旅の人の荷物、ふもとまで、かつがせて。……見習いの、最初のお客さん。'], ['me', '', '（かばんをあずける。ヤニクが、うれしそうに、先に立って歩いていく）']];
+      },
       yanik(S) {
         const f = S.f;
         if (S.back && f.rrm_done) return [['npc', 'normal', 'あの日の答え、ぼくも使っていい？ ……おじいちゃんに「なんで荷運びになる」って聞かれて、そう言ったんだ。']];
@@ -10474,8 +10497,8 @@
       },
       querencia(S) {
         const f = S.f;
-        if (S.back && f.pmp_done) return [['me', '', '（朝の一本の木の下。草が、馬の形に、まるくへこんでいる）']];
-        if (S.back) return [['me', '', '（朝の一本の木の下。だれも、いない）']];
+        if (S.back && f.pmp_done) return [['me', '', '（朝の一本の木の下。草が、馬の形に、まるくへこんでいる）'], ['me', '', '（地平線まで、草と風。……モンゴーラの馬は、風の日には走らなかった。ここの馬は、風の中を帰ってくる）']];
+        if (S.back) return [['me', '', '（朝の一本の木の下。だれも、いない）'], ['me', '', '（地平線まで、草と風。……モンゴーラの馬は、風の日には走らなかった。ここの馬は、風の中を帰ってくる）']];
         if (f.pmp_done) return [['me', '', '（木の下で、ルナが、草を食べている）']];
         if (!(f.pmp_so && f.pmp_pa && f.pmp_an)) return [['me', '', '（地平線まで草原。そのまん中に、大きな木が一本だけ、立っている）']];
         f.pmp_done = true;
@@ -10549,7 +10572,7 @@
       { id: 'marco', name: '漁師のマルコ', actor: 'island_fisher', x: 2100, face: -1 },
       { id: 'ruben', name: '見まもり番のルベン', actor: 'ca_elder', x: 3150, face: -1 }
     ],
-    places: [{ id: 'burrow', name: '百一番の巣穴', x: 3950, verb: 'まつ' }],
+    places: [{ id: 'burrow', name: '百一番の巣穴', x: 3950, verb: 'まつ' }, { id: 'guardhut', name: '見まもり番の小屋', x: 900, verb: 'のぞく', when: (f, back) => back && f._end }], // 小屋は帰り道だけ
     weather: { clear: 6, wind: 4 },
     animals: [['crow', 1500]],
     talk: {
@@ -10579,6 +10602,10 @@
         if (f.ptb_ru) return [['npc', 'normal', 'あいつが帰らんかったら、わしも、番をやめる。']];
         f.ptb_ru = true;
         return [['npc', 'normal', '見まもり番のルベンだ。百一番に足環をつけたのは、わしだ。二十年前の、この浜でな。'], ['npc', 'normal', 'ペンギンも、年をとる。……あいつが帰らんかったら、わしも、番をやめようと思っとる。'], ['me', '', '（……花野の村の、ぼくの家の戸も、ぼくが帰るのを、待っているだろうか）']];
+      },
+      guardhut(S) {
+        const f = S.f;
+        return [['me', '', '（見まもり番の小屋の戸が、あいている。壁に、二十年ぶんの、帰ってきた日の表）'], ...(f.ptb_done ? [['me', '', '（いちばん新しい行。「百一番、帰る。ひな一羽」。字が、少しふるえている）']] : [['me', '', '（いちばん新しい行の「百一番」のところだけ、まだ、空いている）']]), ['me', '', '（……ぼくが帰る日も、だれかが、どこかに書くのだろうか）']];
       },
       burrow(S) {
         const f = S.f;
@@ -10719,7 +10746,7 @@
       { id: 'olga', name: '山小屋のオルガ', actor: 'mother', x: 2100, face: -1 },
       { id: 'cirilo', name: 'シリロじいさん', actor: 'hermit', x: 3150, face: -1 }
     ],
-    places: [{ id: 'windpass', name: '風の峠', x: 3950, verb: 'のぼる' }],
+    places: [{ id: 'windpass', name: '風の峠', x: 3950, verb: 'のぼる' }, { id: 'hutbook', name: '山小屋の帳面', x: 780, verb: 'よむ', when: (f, back) => back && f._end }], // 帳面は帰り道だけ
     weather: { wind: 8, clear: 2 },
     animals: [['horse_bay', 1600], ['crow', 2600]],
     talk: {
@@ -10749,6 +10776,10 @@
         if (f.pai_ci) return [['npc', 'normal', '向かい風の帰り道のほうが、好きだった。']];
         f.pai_ci = true;
         return [['npc', 'normal', 'シリロだ。五十年、朝は追い風で牧場に出て、夕方は向かい風で、家に帰った。'], ['npc', 'normal', '向かい風の帰り道のほうが、好きだった。……一歩ごとに、家が近づくのが、わかるからな。'], ['me', '', '（……帰り道は、向かい風になる。それでも、一歩ごとに、花野の村が近づく）']];
+      },
+      hutbook(S) {
+        const f = S.f;
+        return [['me', '', '（山小屋の戸が、きょうは、あけはなしてある。机の上に、泊まった人の帳面）'], ...(f.sbs_done ? [['me', '', '（いちばん新しい字。「西へ。足はいたい。でも、半分だけ信じて、歩く。イナ」）']] : [['me', '', '（いちばん新しい字。「西へ帰る。向かい風。家が近い」）']]), ['me', '', '（ぼくも、一行書く。「世界の果てから、西へ。ふるさとまで、あと193か国」）']];
       },
       windpass(S) {
         const f = S.f;
@@ -10878,7 +10909,8 @@
     buildings: [['lumber_hut', 1850, 0.7]],
     npcs: [
       { id: 'ina', name: '西へ行く旅人イナ', actor: 'backpacker', x: 1000, face: 1, when: (f, back) => !back },
-      { id: 'lucio', name: 'パン売りのルシオ', actor: 'boy_kite', x: 2100, face: -1 },
+      { id: 'lucio', name: 'パン売りのルシオ', actor: 'boy_kite', x: 2100, face: -1, when: (f, back) => !(back && f._end && f.sbs_done) },
+      { id: 'lucio2', name: 'パン売りのルシオ', actor: 'boy_kite', x: 520, face: 1, when: (f, back) => back && f._end && f.sbs_done }, // 見送り（帰り道）
       { id: 'gastonsb', name: 'さかいの番のガストン', actor: 'stationmaster', x: 3150, face: -1 }
     ],
     places: [{ id: 'crossing', name: 'さかいの小屋', x: 3950, verb: 'すれちがう' }],
@@ -10891,6 +10923,9 @@
         if (f.sbs_in) return [['npc', 'normal', 'まだ一日目なのに、もう、帰りたいの。']];
         f.sbs_in = true;
         return [['npc', 'normal', 'イナ。世界の果ての町から、きのう、歩きだしたの。ずっと西の、世界のはしの村まで、歩いてみたいの。'], ['npc', 'normal', 'でも、まだ一日目なのに、もう足がいたい。……帰りたい。'], ['npc', 'normal', 'あなた、むこうから来たんでしょう。どんな道？ ……行くと、何があるの？'], ['me', '', '（……ぼくの旅の、はじめの日みたいだ）']];
+      },
+      lucio2(S) {
+        return [['npc', 'normal', '西へ行く旅人が、みんな「半分だけ信じて」って言って通るんだ。旅の人のせいだよ。'], ['npc', 'normal', 'ねえ、さかいの柵まで、いっしょに歩かせて。こんどは、話のおわりを聞きたいんだ。'], ['me', '', '（パンをかじりながら、世界の果ての話をする。氷の壁が落ちた音のところで、柵に着いた）'], ['npc', 'normal', '……はじめて、おわりまで聞けた。つぎに来る旅の人に、話してあげるね。半分だけ信じてって。']];
       },
       lucio(S) {
         const f = S.f;
@@ -11073,6 +11108,28 @@
       }
     }
   });
+
+  // ---------------------------------------------------------------- 帰り道の「知られている」（設計書 第2節 原則7）
+  // 世界の果てからの帰り道で、ふるさとの手前の国に着くと、nono のうわさが先に届いている。
+  // 帰る順（チリーノ→ノルヴィーク→ブリテニア→サハリア→モンゴーラ→キャセイ）に、うわさが濃くなる。
+  // その国で最初に話しかけたときだけ、いつもの帰りの台詞の前に足す。最後はオランジェのゴンジ「半分だけ信じとくよ」。
+  const KNOWN = {
+    saka: ['mizuchi', f => [['npc', 'normal', '港の船乗りが話してたよ。世界の果てから、歩いて帰ってくる旅人がいるって。']]],
+    yuki: ['roujin', f => [['npc', 'normal', '東から来た船乗りが言うとった。世界の果てまで歩いた旅人が、こっちへ帰ってくると。'], ['npc', 'normal', '……おまえさんの、その靴の減りぐあい。ひょっとして、そうかね。']]],
+    kiri: ['elf', f => [f.sbs_done ? ['npc', 'normal', 'あんたが、あの旅の人ね。西へ行く娘さんが、霧の中で、あんたの話をしていったわ。'] : ['npc', 'normal', 'あんたが、あの旅の人ね。世界の果てから歩いて帰る人。霧より先に、うわさが着いたわ。']]],
+    suna: ['iwao', f => [['npc', 'normal', '……待て。花野の村の旅の人だろう。隊商が、あんたの話を運んできたぞ。']]],
+    kaze: ['hayate', f => [['npc', 'normal', 'nono、だったな。草原じゅう、あんたの話だ。風より先に、うわさが走っとる。']]],
+    koutou: ['teishu', f => [['npc', 'normal', 'nono じゃないか！ 都じゅう、あんたの話でもちきりだ。竜の背に乗って海を越えたって？'], ['me', '', '（……乗っていない。うわさは、ここでも、育っている）']]]
+  };
+  for (const [cid, [nid, lines]] of Object.entries(KNOWN)) {
+    const c = C.find(c => c.id === cid), fn = c.talk[nid];
+    c.talk[nid] = function (S) {
+      const L = fn.call(this, S) || [];
+      if (!(S.back && S.f._end) || S.f['kn_' + cid]) return L;
+      S.f['kn_' + cid] = true;
+      return [...lines(S.f), ...L];
+    };
+  }
 
   window.SEE_WORLD = { countries: C };
 })();

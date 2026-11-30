@@ -1,7 +1,7 @@
 == 国: ウィリアムナ（いちばん南の村）
 〔196番目の国／広さ 5 画面／夕暮れ／遠景 fjord_morning2〕
 〔天候：晴れ 50%、強風 30%、雪 20%〕
-〔建物：nordic_red、house_small、inn／小物：pine_snow、ship_rope、pine、signboard、yarn_map、pier〕
+〔建物：nordic_red、house_small、end_hostel／小物：pine_snow、ship_rope、pine、signboard、yarn_map、pier〕
 〔住人（西から）：ナウエル @1000、ヨランダばあちゃん @2100、宿のイダ @3150〕
 
 〔行き〕

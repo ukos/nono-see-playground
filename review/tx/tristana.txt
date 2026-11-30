@@ -1,7 +1,7 @@
 == 国: トリスタナ（いちばん遠い島）
 〔198番目の国／広さ 5 画面／夕暮れ／遠景 volcano〕
 〔天候：晴れ 50%、強風 40%、小雨 10%〕
-〔建物：house_small、nordic_red／小物：bush、stone_wall_low、haystack、memorial_stone、pier〕
+〔建物：house_small、tristan_cottage／小物：bush、stone_wall_low、haystack、memorial_stone、pier〕
 〔住人（西から）：エミリー @1000、郵便のジョイス @2100、ガーウッドじいさん @3150〕
 
 〔行き〕
