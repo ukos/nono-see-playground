@@ -170,7 +170,7 @@ const SEASONS = {
 };
 function seasonOf(c) {
   if (!st.flags._end || !c) return null;
-  return c.i >= 150 ? 'autumn' : c.i >= 100 ? 'winter' : c.i >= 50 ? 'late' : 'spring';
+  return c.i >= 151 ? 'autumn' : c.i >= 101 ? 'winter' : c.i >= 51 ? 'late' : 'spring';
 }
 const sfall = [];
 function drawSeason(c, dt, camDx) {
