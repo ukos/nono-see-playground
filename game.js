@@ -717,6 +717,7 @@ function frame(ts) {
   const v = busy ? 0 : ((st.keyR ? 1 : 0) - (st.keyL ? 1 : 0)) || st.auto;
   // 帰り道（世界の果てで折り返したあと）の走りは、住人のいない区間だけ早足になる。人や場所の近くでは、ふつうの走りにもどる
   const quiet = () => { const c = countryAt(st.x);
+    if (c.pace === 'pass') return !(c.gap && Math.abs(c.x0 + c.gap.x - st.x) < 500); // 通りすぎる国：人の近くでも早足のまま
     if (NPCS.some(n => n.c === c && present(n) && Math.abs(n.ax - st.x) < 320)) return false;
     return !(c.places || []).some(p => Math.abs(c.x0 + p.x - st.x) < 320) && !(c.gap && Math.abs(c.x0 + c.gap.x - st.x) < 500); };
   const runK = st.auto && st.run ? (st.flags._end && quiet() ? 4.2 : 1.9) : 1;
