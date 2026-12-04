@@ -1,0 +1,201 @@
+{"id":"hanano","name":"オランジェ","i":0,"go_sec":57,"go_talks":5,"go_lines":19,"back_sec":43.9,"back_talks":4,"back_lines":11,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/porter に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"take","name":"ジャポネ","i":1,"go_sec":81.7,"go_talks":5,"go_lines":19,"back_sec":31.6,"back_talks":4,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/kenta に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"koutou","name":"キャセイ","i":2,"go_sec":35.8,"go_talks":4,"go_lines":14,"back_sec":25.5,"back_talks":4,"back_lines":9,"back_same":0,"shikake":["知られている"],"errors":[],"notes":""}
+{"id":"kaze","name":"モンゴーラ","i":3,"go_sec":44.7,"go_talks":4,"go_lines":12,"back_sec":35.4,"back_talks":4,"back_lines":8,"back_same":0,"shikake":["知られている"],"errors":[],"notes":""}
+{"id":"iro","name":"インダスタン","i":4,"go_sec":30.3,"go_talks":4,"go_lines":16,"back_sec":21,"back_talks":4,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"suna","name":"サハリア","i":5,"go_sec":43.8,"go_talks":4,"go_lines":13,"back_sec":34.4,"back_talks":4,"back_lines":6,"back_same":0,"shikake":["知られている"],"errors":[],"notes":""}
+{"id":"shirakabe","name":"グレシア","i":6,"go_sec":68.2,"go_talks":5,"go_lines":15,"back_sec":30.8,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/envoy に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"kamome","name":"カモメ号","i":7,"go_sec":78,"go_talks":5,"go_lines":17,"back_sec":44.5,"back_talks":5,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kiri","name":"ブリテニア","i":8,"go_sec":60.5,"go_talks":5,"go_lines":18,"back_sec":48.2,"back_talks":4,"back_lines":7,"back_same":0,"shikake":["知られている"],"errors":[],"notes":"帰り: place/steps に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"yuki","name":"ノルヴィーク","i":9,"go_sec":39.6,"go_talks":3,"go_lines":14,"back_sec":27.9,"back_talks":3,"back_lines":8,"back_same":0,"shikake":["知られている"],"errors":[],"notes":""}
+{"id":"saka","name":"チリーノ","i":10,"go_sec":63.1,"go_talks":4,"go_lines":16,"back_sec":34.4,"back_talks":3,"back_lines":7,"back_same":0,"shikake":["知られている"],"errors":[],"notes":"帰り: npc/second に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"mizu","name":"シャムラ","i":11,"go_sec":57.8,"go_talks":6,"go_lines":22,"back_sec":36.6,"back_talks":6,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kazaguruma","name":"ネーデラ","i":12,"go_sec":67.2,"go_talks":5,"go_lines":13,"back_sec":38.8,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"shio","name":"ボリビアナ","i":13,"go_sec":33.8,"go_talks":4,"go_lines":14,"back_sec":31.2,"back_talks":4,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"mine","name":"ネパラ","i":14,"go_sec":34.7,"go_talks":4,"go_lines":15,"back_sec":31.7,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"budou","name":"イタリカ","i":15,"go_sec":45,"go_talks":4,"go_lines":13,"back_sec":32.7,"back_talks":4,"back_lines":11,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"asahi","name":"ケニアラ","i":16,"go_sec":63.8,"go_talks":3,"go_lines":13,"back_sec":26.2,"back_talks":3,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"medina","name":"マロッカ","i":17,"go_sec":107.5,"go_talks":8,"go_lines":27,"back_sec":45.9,"back_talks":7,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/nadi に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"blanco","name":"イスパーニャ","i":18,"go_sec":54.3,"go_talks":5,"go_lines":14,"back_sec":37.1,"back_talks":4,"back_lines":11,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: place/street に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"vyshyva","name":"ウクリーナ","i":19,"go_sec":46.4,"go_talks":4,"go_lines":11,"back_sec":21.8,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"pelican","name":"ペリカン号","i":20,"go_sec":67.5,"go_talks":4,"go_lines":16,"back_sec":31.8,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/sergei2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/sergei に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"bosporia","name":"ボスポリア","i":21,"go_sec":44.6,"go_talks":4,"go_lines":14,"back_sec":28.1,"back_talks":3,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/elif に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"samarka","name":"サマルカ","i":22,"go_sec":51.8,"go_talks":4,"go_lines":14,"back_sec":35.2,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/aziz2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/aziz に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"golmok","name":"コリアナ","i":23,"go_sec":28.2,"go_talks":5,"go_lines":15,"back_sec":36,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"laoria","name":"ラオリア","i":24,"go_sec":50.2,"go_talks":5,"go_lines":15,"back_sec":31.5,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/noi2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/noi に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"mehikana","name":"メヒカーナ","i":25,"go_sec":56.5,"go_talks":4,"go_lines":12,"back_sec":31.8,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"brazila","name":"ブラジーラ","i":26,"go_sec":82.7,"go_talks":6,"go_lines":20,"back_sec":40,"back_talks":6,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"polonia","name":"ポロニア","i":27,"go_sec":49.5,"go_talks":5,"go_lines":15,"back_sec":36.7,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kanadia","name":"カナディア","i":28,"go_sec":87.4,"go_talks":5,"go_lines":13,"back_sec":40.3,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"formosa","name":"フォルモサ","i":29,"go_sec":36.2,"go_talks":5,"go_lines":16,"back_sec":35.2,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"islanda","name":"アイスラ","i":30,"go_sec":53.4,"go_talks":5,"go_lines":15,"back_sec":35.3,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"malaya","name":"マラヤナ","i":31,"go_sec":45.3,"go_talks":4,"go_lines":20,"back_sec":24.2,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"yorka","name":"ニューヨルカ","i":32,"go_sec":59.4,"go_talks":5,"go_lines":15,"back_sec":21.1,"back_talks":4,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: place/bench2 に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"sakha","name":"シベリカ","i":33,"go_sec":26.6,"go_talks":4,"go_lines":13,"back_sec":44.2,"back_talks":4,"back_lines":11,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"jawa","name":"ジャワナ","i":34,"go_sec":44.5,"go_talks":5,"go_lines":17,"back_sec":32.1,"back_talks":5,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"boca","name":"アルゼンタ","i":35,"go_sec":28.7,"go_talks":5,"go_lines":16,"back_sec":33.6,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"bohemia","name":"ボヘミア","i":36,"go_sec":63.1,"go_talks":5,"go_lines":14,"back_sec":31.8,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"belarus","name":"ベラルシア","i":37,"go_sec":67.3,"go_talks":5,"go_lines":15,"back_sec":31.4,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/hanna3 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/hanna に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/hanna2 に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"scotia","name":"スコッティア","i":38,"go_sec":67.1,"go_talks":5,"go_lines":19,"back_sec":38.2,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/angus2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/angus に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"egypta","name":"エジプタ","i":39,"go_sec":39.5,"go_talks":4,"go_lines":17,"back_sec":28.4,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"eire","name":"エールランダ","i":40,"go_sec":51.4,"go_talks":4,"go_lines":14,"back_sec":44.9,"back_talks":4,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ethiopa","name":"エチオピナ","i":41,"go_sec":42.5,"go_talks":5,"go_lines":15,"back_sec":25.3,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kalaal","name":"グリーンラナ","i":42,"go_sec":40.5,"go_talks":5,"go_lines":12,"back_sec":34.2,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ozlana","name":"オーストラナ","i":43,"go_sec":50,"go_talks":4,"go_lines":19,"back_sec":29.1,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"huangsha","name":"ホアンシャナ","i":44,"go_sec":50.1,"go_talks":5,"go_lines":18,"back_sec":31.8,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hawaina","name":"ハワイナ","i":45,"go_sec":46.3,"go_talks":5,"go_lines":17,"back_sec":38.2,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"suomi","name":"フィンランダ","i":46,"go_sec":57.9,"go_talks":5,"go_lines":19,"back_sec":33.7,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/aino2 に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"lisboa","name":"ポルトガーナ","i":47,"go_sec":41.2,"go_talks":5,"go_lines":16,"back_sec":25,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"fjordia","name":"ノルウェーナ","i":48,"go_sec":35.9,"go_talks":6,"go_lines":17,"back_sec":40.4,"back_talks":6,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"arabia","name":"アラビアナ","i":49,"go_sec":38.8,"go_talks":5,"go_lines":18,"back_sec":29.2,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hungaria","name":"ハンガリナ","i":50,"go_sec":48.9,"go_talks":4,"go_lines":11,"back_sec":30.9,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"peruna","name":"ペルーナ","i":51,"go_sec":49.4,"go_talks":4,"go_lines":11,"back_sec":20.2,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"danmarka","name":"デンマルカ","i":52,"go_sec":22.2,"go_talks":4,"go_lines":15,"back_sec":27.8,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"samoana","name":"サモアナ","i":53,"go_sec":54,"go_talks":4,"go_lines":15,"back_sec":28.6,"back_talks":3,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/anna_n に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"vietna","name":"ベトナ","i":54,"go_sec":35.9,"go_talks":5,"go_lines":15,"back_sec":32.8,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"swissa","name":"スイシア","i":55,"go_sec":25.3,"go_talks":4,"go_lines":11,"back_sec":32.9,"back_talks":4,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kiwia","name":"ニュージーラ","i":56,"go_sec":51.9,"go_talks":5,"go_lines":16,"back_sec":26.8,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"wiena","name":"オーストリカ","i":57,"go_sec":35.6,"go_talks":4,"go_lines":12,"back_sec":29.7,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"maltia","name":"マルティア","i":58,"go_sec":46.2,"go_talks":5,"go_lines":16,"back_sec":31.4,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"persia","name":"ペルシャナ","i":59,"go_sec":42.2,"go_talks":4,"go_lines":15,"back_sec":27.2,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kubana","name":"キューバナ","i":60,"go_sec":42.3,"go_talks":4,"go_lines":16,"back_sec":33.9,"back_talks":5,"back_lines":10,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/rosacu2 に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"namibia","name":"ナミビナ","i":61,"go_sec":46.3,"go_talks":4,"go_lines":14,"back_sec":28.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tunisia","name":"チュニジナ","i":62,"go_sec":49.4,"go_talks":5,"go_lines":19,"back_sec":34.2,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"bhutan","name":"ブータナ","i":63,"go_sec":41.9,"go_talks":4,"go_lines":16,"back_sec":24.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"georgia","name":"ジョージナ","i":64,"go_sec":42.3,"go_talks":4,"go_lines":17,"back_sec":24.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kazakh","name":"カザフナ","i":65,"go_sec":48.1,"go_talks":4,"go_lines":15,"back_sec":28.9,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"papua","name":"パプアナ","i":66,"go_sec":46.2,"go_talks":4,"go_lines":16,"back_sec":25.2,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"pilipina","name":"フィリピナ","i":67,"go_sec":41.9,"go_talks":4,"go_lines":14,"back_sec":31,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"belgica","name":"ベルギカ","i":68,"go_sec":49.2,"go_talks":5,"go_lines":18,"back_sec":32.3,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"rapanui","name":"ラパヌイナ","i":69,"go_sec":33.1,"go_talks":4,"go_lines":13,"back_sec":30.7,"back_talks":5,"back_lines":12,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/moana に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"ryukyu","name":"リュウキュア","i":70,"go_sec":52.6,"go_talks":5,"go_lines":16,"back_sec":27,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"catalna","name":"カタルナ","i":71,"go_sec":52.2,"go_talks":4,"go_lines":14,"back_sec":28.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ecuadra","name":"エクアドラ","i":72,"go_sec":46.7,"go_talks":4,"go_lines":14,"back_sec":25.3,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hrvata","name":"クロアチナ","i":73,"go_sec":52.5,"go_talks":4,"go_lines":14,"back_sec":36.8,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"mallorca","name":"マヨルカナ","i":74,"go_sec":69.8,"go_talks":6,"go_lines":15,"back_sec":37.7,"back_talks":6,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sverige","name":"スヴェリア","i":75,"go_sec":31.8,"go_talks":5,"go_lines":16,"back_sec":32.3,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"senegal","name":"セネガラ","i":76,"go_sec":52.9,"go_talks":5,"go_lines":16,"back_sec":30.4,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"romania","name":"ルマーニア","i":77,"go_sec":47.1,"go_talks":5,"go_lines":13,"back_sec":32.1,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ceylona","name":"セイロナ","i":78,"go_sec":25.5,"go_talks":3,"go_lines":15,"back_sec":17.9,"back_talks":3,"back_lines":6,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/nimal2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/nimal に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"myanma","name":"ミャンマナ","i":79,"go_sec":25.1,"go_talks":4,"go_lines":15,"back_sec":21,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"armenia","name":"アルメニナ","i":80,"go_sec":50,"go_talks":4,"go_lines":14,"back_sec":30,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"parisia","name":"パリジア","i":81,"go_sec":51.7,"go_talks":4,"go_lines":15,"back_sec":21.1,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"trinida","name":"トリニダ","i":82,"go_sec":42.2,"go_talks":4,"go_lines":16,"back_sec":30.1,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"latvia","name":"ラトヴィナ","i":83,"go_sec":43.3,"go_talks":4,"go_lines":14,"back_sec":30.3,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"madagasca","name":"マダガスカ","i":84,"go_sec":42,"go_talks":4,"go_lines":16,"back_sec":28.9,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"guatema","name":"グアテマナ","i":85,"go_sec":45,"go_talks":5,"go_lines":16,"back_sec":29,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/sofi_gt に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"bulgara","name":"ブルガリナ","i":86,"go_sec":47.1,"go_talks":5,"go_lines":16,"back_sec":30.4,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"botswa","name":"ボツワナ","i":87,"go_sec":43.9,"go_talks":4,"go_lines":15,"back_sec":28.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"doitsuna","name":"ドイチナ","i":88,"go_sec":43.8,"go_talks":4,"go_lines":15,"back_sec":28.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ghana","name":"ガーナナ","i":89,"go_sec":25.2,"go_talks":4,"go_lines":17,"back_sec":20.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"petrana","name":"ペトラナ","i":90,"go_sec":53.2,"go_talks":5,"go_lines":17,"back_sec":36,"back_talks":4,"back_lines":7,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/khalid3 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/khalid に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/khalid2 に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"fijina","name":"フィジナ","i":91,"go_sec":39.6,"go_talks":4,"go_lines":15,"back_sec":28,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tanzania","name":"タンザニナ","i":92,"go_sec":25.2,"go_talks":4,"go_lines":17,"back_sec":20.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hellas","name":"ヘラーシア","i":93,"go_sec":27.1,"go_talks":3,"go_lines":12,"back_sec":19.9,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":"行き: npc/nikos に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"nigeria","name":"ナイジェリナ","i":94,"go_sec":44.2,"go_talks":4,"go_lines":17,"back_sec":28.4,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kambojina","name":"カンボジナ","i":95,"go_sec":58.5,"go_talks":5,"go_lines":19,"back_sec":28.4,"back_talks":4,"back_lines":7,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/srey2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/sok に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/srey に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"malina","name":"マリナ","i":96,"go_sec":69.7,"go_talks":6,"go_lines":17,"back_sec":31.4,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":"帰り: npc/amadou に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/nene に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"albania","name":"アルバニナ","i":97,"go_sec":68.2,"go_talks":6,"go_lines":19,"back_sec":32.8,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/agron に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"omana","name":"オマーナ","i":98,"go_sec":37.3,"go_talks":4,"go_lines":13,"back_sec":32,"back_talks":5,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/rashid に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"yemena","name":"イエメナ","i":99,"go_sec":37.2,"go_talks":5,"go_lines":18,"back_sec":27.5,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"estonia","name":"エストニナ","i":100,"go_sec":48.3,"go_talks":5,"go_lines":16,"back_sec":28.6,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"jamaica","name":"ジャマイカナ","i":101,"go_sec":44.2,"go_talks":6,"go_lines":19,"back_sec":38.3,"back_talks":6,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"azerba","name":"アゼルバイナ","i":102,"go_sec":58.2,"go_talks":5,"go_lines":17,"back_sec":31.9,"back_talks":5,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"lietuva","name":"リトアニナ","i":103,"go_sec":32.9,"go_talks":4,"go_lines":14,"back_sec":35.4,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"pakista","name":"パキスタナ","i":104,"go_sec":34.6,"go_talks":4,"go_lines":16,"back_sec":33.7,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"colombina","name":"コロンビナ","i":105,"go_sec":29.9,"go_talks":5,"go_lines":17,"back_sec":29.9,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"quebeca","name":"ケベッカ","i":106,"go_sec":29.5,"go_talks":4,"go_lines":16,"back_sec":39.2,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/chloepapa に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"uruguana","name":"ウルグアナ","i":107,"go_sec":43.2,"go_talks":5,"go_lines":18,"back_sec":23.6,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/tomas に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"bosna","name":"ボスニナ","i":108,"go_sec":43.7,"go_talks":6,"go_lines":20,"back_sec":41,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/emir に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"banglana","name":"バングラナ","i":109,"go_sec":27.6,"go_talks":4,"go_lines":14,"back_sec":31.3,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"slovena","name":"スロヴェナ","i":110,"go_sec":33.8,"go_talks":5,"go_lines":18,"back_sec":39,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kirgina","name":"キルギナ","i":111,"go_sec":29.6,"go_talks":4,"go_lines":15,"back_sec":35.5,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/nurai に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"vanuana","name":"ヴァヌアナ","i":112,"go_sec":27.5,"go_talks":4,"go_lines":15,"back_sec":36.4,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ivorina","name":"アイヴォリナ","i":113,"go_sec":27.6,"go_talks":5,"go_lines":16,"back_sec":36.5,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sicilina","name":"シチリナ","i":114,"go_sec":23.6,"go_talks":4,"go_lines":14,"back_sec":28.9,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"balina","name":"バリナ","i":115,"go_sec":27.3,"go_talks":4,"go_lines":15,"back_sec":33.6,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"wales","name":"ウェールナ","i":116,"go_sec":27.6,"go_talks":4,"go_lines":14,"back_sec":33.9,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"atacama","name":"アタカマナ","i":117,"go_sec":27.2,"go_talks":4,"go_lines":15,"back_sec":33.8,"back_talks":4,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"maldiva","name":"モルディナ","i":118,"go_sec":27.3,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"alaskana","name":"アラスカナ","i":119,"go_sec":44.7,"go_talks":5,"go_lines":17,"back_sec":35.9,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/nanuq に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"feroa","name":"フェロナ","i":120,"go_sec":27.8,"go_talks":4,"go_lines":16,"back_sec":36.7,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kameruna","name":"カメルナ","i":121,"go_sec":27.4,"go_talks":4,"go_lines":16,"back_sec":32.5,"back_talks":4,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sakurajima","name":"サクラジマ","i":122,"go_sec":27.4,"go_talks":4,"go_lines":13,"back_sec":33.6,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"slovakina","name":"スロヴァキナ","i":123,"go_sec":27.7,"go_talks":5,"go_lines":17,"back_sec":36.3,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tongana","name":"トンガナ","i":124,"go_sec":27.8,"go_talks":4,"go_lines":15,"back_sec":34,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"costarina","name":"コスタリナ","i":125,"go_sec":27.5,"go_talks":4,"go_lines":14,"back_sec":33.8,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"singapora","name":"シンガポーナ","i":126,"go_sec":27.8,"go_talks":4,"go_lines":14,"back_sec":33.7,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"zanzibana","name":"ザンジバナ","i":127,"go_sec":32.9,"go_talks":4,"go_lines":14,"back_sec":34.2,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"puertorica","name":"プエルトリカ","i":128,"go_sec":28.2,"go_talks":5,"go_lines":17,"back_sec":35.9,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"lesotona","name":"レソトナ","i":129,"go_sec":27.4,"go_talks":4,"go_lines":14,"back_sec":36.4,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"turkmena","name":"トルクメナ","i":130,"go_sec":33.4,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"luxemba","name":"ルクセンナ","i":131,"go_sec":27.5,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"rwandana","name":"ルワンダナ","i":132,"go_sec":46.9,"go_talks":5,"go_lines":16,"back_sec":35.2,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/aline に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"seychella","name":"セイシェルナ","i":133,"go_sec":27.4,"go_talks":4,"go_lines":14,"back_sec":31.4,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"lamuna","name":"ラムナ","i":134,"go_sec":29.2,"go_talks":4,"go_lines":14,"back_sec":36.6,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/zmama に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"nicaragua","name":"ニカラグナ","i":135,"go_sec":27.3,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"bruneina","name":"ブルネイナ","i":136,"go_sec":29.9,"go_talks":4,"go_lines":14,"back_sec":36,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/halima に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"ugandana","name":"ウガンダナ","i":137,"go_sec":28.9,"go_talks":4,"go_lines":15,"back_sec":33.7,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"burkina","name":"ブルキナ","i":138,"go_sec":27.3,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ohrida","name":"オフリダ","i":139,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.5,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"paraguana","name":"パラグアナ","i":140,"go_sec":33.8,"go_talks":5,"go_lines":17,"back_sec":39.1,"back_talks":5,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"pamira","name":"パミーラ","i":141,"go_sec":41.9,"go_talks":4,"go_lines":14,"back_sec":33.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"moldova","name":"モルドヴナ","i":142,"go_sec":30.9,"go_talks":4,"go_lines":14,"back_sec":35.5,"back_talks":5,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/ionmo に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"haitina","name":"ハイチナ","i":143,"go_sec":45.8,"go_talks":5,"go_lines":17,"back_sec":37.2,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/lovely に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"jejuna","name":"チェジュナ","i":144,"go_sec":27.4,"go_talks":4,"go_lines":14,"back_sec":33.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sardina","name":"サルディナ","i":145,"go_sec":43.2,"go_talks":5,"go_lines":18,"back_sec":35,"back_talks":5,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"azorena","name":"アソレナ","i":146,"go_sec":29.1,"go_talks":4,"go_lines":14,"back_sec":38.3,"back_talks":5,"back_lines":9,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/manuelao に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"venezuena","name":"ベネズエナ","i":147,"go_sec":27.1,"go_talks":4,"go_lines":14,"back_sec":33.4,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"malawina","name":"マラウィナ","i":148,"go_sec":27.4,"go_talks":4,"go_lines":15,"back_sec":33.7,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"bahrena","name":"バーレナ","i":149,"go_sec":26.4,"go_talks":4,"go_lines":15,"back_sec":32,"back_talks":4,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"mzabna","name":"ムザブナ","i":150,"go_sec":27.3,"go_talks":4,"go_lines":15,"back_sec":36.3,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"gabona","name":"ガボナ","i":151,"go_sec":27.3,"go_talks":4,"go_lines":14,"back_sec":33,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"dubaina","name":"ドバイナ","i":152,"go_sec":27.4,"go_talks":4,"go_lines":15,"back_sec":36.2,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"djibona","name":"ジブチナ","i":153,"go_sec":27.3,"go_talks":4,"go_lines":15,"back_sec":33.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"shingetta","name":"シンゲティナ","i":154,"go_sec":27.7,"go_talks":4,"go_lines":15,"back_sec":33.4,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sudana","name":"スーダナ","i":155,"go_sec":27,"go_talks":4,"go_lines":15,"back_sec":33.1,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"zambina","name":"ザンビナ","i":156,"go_sec":26.9,"go_talks":4,"go_lines":14,"back_sec":33.2,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"lebanona","name":"レバノナ","i":157,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"aralina","name":"アラリナ","i":158,"go_sec":27.1,"go_talks":4,"go_lines":14,"back_sec":33.5,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"mumbaina","name":"ムンバイナ","i":159,"go_sec":27,"go_talks":4,"go_lines":15,"back_sec":33.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"ladakia","name":"ラダキア","i":160,"go_sec":26.9,"go_talks":4,"go_lines":14,"back_sec":33.2,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hongkona","name":"ホンコナ","i":161,"go_sec":35.3,"go_talks":4,"go_lines":13,"back_sec":33.1,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"delhina","name":"デリナ","i":162,"go_sec":27.4,"go_talks":4,"go_lines":15,"back_sec":35.9,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"keralana","name":"ケララナ","i":163,"go_sec":33,"go_talks":4,"go_lines":12,"back_sec":33.5,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tashkenta","name":"タシケンタ","i":164,"go_sec":27.4,"go_talks":4,"go_lines":15,"back_sec":33.4,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"almatina","name":"アルマティナ","i":165,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.4,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"kathmana","name":"カトマンズナ","i":166,"go_sec":27.1,"go_talks":4,"go_lines":14,"back_sec":33.3,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"bugisana","name":"ブギサナ","i":167,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"marshana","name":"マーシャナ","i":168,"go_sec":33,"go_talks":4,"go_lines":15,"back_sec":36,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"yapna","name":"ヤップナ","i":169,"go_sec":34,"go_talks":4,"go_lines":14,"back_sec":33.2,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"kiribatina","name":"キリバティナ","i":170,"go_sec":27.3,"go_talks":4,"go_lines":15,"back_sec":33.3,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tuvaluna","name":"ツバルナ","i":171,"go_sec":27.1,"go_talks":4,"go_lines":14,"back_sec":35.9,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"nauruna","name":"ナウルナ","i":172,"go_sec":27,"go_talks":4,"go_lines":13,"back_sec":33.3,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tahitina","name":"タヒチナ","i":173,"go_sec":33,"go_talks":4,"go_lines":14,"back_sec":36,"back_talks":4,"back_lines":5,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"pitcairna","name":"ピトケアナ","i":174,"go_sec":27.4,"go_talks":4,"go_lines":14,"back_sec":33.3,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"galapagona","name":"ガラパゴナ","i":175,"go_sec":27.1,"go_talks":4,"go_lines":13,"back_sec":36,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tokelauna","name":"トケラウナ","i":176,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.3,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"albatross","name":"アルバトロス号","i":177,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.4,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"dominicana","name":"ドミニカナ","i":178,"go_sec":44.3,"go_talks":4,"go_lines":14,"back_sec":34.6,"back_talks":5,"back_lines":7,"back_same":0,"shikake":["帰りにしか開かない場所"],"errors":[],"notes":"行き: place/treehut に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"guianana","name":"ギアナナ","i":179,"go_sec":27,"go_talks":4,"go_lines":13,"back_sec":33.3,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"panamana","name":"パナマナ","i":180,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.6,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"barbadona","name":"バルバドナ","i":181,"go_sec":31.8,"go_talks":4,"go_lines":15,"back_sec":39.1,"back_talks":4,"back_lines":7,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/keishabb2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/keishabb に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"belizena","name":"ベリーズナ","i":182,"go_sec":27.1,"go_talks":4,"go_lines":14,"back_sec":33.2,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"hondurana","name":"ホンジュラナ","i":183,"go_sec":27.2,"go_talks":4,"go_lines":13,"back_sec":33.5,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"quisqueyana","name":"キスケヤナ","i":184,"go_sec":27.2,"go_talks":4,"go_lines":12,"back_sec":33.3,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"bahamana","name":"バハマナ","i":185,"go_sec":27.1,"go_talks":4,"go_lines":13,"back_sec":36.1,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"surinana","name":"スリナナ","i":186,"go_sec":27.1,"go_talks":4,"go_lines":13,"back_sec":33.4,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"roraimana","name":"ロライマナ","i":187,"go_sec":31.6,"go_talks":4,"go_lines":15,"back_sec":39.1,"back_talks":4,"back_lines":7,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/yanik2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/yanik に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"pampana","name":"パンパナ","i":188,"go_sec":27.2,"go_talks":4,"go_lines":14,"back_sec":33.3,"back_talks":4,"back_lines":5,"back_same":0,"shikake":["思い出す一行"],"errors":[],"notes":""}
+{"id":"gaimana","name":"ガイマナ","i":189,"go_sec":32.9,"go_talks":4,"go_lines":13,"back_sec":35.9,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"tombona","name":"トンボナ","i":190,"go_sec":51.7,"go_talks":4,"go_lines":13,"back_sec":34.6,"back_talks":5,"back_lines":7,"back_same":0,"shikake":["帰りにしか開かない場所"],"errors":[],"notes":"行き: place/guardhut に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"peritona","name":"ペリトナ","i":191,"go_sec":27,"go_talks":4,"go_lines":14,"back_sec":33.4,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"chiloena","name":"チロエナ","i":192,"go_sec":29,"go_talks":4,"go_lines":14,"back_sec":35.2,"back_talks":5,"back_lines":8,"back_same":0,"shikake":[],"errors":[],"notes":"行き: npc/lalo に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"painena","name":"パイネナ","i":193,"go_sec":54.3,"go_talks":4,"go_lines":13,"back_sec":39.1,"back_talks":5,"back_lines":7,"back_same":0,"shikake":["帰りにしか開かない場所"],"errors":[],"notes":"行き: place/hutbook に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"calafatena","name":"カラファテナ","i":194,"go_sec":34.1,"go_talks":4,"go_lines":14,"back_sec":33.2,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"williamna","name":"ウィリアムナ","i":195,"go_sec":27.4,"go_talks":4,"go_lines":12,"back_sec":36,"back_talks":4,"back_lines":4,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"sebastiana","name":"セバスチャナ","i":196,"go_sec":31.2,"go_talks":4,"go_lines":14,"back_sec":36,"back_talks":3,"back_lines":6,"back_same":0,"shikake":["見送り"],"errors":[],"notes":"行き: npc/lucio2 に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/ina に話しかけられず(出現条件外か、別の対象に遮られている可能性) / 帰り: npc/lucio に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"tristana","name":"トリスタナ","i":197,"go_sec":35.2,"go_talks":4,"go_lines":14,"back_sec":33,"back_talks":3,"back_lines":3,"back_same":0,"shikake":[],"errors":[],"notes":"帰り: npc/emily に話しかけられず(出現条件外か、別の対象に遮られている可能性)"}
+{"id":"kapuna","name":"ケープナ","i":198,"go_sec":25.4,"go_talks":3,"go_lines":14,"back_sec":17.9,"back_talks":3,"back_lines":6,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"fuegina","name":"フエギナ","i":199,"go_sec":16.2,"go_talks":3,"go_lines":12,"back_sec":61.4,"back_talks":4,"back_lines":7,"back_same":0,"shikake":[],"errors":[],"notes":""}
+{"id":"_summary","go_total_sec":7910.2,"back_total_sec":6561.1,"long_back":["rapanui","hanano","budou","blanco","sakha","take","iro","mizu","eire","swissa"],"pass_through":["tristana"],"season_ok":true,"epilogue_letters":5,"bugs":["?: reqfail: https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap"]}
