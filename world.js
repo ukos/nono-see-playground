@@ -10396,7 +10396,7 @@
 
 // ---------------------------------------------------------------- 188 三つの国のさかいの石（なぜ歩くのかに、答える）
   C.push({
-    id: 'roraimana', pace: 'dense', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'sea_of_clouds_night', timeBack: 'dusk', map: [5.2, -60.8],
+    id: 'roraimana', pace: 'dense', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'tepui_fog', farBack: 'tepui_dusk', timeBack: 'dusk', map: [5.2, -60.8],
     hill: '#4a4a40', ground: ['#5a5a50', '#3a3a30', '#6a6a60'], tint: 'rgba(225,230,240,.10)', bscale: 1.0,
     props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['tepui_rocks', 3300, 140], ['pebble_toad', 3620, 24], ['porter_basket', 1160, 55], ['triple_marker', 3960, 105, null, 1], ['rock_moss', 4550, 100]],
     buildings: [],
