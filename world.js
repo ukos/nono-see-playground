@@ -43,7 +43,7 @@
 
   // ---------------------------------------------------------------- 1 噂の確かめ（証言を集めて、自分の目で見る）
   C.push({
-    id: 'hanano', shape: 'うわさを確かめに行く', name: 'オランジェ', sub: '花野の村', screens: 7, far: 'flower', mid: 'trees',
+    id: 'hanano', pace: 'dense', shape: 'うわさを確かめに行く', name: 'オランジェ', sub: '花野の村', screens: 7, far: 'flower', mid: 'trees',
     map: [46, 2], // 世界地図の位置（緯度, 経度）
     hill: '#1e2a2a', ground: ['#5d8a55', '#3e5a3c', '#6b5a45'], tint: 'rgba(80,40,90,.10)', bscale: 1.6,
     props: [['tree_green', 450, 260], ['bush_berry', 1050, 90], ['tree_autumn', 1980, 250], ['stump', 2950, 70], ['rock_moss', 3700, 110], ['tree_green', 4300, 280], ['pine', 4700, 300]],
@@ -115,7 +115,7 @@
 
   // ---------------------------------------------------------------- 2 下手な手伝い（旅人の曲がった一列が、だれかの帰る口実になる）
   C.push({
-    id: 'take', shape: '旅人の失敗が役に立つ', name: 'ジャポネ', sub: '棚田の里', time: 'morning', screens: 5, far: 'rice_terraces_morning',
+    id: 'take', pace: 'dense', shape: '旅人の失敗が役に立つ', name: 'ジャポネ', sub: '棚田の里', time: 'morning', screens: 5, far: 'rice_terraces_morning',
     map: [36, 138], // 世界地図の位置（緯度, 経度）
     hill: '#1f2a22', ground: ['#5f8a4a', '#3a5034', '#7a6a50'], tint: 'rgba(40,60,40,.04)', bscale: 1.05,
     props: [['lantern_pole', 200, 250], ['stone_lantern', 1300, 170], ['pine', 2150, 300], ['stone_lantern', 3150, 170], ['jp_castle', 4300, 430]],
@@ -181,7 +181,7 @@
   
 // ---------------------------------------------------------------- 3 二重の秘密（うそをついている人と、気づかないふりの人）
   C.push({
-    id: 'koutou', shape: '二重の秘密', name: 'キャセイ', sub: '紅灯の都', time: 'night', screens: 6, far: 'mystic_night',
+    id: 'koutou', pace: 'dense', shape: '二重の秘密', name: 'キャセイ', sub: '紅灯の都', time: 'night', screens: 6, far: 'mystic_night',
     map: [30, 110], // 世界地図の位置（緯度, 経度）
     hill: '#2a1e26', ground: ['#6a7a4a', '#4a3e34', '#8a7258'], tint: 'rgba(40,20,80,.10)', bscale: 1.3,
     props: [['tree_old_roots', 700, 260], ['pine', 2900, 280], ['stone_lantern', 4000, 150], ['river_steps', 2100, 170]],
@@ -228,7 +228,7 @@
 
   // ---------------------------------------------------------------- 4 歩くことが話になる（旅人が知らずに羊を連れて帰る）
   C.push({
-    id: 'kaze', shape: '歩くこと自体が解決', name: 'モンゴーラ', sub: '風の草原', screens: 6, far: 'highland',
+    id: 'kaze', pace: 'dense', shape: '歩くこと自体が解決', name: 'モンゴーラ', sub: '風の草原', screens: 6, far: 'highland',
     map: [47, 104], // 世界地図の位置（緯度, 経度）
     hill: '#243024', ground: ['#7aa05a', '#4a6a3a', '#8a7a5a'], tint: 'rgba(60,80,40,.06)', bscale: 1.0,
     props: [['rock', 600, 90], ['bush', 2000, 80], ['tower_ivy', 3100, 340], ['rock2', 5200, 100]],
@@ -277,7 +277,7 @@
 
   // ---------------------------------------------------------------- 5 話が市場を一周する（旅人の話が、知らない話になって戻ってくる）
   C.push({
-    id: 'iro', shape: '話が育って戻る', name: 'インダスタン', sub: '色の都', screens: 6, far: 'twilight',
+    id: 'iro', pace: 'dense', shape: '話が育って戻る', name: 'インダスタン', sub: '色の都', screens: 6, far: 'twilight',
     map: [25, 78], // 世界地図の位置（緯度, 経度）
     hill: '#2e2018', ground: ['#8a8a4a', '#6a4a30', '#a08060'], tint: 'rgba(140,80,30,.08)', bscale: 1.0,
     props: [['palm', 300, 300], ['palm', 2250, 320], ['bush_berry', 4200, 90]],
@@ -338,7 +338,7 @@
   
 // ---------------------------------------------------------------- 6 水の行方を調べる（足あとで真相を見る）
   C.push({
-    id: 'suna', shape: '手がかりで謎を解く', name: 'サハリア', sub: '砂の国', time: 'night', screens: 5, far: 'oasis_night', fore: false,
+    id: 'suna', pace: 'dense', shape: '手がかりで謎を解く', name: 'サハリア', sub: '砂の国', time: 'night', screens: 5, far: 'oasis_night', fore: false,
     map: [24, 10], // 世界地図の位置（緯度, 経度）
     hill: '#3a2a20', ground: ['#c8a46a', '#a07a4a', '#b89064'], tint: 'rgba(30,30,90,.06)', bscale: 1.0,
     props: [['cactus', 300, 140], ['palm', 900, 300], ['pyramid', 1780, 300], ['desert_temple', 4200, 320], ['stone_well', 4000, 100]],
@@ -511,7 +511,7 @@
   
 // ---------------------------------------------------------------- 8 霧（追っている者が、追われていた）
   C.push({
-    id: 'kiri', shape: '追う者が追われていた', name: 'ブリテニア', sub: '霧の島', time: 'morning', screens: 7, far: 'cliffs_morning', mid: 'trees',
+    id: 'kiri', pace: 'dense', shape: '追う者が追われていた', name: 'ブリテニア', sub: '霧の島', time: 'morning', screens: 7, far: 'cliffs_morning', mid: 'trees',
     map: [54, -2], // 世界地図の位置（緯度, 経度）
     hill: '#1c2430', ground: ['#4a6a4a', '#34443a', '#6a6a60'], tint: 'rgba(60,70,100,.08)', bscale: 1.0,
     props: [['tower_ivy', 3100, 380], ['rune_stone', 4100, 110], ['tree_dead', 4600, 260], ['stone_chapel', 6100, 360]],
@@ -566,7 +566,7 @@
 
   // ---------------------------------------------------------------- 9 火を分ける（頼まれて、最後の窓に灯りを届ける）
   C.push({
-    id: 'yuki', shape: '依頼の相手が依頼者本人', name: 'ノルヴィーク', sub: '雪の村', time: 'night', screens: 5, far: 'aurora_night', fore: false,
+    id: 'yuki', pace: 'dense', shape: '依頼の相手が依頼者本人', name: 'ノルヴィーク', sub: '雪の村', time: 'night', screens: 5, far: 'aurora_night', fore: false,
     map: [62, 10], // 世界地図の位置（緯度, 経度）
     hill: '#3a4458', ground: ['#e8eef4', '#c4ccd8', '#a8b0bc'], tint: 'rgba(120,140,190,.08)', bscale: 1.0,
     props: [['pine_snow', 300, 300], ['tree_snow', 2900, 300], ['pine_snow', 4400, 320]],
@@ -611,7 +611,7 @@
 
   // ---------------------------------------------------------------- 10 落とし物の持ち主探し（色の町で、色を手がかりに）
   C.push({
-    id: 'saka', shape: '落とし物の持ち主探し', name: 'チリーノ', sub: '坂の港', screens: 7, far: 'volcano',
+    id: 'saka', pace: 'dense', shape: '落とし物の持ち主探し', name: 'チリーノ', sub: '坂の港', screens: 7, far: 'volcano',
     map: [-33, -71], // 世界地図の位置（緯度, 経度）
     hill: '#2a2030', ground: ['#7a9a5a', '#5a4a3a', '#9a8a70'], tint: 'rgba(120,60,80,.06)', bscale: 1.05,
     props: [['palm', 2650, 300], ['step_pyramid', 5800, 360], ['cactus', 6300, 140]],
@@ -666,7 +666,7 @@
 
   // ---------------------------------------------------------------- 11 届いた荷（オランジェから同じ道を来たもの）
   C.push({
-    id: 'mizu', shape: '遠い国からの荷が届く', name: 'シャムラ', sub: '水上の町', time: 'noon', screens: 7, far: 'mangrove_noon',
+    id: 'mizu', pace: 'dense', shape: '遠い国からの荷が届く', name: 'シャムラ', sub: '水上の町', time: 'noon', screens: 7, far: 'mangrove_noon',
     map: [14, 100], // 世界地図の位置（緯度, 経度）
     hill: '#1e2a26', ground: ['#5a7a4a', '#4a3e30', '#7a6a54'], tint: 'rgba(40,90,80,.03)', bscale: 1.05,
     props: [['reeds', 3300, 120], ['palm', 4100, 320], ['jungle_temple_tree', 6000, 400]],
@@ -792,7 +792,7 @@
 
   // ---------------------------------------------------------------- 13 祈りがぶつかる（雨を待つ人が、降るなと願う人に雨を知らせる）
   C.push({
-    id: 'shio', shape: '対立する二人を旅人がつなぐ', name: 'ボリビアナ', sub: '塩の湖', time: 'noon', screens: 6, far: 'salt_lake_noon', fore: false,
+    id: 'shio', pace: 'dense', shape: '対立する二人を旅人がつなぐ', name: 'ボリビアナ', sub: '塩の湖', time: 'noon', screens: 6, far: 'salt_lake_noon', fore: false,
     map: [-20, -67], // 世界地図の位置（緯度, 経度）
     hill: '#b8b0a8', ground: ['#e8e4dc', '#d4cec4', '#c8beb0'], tint: 'rgba(200,220,255,.04)', bscale: 1.0,
     props: [['cactus', 600, 150], ['rock', 2200, 80], ['rock2', 4600, 100], ['salt_pile', 3950, 90, (f, back) => !back && !f.saltSaved]],
@@ -892,7 +892,7 @@
 
   // ---------------------------------------------------------------- 15 人ちがい（名人だと思われた旅人）
   C.push({
-    id: 'budou', shape: '人ちがい', name: 'イタリカ', sub: 'ぶどうの丘', time: 'morning', screens: 6, far: 'vineyard_morning',
+    id: 'budou', pace: 'dense', shape: '人ちがい', name: 'イタリカ', sub: 'ぶどうの丘', time: 'morning', screens: 6, far: 'vineyard_morning',
     map: [43, 12], // 世界地図の位置（緯度, 経度）
     hill: '#3a4a30', ground: ['#7a9a4a', '#5a5a3a', '#9a8460'], tint: 'rgba(255,220,180,.04)', bscale: 1.0,
     props: [['tree_olive', 400, 280], ['bush_berry', 1700, 90], ['tree_olive', 3600, 300], ['stump', 4800, 70], ['grape_vat', 2900, 110]],
@@ -984,7 +984,7 @@
 
 // ---------------------------------------------------------------- 18 匂いの道案内（地図のない旧市街で、迷子を家へ送る）
   C.push({
-    id: 'medina', shape: '道案内', name: 'マロッカ', sub: '迷路の旧市街', time: 'noon', screens: 5, far: 'kasbah_noon',
+    id: 'medina', pace: 'dense', shape: '道案内', name: 'マロッカ', sub: '迷路の旧市街', time: 'noon', screens: 5, far: 'kasbah_noon',
     map: [32, -6],
     hill: '#5a3424', ground: ['#c08a5a', '#8a5a3a', '#d0a070'], tint: 'rgba(200,110,60,.05)', bscale: 1.0,
     props: [['palm', 300, 300], ['stool', 1250, 40], ['clay_oven', 1820, 120], ['flatbread_table', 1990, 60], ['copper_cart', 3000, 120], ['mint_table', 3620, 70], ['textile_stall', 4450, 170]],
@@ -1059,7 +1059,7 @@
   
 // ---------------------------------------------------------------- 19 絵の中の旅人（人を描けない画家の絵に、旅人が歩いて入る）
   C.push({
-    id: 'blanco', shape: '旅人が作品の中に入る', name: 'イスパーニャ', sub: '白い坂の町', time: 'noon', screens: 5, far: 'sunflower_noon',
+    id: 'blanco', pace: 'dense', shape: '旅人が作品の中に入る', name: 'イスパーニャ', sub: '白い坂の町', time: 'noon', screens: 5, far: 'sunflower_noon',
     map: [37, -4],
     hill: '#4a5a30', ground: ['#c8b890', '#9a8460', '#dccaa0'], tint: 'rgba(255,230,180,.04)', bscale: 1.0,
     props: [['tree_olive', 350, 280], ['wall_flowers', 1150, 110], ['easel', 1830, 130], ['tree_olive', 3200, 300], ['wall_painting', 4120, 120, (f, back) => back && f.walked], ['stump', 4500, 70]],
@@ -1328,7 +1328,7 @@
   
 // ---------------------------------------------------------------- 24 はじめての手紙（夜学で字を習うハルモニが、孫の手紙を自分で読みたい）
   C.push({
-    id: 'golmok', shape: '止まった人を待つ姿で動かす', name: 'コリアナ', sub: '秋の路地', time: 'morning', screens: 5, far: 'autumn_morning', map: [37.5, 127],
+    id: 'golmok', pace: 'dense', shape: '止まった人を待つ姿で動かす', name: 'コリアナ', sub: '秋の路地', time: 'morning', screens: 5, far: 'autumn_morning', map: [37.5, 127],
     hill: '#3a2a24', ground: ['#a07a50', '#6a4a34', '#b08a60'], tint: 'rgba(255,170,110,.05)', bscale: 1.0,
     props: [['tree_autumn', 400, 300], ['stool2', 1250, 40], ['tree_autumn', 2900, 320], ['bucket2', 3900, 50]],
     buildings: [['kr_gate', 450], ['kr_hanok', 950], ['kr_jars', 1900], ['kr_hanok', 2450, 0.9], ['kr_school', 3450]],
@@ -1381,7 +1381,7 @@
 
 // ---------------------------------------------------------------- 25 托鉢の戸口（言葉を交わせない僧と、閉じたままの戸）
   C.push({
-    id: 'laoria', shape: '止まった人を待つ姿で動かす', name: 'ラオリア', sub: '朝の托鉢の村', time: 'morning', screens: 5, far: 'karst_morning', map: [19.9, 102.1],
+    id: 'laoria', pace: 'dense', shape: '止まった人を待つ姿で動かす', name: 'ラオリア', sub: '朝の托鉢の村', time: 'morning', screens: 5, far: 'karst_morning', map: [19.9, 102.1],
     hill: '#2a3a2e', ground: ['#7a8a50', '#4a4a30', '#8a7a58'], tint: 'rgba(255,210,150,.05)', bscale: 1.0,
     props: [['palm', 350, 300], ['temple_gold', 900, 260], ['reeds', 3700, 120], ['palm', 4500, 320], ['rice_basket', 1880, 60, (f, back) => back && f.noiCame], ['burnt_pot', 3780, 70, (f, back) => !back]],
     buildings: [['sea_stilt', 1500, 0.9], ['stilt_house', 2300, 0.9], ['sea_stall', 3000, 0.95]],
@@ -1494,7 +1494,7 @@
 
 // ---------------------------------------------------------------- 27 旗泥棒の騒ぎ（砂の城の大会の旗が消える。犯人は、昔の仕事を覚えていた犬）
   C.push({
-    id: 'brazila', shape: '騒動の犯人に理由がある', name: 'ブラジーラ', sub: '砂の城の浜', time: 'noon', screens: 5, far: 'beach_noon', map: [-13, -38.5],
+    id: 'brazila', pace: 'dense', shape: '騒動の犯人に理由がある', name: 'ブラジーラ', sub: '砂の城の浜', time: 'noon', screens: 5, far: 'beach_noon', map: [-13, -38.5],
     hill: '#3a5a4a', ground: ['#e0cc98', '#c0a878', '#ead8a8'], tint: 'rgba(255,230,160,.04)', bscale: 1.0,
     props: [['palm', 300, 320], ['ship_boat', 1400, 80], ['palm', 2400, 300], ['boat_wreck', 3300, 120], ['ship_rope', 3950, 50], ['castle_noflag', 1550, 90, f => !f.flagsBack], ['castle_flag', 1550, 110, f => f.flagsBack], ['castle_noflag', 2150, 95], ['castle_flag', 2150, 115, f => f.flagsBack]],
     buildings: [['br_townhouse', 700, 0.9], ['sea_barrack', 4100, 0.9]],
@@ -1559,7 +1559,7 @@
   
 // ---------------------------------------------------------------- 29 けちな柵（いちご畑を囲う意地悪じいさん。柵の中は、地面の鳥の巣だらけだった）
   C.push({
-    id: 'polonia', shape: '意地悪に見えた人の本当の理由', name: 'ポロニア', sub: '白樺の野', time: 'noon', screens: 5, far: 'birch_noon', map: [52.2, 21],
+    id: 'polonia', pace: 'dense', shape: '意地悪に見えた人の本当の理由', name: 'ポロニア', sub: '白樺の野', time: 'noon', screens: 5, far: 'birch_noon', map: [52.2, 21],
     hill: '#3a4a2a', ground: ['#6a8a44', '#44582e', '#8a8458'], tint: 'rgba(255,250,220,.03)', bscale: 1.0,
     props: [['bush_berry', 500, 90], ['bush', 1700, 90], ['haystack', 2200, 130], ['bush_berry', 3300, 100], ['well', 4300, 150], ['nofence', 2650, 110], ['berry_basket', 4050, 70, (f, back) => !back && f.nestKnown]],
     buildings: [['house_small', 700, 1.3], ['nordic_red', 3800, 0.9]],
@@ -1735,7 +1735,7 @@
 
 // ---------------------------------------------------------------- 31 石を積む（嵐で崩れた霧の道しるべを、村じゅうで積み直す）
   C.push({
-    id: 'islanda', shape: 'みんなで道しるべを作る', name: 'アイスラ', sub: '霧の高原', time: 'noon', screens: 5, far: 'highland', map: [64.6, -19],
+    id: 'islanda', pace: 'dense', shape: 'みんなで道しるべを作る', name: 'アイスラ', sub: '霧の高原', time: 'noon', screens: 5, far: 'highland', map: [64.6, -19],
     weatherBack: { fog: 6, densefog: 2 },
     hill: '#2e3a34', ground: ['#5a6a50', '#3a443a', '#6a6a58'], tint: 'rgba(210,220,230,.06)', bscale: 1.0,
     props: [['rock_moss', 400, 90], ['rune_stone', 1350, 120], ['rock', 2200, 70], ['rock2', 3000, 90], ['rock_moss', 3950, 100], ['stone_chapel', 4600, 230], ['cairn_broken', 2500, 70, f => !f.cairn1], ['cairn_built', 2500, 120, f => f.cairn1], ['cairn_broken', 3600, 70, f => !f.cairn2], ['cairn_built', 3600, 130, f => f.cairn2]],
@@ -1840,7 +1840,7 @@
 
 // ---------------------------------------------------------------- 33 ベンチの本（落とし物だと思って持ち歩いた本は、一年続いた文通の、最初の「会いましょう」だった）
   C.push({
-    id: 'yorka', shape: '旅人の勘違いで起きた騒ぎ', name: 'ニューヨルカ', sub: '夜の摩天楼', time: 'night', screens: 5, far: 'city_lights_night', timeBack: 'morning', map: [40.7, -74],
+    id: 'yorka', pace: 'dense', shape: '旅人の勘違いで起きた騒ぎ', name: 'ニューヨルカ', sub: '夜の摩天楼', time: 'night', screens: 5, far: 'city_lights_night', timeBack: 'morning', map: [40.7, -74],
     hill: '#1a1a2a', ground: ['#5a5a60', '#3a3a40', '#6a6a70'], tint: 'rgba(80,80,140,.06)', bscale: 1.0,
     props: [['stool2', 800, 40], ['ship_lantern', 1000, 150], ['tree_green', 2300, 260], ['ship_lantern', 3700, 150]],
     buildings: [['city_building', 450, 0.9], ['uk_terrace', 1500, 0.9], ['inn', 3100, 0.9], ['city_building', 4300, 0.85]],
@@ -1898,7 +1898,7 @@
   
 // ---------------------------------------------------------------- 34 昔話の続き（行きに途中まで聞いた昔話の終わりを、帰りに聞く。それは本当の話だった）
   C.push({
-    id: 'sakha', shape: '昔話の続きが本当だった', name: 'シベリカ', sub: '凍土の村', time: 'dusk', screens: 5, far: 'tundra_noon', map: [62, 129.7],
+    id: 'sakha', pace: 'dense', shape: '昔話の続きが本当だった', name: 'シベリカ', sub: '凍土の村', time: 'dusk', screens: 5, far: 'tundra_noon', map: [62, 129.7],
     hill: '#2a2a34', ground: ['#a8aca8', '#7a7e7a', '#c0c4c0'], tint: 'rgba(200,210,240,.06)', bscale: 1.0,
     props: [['pine', 400, 280], ['haystack', 1500, 110], ['pine', 3200, 300], ['rock', 4300, 70]],
     buildings: [['yurt_smoke', 800], ['stable', 2000, 0.9], ['yurt', 4000, 0.9]],
@@ -1999,7 +1999,7 @@
   
 // ---------------------------------------------------------------- 36 広場の取り合い（小さい子と大きい子が、日曜の広場をサッカーで取り合う。旅人がキーパーにされる）
   C.push({
-    id: 'boca', shape: '旅人が子どもの遊びに入る', name: 'アルゼンタ', sub: '色とりどりの港町', time: 'noon', screens: 5, far: 'harbor_morning', map: [-34.6, -58.4],
+    id: 'boca', pace: 'dense', shape: '旅人が子どもの遊びに入る', name: 'アルゼンタ', sub: '色とりどりの港町', time: 'noon', screens: 5, far: 'harbor_morning', map: [-34.6, -58.4],
     hill: '#3a3040', ground: ['#8a7a6a', '#5a4a40', '#9a8a78'], tint: 'rgba(255,220,180,.04)', bscale: 1.0,
     props: [['stool2', 1200, 40], ['bollard', 2500, 60], ['wall_flowers', 3300, 110], ['ship_barrels', 4400, 100]],
     buildings: [['ar_boca', 600], ['ar_boca', 1500, 0.95], ['ar_estancia', 3800, 0.9]],
@@ -2288,7 +2288,7 @@
 
 // ---------------------------------------------------------------- 41 子守歌の最後の一節（西の母が忘れた歌を、東の羊飼いから覚えて帰り道に運ぶ）
   C.push({
-    id: 'eire', shape: '歌を覚えて運ぶ', name: 'エールランダ', sub: '石垣の丘', time: 'dusk', screens: 5, far: 'mountains', timeBack: 'night', map: [53.3, -8.5],
+    id: 'eire', pace: 'dense', shape: '歌を覚えて運ぶ', name: 'エールランダ', sub: '石垣の丘', time: 'dusk', screens: 5, far: 'mountains', timeBack: 'night', map: [53.3, -8.5],
     hill: '#2a3a2a', ground: ['#5a7a44', '#3a4e30', '#6a8050'], tint: 'rgba(255,170,130,.05)', bscale: 1.0,
     props: [['rock_moss', 300, 80], ['stone_chapel', 1400, 220], ['rock2', 2400, 90], ['rune_stone', 3300, 120], ['rock_moss', 4400, 90]],
     buildings: [['thatched_farm', 600, 0.9], ['inn', 2000, 0.9], ['sheep_pen', 3900, 0.9]],
@@ -2397,7 +2397,7 @@
 
 // ---------------------------------------------------------------- 43 いたずらのイッカク（子どものうそを見に行ったら、本当に来ていた）
   C.push({
-    id: 'kalaal', shape: 'いたずらが本当になる', name: 'グリーンラナ', sub: '流氷の入り江', time: 'noon', screens: 5, far: 'drift_ice_morning', timeBack: 'morning', map: [64.2, -51.7],
+    id: 'kalaal', pace: 'dense', shape: 'いたずらが本当になる', name: 'グリーンラナ', sub: '流氷の入り江', time: 'noon', screens: 5, far: 'drift_ice_morning', timeBack: 'morning', map: [64.2, -51.7],
     hill: '#3a4450', ground: ['#c8d0d4', '#9aa4aa', '#dce2e6'], tint: 'rgba(200,220,240,.06)', bscale: 1.0,
     props: [['igloo_shell', 400, 120], ['ship_boat', 1600, 70], ['rock', 2600, 60], ['pine_snow', 4400, 260],
       ['crack_empty', 3700, 300, f => !f.sawIt, -215], ['crack_narwhal', 3700, 300, (f, back) => f.sawIt && !back, -215], ['crack_bubbles', 3700, 300, (f, back) => f.sawIt && back, -215]],
@@ -2741,7 +2741,7 @@
 
 // ---------------------------------------------------------------- 49 撮る人が写る（村の写真を五十年撮ってきた人は、一枚も写っていない）
   C.push({
-    id: 'fjordia', shape: '撮る人が写る', name: 'ノルウェーナ', sub: 'フィヨルドの村', time: 'morning', screens: 5, far: 'fjord_morning2', map: [61.2, 6.9],
+    id: 'fjordia', pace: 'dense', shape: '撮る人が写る', name: 'ノルウェーナ', sub: 'フィヨルドの村', time: 'morning', screens: 5, far: 'fjord_morning2', map: [61.2, 6.9],
     hill: '#2a3438', ground: ['#5a7050', '#3a4838', '#6a7a60'], tint: 'rgba(200,220,240,.04)', bscale: 1.0,
     props: [['pine', 300, 300], ['pier', 1400, 110], ['ship_boat', 1700, 70], ['pine', 3100, 300], ['flatbread_table', 3900, 60]],
     buildings: [['nordic_red', 700, 0.9], ['house_small', 2400, 1.3], ['nordic_red', 4300, 0.85]],
@@ -2800,7 +2800,7 @@
   
 // ---------------------------------------------------------------- 50 負けたいふたり（最後の鷹くらべで、祖父と孫がおたがいに勝ちをゆずろうとする）
   C.push({
-    id: 'arabia', shape: 'おたがいに負けてあげる', name: 'アラビアナ', sub: '砂丘の鷹の村', time: 'dusk', screens: 5, far: 'desert', timeBack: 'morning', map: [23.4, 54.5],
+    id: 'arabia', pace: 'dense', shape: 'おたがいに負けてあげる', name: 'アラビアナ', sub: '砂丘の鷹の村', time: 'dusk', screens: 5, far: 'desert', timeBack: 'morning', map: [23.4, 54.5],
     hill: '#5a3a24', ground: ['#d0a870', '#a07848', '#e0b880'], tint: 'rgba(255,170,90,.07)', bscale: 1.0,
     props: [['palm', 300, 300], ['tea_table', 1300, 70], ['palm', 2400, 320], ['rock', 3200, 70], ['palm', 4400, 300]],
     buildings: [['mideast_white', 700, 0.9], ['adobe', 3800, 0.9]],
@@ -3112,7 +3112,7 @@
   
 // ---------------------------------------------------------------- 56 宿帳の帰りの欄（「帰りにまた泊まる」と書いた客を、宿は四十年待っていた）
   C.push({
-    id: 'swissa', shape: '宿帳の帰りの欄', name: 'スイシア', sub: '峠の山小屋', time: 'dusk', screens: 5, far: 'snow_peaks_noon', timeBack: 'morning', map: [46.6, 8.2],
+    id: 'swissa', pace: 'dense', shape: '宿帳の帰りの欄', name: 'スイシア', sub: '峠の山小屋', time: 'dusk', screens: 5, far: 'snow_peaks_noon', timeBack: 'morning', map: [46.6, 8.2],
     hill: '#2a3438', ground: ['#6a8058', '#445438', '#7a9068'], tint: 'rgba(255,190,150,.05)', bscale: 1.0,
     props: [['pine', 300, 300], ['ship_bell', 1300, 130], ['haystack', 2300, 120], ['pine_snow', 3300, 320], ['rock_moss', 4400, 80]],
     buildings: [['lumber_hut', 800, 1.3], ['inn', 1900, 0.95], ['nordic_red', 3700, 0.85]],
@@ -3160,7 +3160,7 @@
 
 // ---------------------------------------------------------------- 57 父の宝の地図（屋根裏の地図をたどると、子ども時代の父の手紙が埋まっていた）
   C.push({
-    id: 'kiwia', shape: '宝の正体は親の子ども時代', name: 'ニュージーラ', sub: '羊の丘', time: 'noon', screens: 5, far: 'valley', timeBack: 'dusk', map: [-41.3, 174.8],
+    id: 'kiwia', pace: 'dense', shape: '宝の正体は親の子ども時代', name: 'ニュージーラ', sub: '羊の丘', time: 'noon', screens: 5, far: 'valley', timeBack: 'dusk', map: [-41.3, 174.8],
     hill: '#2a4a2a', ground: ['#6a9a50', '#446a34', '#7aaa60'], tint: 'rgba(255,250,220,.03)', bscale: 1.0,
     props: [['tree_green', 400, 280], ['rock_moss', 1600, 80], ['big_tree1', 2600, 330], ['rock2', 3400, 90], ['haystack', 4300, 120]],
     buildings: [['thatched_farm', 800, 0.9], ['sheep_pen', 3800, 0.9]],
@@ -3376,7 +3376,7 @@
 
 // ---------------------------------------------------------------- 61 探し物を隠したのは本人（針の飛ぶところを、生の音で埋める）
   C.push({
-    id: 'kubana', shape: '探し物を隠したのは本人', name: 'キューバナ', sub: '色の港町', time: 'noon', screens: 5, far: 'beach_noon', timeBack: 'dusk', map: [23.1, -82.4],
+    id: 'kubana', pace: 'dense', shape: '探し物を隠したのは本人', name: 'キューバナ', sub: '色の港町', time: 'noon', screens: 5, far: 'beach_noon', timeBack: 'dusk', map: [23.1, -82.4],
     hill: '#5a7a8a', ground: ['#c8a878', '#a08058', '#d8b888'], tint: 'rgba(255,220,170,.05)', bscale: 1.0,
     props: [['palm', 400, 300], ['stool2', 1300, 40], ['palm', 2400, 320], ['wall_painting', 3100, 120], ['palm', 4300, 290]],
     buildings: [['br_townhouse', 800, 0.9], ['mx_house', 1800, 0.9], ['sea_twostory', 2800, 0.9], ['br_townhouse', 3800, 0.9]],
@@ -3643,7 +3643,7 @@
 
 // ---------------------------------------------------------------- 66 手放すのが遅れていたのは人のほう（鷹は、とっくに決めていた）
   C.push({
-    id: 'kazakh', shape: '手放すのが遅れていたのは人のほう', name: 'カザフナ', sub: '鷹の草原', time: 'noon', screens: 5, far: 'highland', timeBack: 'dusk', map: [43.2, 76.9],
+    id: 'kazakh', pace: 'dense', shape: '手放すのが遅れていたのは人のほう', name: 'カザフナ', sub: '鷹の草原', time: 'noon', screens: 5, far: 'highland', timeBack: 'dusk', map: [43.2, 76.9],
     hill: '#6a7a50', ground: ['#a0a070', '#7a7a50', '#b0b080'], tint: 'rgba(255,230,190,.05)', bscale: 1.0,
     props: [['rock', 600, 80], ['haystack', 1500, 120], ['rock2', 2700, 110], ['cairn_built', 2850, 120], ['rock_moss', 4200, 90]],
     buildings: [['yurt', 800, 0.9], ['yurt_smoke', 1900, 0.9], ['stable', 3800, 0.85]],
@@ -3697,7 +3697,7 @@
 
 // ---------------------------------------------------------------- 67 ゆずり合いで止まった橋（まん中で会えば、どちらも先ではない）
   C.push({
-    id: 'papua', shape: 'ゆずり合いで止まった橋', name: 'パプアナ', sub: 'つり橋の谷', time: 'noon', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [-6.0, 145.0],
+    id: 'papua', pace: 'pass', shape: 'ゆずり合いで止まった橋', name: 'パプアナ', sub: 'つり橋の谷', time: 'noon', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [-6.0, 145.0],
     hill: '#2a5a3a', ground: ['#6a7a40', '#4a5a30', '#7a8a50'], tint: 'rgba(200,255,200,.04)', bscale: 1.0,
     props: [['palm', 400, 300], ['bush', 1200, 80], ['rice_basket', 1500, 60], ['bush_berry', 3300, 80], ['palm', 4300, 290]],
     buildings: [['stilt_house', 750, 0.85], ['rope_bridge_fixed', 2300, 0.9], ['stilt_house', 3900, 0.85]],
@@ -3750,7 +3750,7 @@
 
 // ---------------------------------------------------------------- 68 送れないものを送る（聞いた人の言葉にすれば、波の音も届く）
   C.push({
-    id: 'pilipina', shape: '送れないものを送る', name: 'フィリピナ', sub: 'ヤシの浜', time: 'morning', screens: 5, far: 'sea_morning', timeBack: 'dusk', map: [11.0, 124.0],
+    id: 'pilipina', pace: 'pass', shape: '送れないものを送る', name: 'フィリピナ', sub: 'ヤシの浜', time: 'morning', screens: 5, far: 'sea_morning', timeBack: 'dusk', map: [11.0, 124.0],
     hill: '#3a6a5a', ground: ['#e0d0a0', '#c0b080', '#f0e0b0'], tint: 'rgba(255,240,200,.05)', bscale: 1.0,
     props: [['palm', 400, 310], ['canoe', 1300, 60], ['palm', 2200, 300], ['pier', 3100, 90], ['palm', 4300, 300]],
     buildings: [['sea_stilt', 800, 0.85], ['sea_shop', 2600, 0.85], ['sea_stall', 3800, 0.85]],
@@ -3860,7 +3860,7 @@
 
 // ---------------------------------------------------------------- 70 時間ちがいで守られていた約束（朝と夕方で、五十年すれ違っていた）
   C.push({
-    id: 'rapanui', shape: '時間ちがいで守られていた約束', name: 'ラパヌイナ', sub: '石積みの崖', time: 'morning', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-27.1, -109.4],
+    id: 'rapanui', pace: 'dense', shape: '時間ちがいで守られていた約束', name: 'ラパヌイナ', sub: '石積みの崖', time: 'morning', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-27.1, -109.4],
     hill: '#4a6a4a', ground: ['#7a8a5a', '#5a6a40', '#8a9a6a'], tint: 'rgba(255,240,210,.05)', bscale: 1.0,
     props: [['palm', 400, 290], ['canoe', 1400, 60], ['rock_moss', 2300, 110], ['cairn_built', 2950, 130], ['rock2', 4200, 100]],
     buildings: [['thatched_farm', 750, 0.85], ['sea_barrack', 1900, 0.85]],
@@ -3975,7 +3975,7 @@
 
 // ---------------------------------------------------------------- 72 上も下も見えないまま支え合う（人の塔は、見えない相手を信じて立つ）
   C.push({
-    id: 'catalna', shape: '上も下も見えないまま支え合う', name: 'カタルナ', sub: '人の塔の広場', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [41.4, 2.2],
+    id: 'catalna', pace: 'pass', shape: '上も下も見えないまま支え合う', name: 'カタルナ', sub: '人の塔の広場', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [41.4, 2.2],
     hill: '#6a5a4a', ground: ['#b0a080', '#8a7a60', '#c0b090'], tint: 'rgba(255,225,190,.05)', bscale: 1.0,
     props: [['tree_olive', 400, 240], ['stool2', 1300, 40], ['castle_flag', 2700, 220], ['wall_flowers', 3300, 110], ['tree_olive', 4300, 250]],
     buildings: [['es_white', 750, 0.9], ['mx_church', 2350, 0.9], ['it_townhouse', 3800, 0.9]],
@@ -4076,7 +4076,7 @@
 
 // ---------------------------------------------------------------- 74 地図の空白を残す（行きたい場所を、ひとつ持ちつづける）
   C.push({
-    id: 'hrvata', shape: '地図の空白を残す', name: 'クロアチナ', sub: '島めぐりの岬', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [43.5, 16.4],
+    id: 'hrvata', pace: 'pass', shape: '地図の空白を残す', name: 'クロアチナ', sub: '島めぐりの岬', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [43.5, 16.4],
     hill: '#5a7a6a', ground: ['#c8b898', '#a09070', '#d8c8a8'], tint: 'rgba(220,240,255,.05)', bscale: 1.0,
     props: [['tree_olive', 400, 240], ['stool2', 1200, 40], ['tree_olive', 2100, 250], ['lighthouse', 3000, 300], ['stool', 4100, 50]],
     buildings: [['med_white', 800, 0.9], ['sea_twostory', 1800, 0.85]],
@@ -4352,7 +4352,7 @@
 
 // ---------------------------------------------------------------- 79 雨宿りの軒先で、困りごとを交換する（ひとりの困りごとが、となりの得意）
   C.push({
-    id: 'ceylona', shape: '雨宿りの軒先で、困りごとを交換する', name: 'セイロナ', sub: '茶畑の町', time: 'noon', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [7.0, 80.8],
+    id: 'ceylona', pace: 'dense', shape: '雨宿りの軒先で、困りごとを交換する', name: 'セイロナ', sub: '茶畑の町', time: 'noon', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [7.0, 80.8],
     weather: { squall: 10 }, weatherBack: { clear: 6, wind: 2 },
     hill: '#2a5a3a', ground: ['#6a7a4a', '#4a5a30', '#7a8a5a'], tint: 'rgba(200,230,210,.06)', bscale: 1.0,
     props: [['tea_tree', 400, 120], ['tea_tree', 900, 120], ['tea_table', 2100, 70], ['tea_tree', 3600, 120], ['tea_tree', 4200, 120]],
@@ -4397,7 +4397,7 @@
 
 // ---------------------------------------------------------------- 80 いちばん遅い足に合わせる（ゆっくりの行列が、いちばんきれいな時間に着く）
   C.push({
-    id: 'myanma', shape: 'いちばん遅い足に合わせる', name: 'ミャンマナ', sub: '金の塔の丘', time: 'noon', screens: 5, far: 'karst_morning', farBack: 'twilight', timeBack: 'dusk', map: [21.2, 94.9],
+    id: 'myanma', pace: 'pass', shape: 'いちばん遅い足に合わせる', name: 'ミャンマナ', sub: '金の塔の丘', time: 'noon', screens: 5, far: 'karst_morning', farBack: 'twilight', timeBack: 'dusk', map: [21.2, 94.9],
     hill: '#6a5a3a', ground: ['#b09060', '#8a7040', '#c0a070'], tint: 'rgba(255,220,160,.06)', bscale: 1.0,
     props: [['palm', 400, 300], ['prayer_flags', 1400, 200], ['tree_green', 2300, 280], ['temple_gold', 4100, 340], ['palm', 3200, 290]],
     buildings: [['stilt_house', 800, 0.85], ['teahouse', 1900, 0.85]],
@@ -4497,7 +4497,7 @@
 
 // ---------------------------------------------------------------- 82 同じ人への贈り物で競り合う（二人は、同じ歌を返そうとしていた）
   C.push({
-    id: 'parisia', shape: '同じ人への贈り物で競り合う', name: 'パリジア', sub: 'のみの市', time: 'morning', screens: 5, far: 'river_bridge_night', timeBack: 'dusk', map: [48.9, 2.35],
+    id: 'parisia', pace: 'pass', shape: '同じ人への贈り物で競り合う', name: 'パリジア', sub: 'のみの市', time: 'morning', screens: 5, far: 'river_bridge_night', timeBack: 'dusk', map: [48.9, 2.35],
     hill: '#5a5a6a', ground: ['#9a9088', '#7a7068', '#aaa098'], tint: 'rgba(255,225,200,.05)', bscale: 1.0,
     props: [['tree_green', 400, 280], ['iso_stall', 1000, 120], ['stool2', 1900, 40], ['signboard', 2700, 100], ['tree_autumn', 4300, 280]],
     buildings: [['it_townhouse', 1500, 0.9], ['uk_terrace', 3000, 0.9], ['it_townhouse', 3900, 0.9]],
@@ -4546,7 +4546,7 @@
 
 // ---------------------------------------------------------------- 83 遊び方を忘れた大人（あべこべの日、足が覚えていた）
   C.push({
-    id: 'trinida', shape: '遊び方を忘れた大人', name: 'トリニダ', sub: 'あべこべ祭りの島', time: 'noon', screens: 5, far: 'beach_noon', timeBack: 'dusk', map: [10.7, -61.5],
+    id: 'trinida', pace: 'pass', shape: '遊び方を忘れた大人', name: 'トリニダ', sub: 'あべこべ祭りの島', time: 'noon', screens: 5, far: 'beach_noon', timeBack: 'dusk', map: [10.7, -61.5],
     hill: '#3a7a5a', ground: ['#d8c090', '#b0a070', '#e8d0a0'], tint: 'rgba(255,230,190,.05)', bscale: 1.0,
     props: [['palm', 400, 310], ['wall_flowers', 1300, 110], ['stool2', 2100, 40], ['palm', 3100, 300], ['palm', 4300, 290]],
     buildings: [['br_townhouse', 800, 0.9], ['sea_shop', 1900, 0.85], ['mx_house', 3800, 0.9]],
@@ -4595,7 +4595,7 @@
 
 // ---------------------------------------------------------------- 84 こわがりの耳が役に立つ（だれより先に、氷の声を聞いていた）
   C.push({
-    id: 'latvia', shape: 'こわがりの耳が役に立つ', name: 'ラトヴィナ', sub: '凍った湖', time: 'morning', screens: 5, far: 'snow', timeBack: 'dusk', map: [56.9, 24.1],
+    id: 'latvia', pace: 'pass', shape: 'こわがりの耳が役に立つ', name: 'ラトヴィナ', sub: '凍った湖', time: 'morning', screens: 5, far: 'snow', timeBack: 'dusk', map: [56.9, 24.1],
     hill: '#6a7a8a', ground: ['#e8eef2', '#c8d0d8', '#f0f4f8'], tint: 'rgba(210,225,255,.06)', bscale: 1.0,
     props: [['pine_snow', 400, 300], ['reeds', 1500, 90], ['reeds2', 2600, 90], ['iso_cabin_snow', 3300, 140], ['tree_snow', 4300, 290]],
     buildings: [['nordic_red', 800, 0.85], ['lumber_hut', 3900, 0.85]],
@@ -4644,7 +4644,7 @@
 
 // ---------------------------------------------------------------- 85 兄になる日（昔の兄も、同じ木の下でふてくされていた）
   C.push({
-    id: 'madagasca', shape: '兄になる日', name: 'マダガスカ', sub: 'バオバブの並木', time: 'noon', screens: 5, far: 'savanna_morning', timeBack: 'dusk', map: [-20.3, 44.3],
+    id: 'madagasca', pace: 'pass', shape: '兄になる日', name: 'マダガスカ', sub: 'バオバブの並木', time: 'noon', screens: 5, far: 'savanna_morning', timeBack: 'dusk', map: [-20.3, 44.3],
     hill: '#8a5a3a', ground: ['#c88a5a', '#a06a40', '#d89a68'], tint: 'rgba(255,215,170,.06)', bscale: 1.0,
     props: [['big_tree2', 1500, 360], ['big_tree2', 2800, 380], ['rock', 2300, 60], ['big_tree2', 4000, 350]],
     buildings: [['thatched_farm', 800, 0.85], ['adobe', 2000, 0.85]],
@@ -4693,7 +4693,7 @@
 
 // ---------------------------------------------------------------- 86 ことばが通じなくても、手が覚えあう（祖母と孫の、同じ速さ）
   C.push({
-    id: 'guatema', shape: 'ことばが通じなくても、手が覚えあう', name: 'グアテマナ', sub: '火山の湖の村', time: 'morning', screens: 5, far: 'volcano', timeBack: 'dusk', map: [14.7, -91.2],
+    id: 'guatema', pace: 'pass', shape: 'ことばが通じなくても、手が覚えあう', name: 'グアテマナ', sub: '火山の湖の村', time: 'morning', screens: 5, far: 'volcano', timeBack: 'dusk', map: [14.7, -91.2],
     hill: '#3a5a4a', ground: ['#8a8058', '#6a6040', '#9a9068'], tint: 'rgba(230,240,220,.05)', bscale: 1.0,
     props: [['tree_green', 400, 280], ['textile_stall', 2800, 140], ['rice_basket', 1600, 60], ['tree_green', 4300, 290]],
     buildings: [['adobe', 800, 0.85], ['mx_house', 2100, 0.85], ['adobe', 3800, 0.85]],
@@ -4807,7 +4807,7 @@
 
 // ---------------------------------------------------------------- 88 迷子は大人のほう（道を知っていたのは、地図を持たない子ども）
   C.push({
-    id: 'botswa', shape: '迷子は大人のほう', name: 'ボツワナ', sub: '塩の平原', time: 'noon', screens: 5, far: 'salt_lake_noon', timeBack: 'dusk', map: [-20.7, 25.9],
+    id: 'botswa', pace: 'pass', shape: '迷子は大人のほう', name: 'ボツワナ', sub: '塩の平原', time: 'noon', screens: 5, far: 'salt_lake_noon', timeBack: 'dusk', map: [-20.7, 25.9],
     hill: '#a09070', ground: ['#e8e0d0', '#c8c0b0', '#f0ece0'], tint: 'rgba(255,240,220,.06)', bscale: 1.0,
     props: [['big_tree2', 600, 330], ['salt_pile', 1600, 70], ['rock', 2400, 60], ['big_tree2', 3100, 340], ['salt_pile', 4200, 70]],
     buildings: [['thatched_farm', 900, 0.85]],
@@ -4856,7 +4856,7 @@
 
 // ---------------------------------------------------------------- 89 いちばん熱心な観客は隠れていた（納屋の小窓から、毎日）
   C.push({
-    id: 'doitsuna', shape: 'いちばん熱心な観客は隠れていた', name: 'ドイチナ', sub: '麦畑の村', time: 'noon', screens: 5, far: 'wheat_noon', timeBack: 'dusk', map: [49.4, 11.1],
+    id: 'doitsuna', pace: 'pass', shape: 'いちばん熱心な観客は隠れていた', name: 'ドイチナ', sub: '麦畑の村', time: 'noon', screens: 5, far: 'wheat_noon', timeBack: 'dusk', map: [49.4, 11.1],
     hill: '#7a8a4a', ground: ['#c8b070', '#a08a50', '#d8c080'], tint: 'rgba(255,235,190,.05)', bscale: 1.0,
     props: [['tree_green', 400, 290], ['haystack', 1500, 120], ['signboard', 2100, 100], ['haystack', 3000, 130], ['tree_green', 4300, 290]],
     buildings: [['house_large', 800, 0.85], ['stable', 2700, 0.9], ['house_small', 3900, 0.85]],
@@ -4906,7 +4906,7 @@
 
 // ---------------------------------------------------------------- 90 半人前がふたりで一人前（歌う子と、織る子）
   C.push({
-    id: 'ghana', shape: '半人前がふたりで一人前', name: 'ガーナナ', sub: '織り布の町', time: 'morning', screens: 5, far: 'savanna_morning', timeBack: 'dusk', map: [6.7, -1.6],
+    id: 'ghana', pace: 'pass', shape: '半人前がふたりで一人前', name: 'ガーナナ', sub: '織り布の町', time: 'morning', screens: 5, far: 'savanna_morning', timeBack: 'dusk', map: [6.7, -1.6],
     hill: '#6a5a3a', ground: ['#b08858', '#8a6a40', '#c09868'], tint: 'rgba(255,220,170,.06)', bscale: 1.0,
     props: [['palm', 400, 300], ['textile_stall', 1300, 140], ['textile_stall', 2700, 140], ['big_tree2', 3300, 340], ['palm', 4300, 290]],
     buildings: [['adobe', 800, 0.85], ['sea_shop', 2100, 0.85], ['thatched_farm', 3900, 0.85]],
@@ -4958,7 +4958,7 @@
 
 // ---------------------------------------------------------------- 91 みんなが言えなかった一言（あの人は、それをいちばん待っていた）
   C.push({
-    id: 'petrana', shape: 'みんなが言えなかった一言', name: 'ペトラナ', sub: 'バラ色の岩の谷', time: 'noon', screens: 5, far: 'red_rocks_noon', timeBack: 'dusk', map: [30.3, 35.4],
+    id: 'petrana', pace: 'dense', shape: 'みんなが言えなかった一言', name: 'ペトラナ', sub: 'バラ色の岩の谷', time: 'noon', screens: 5, far: 'red_rocks_noon', timeBack: 'dusk', map: [30.3, 35.4],
     hill: '#a0604a', ground: ['#d0a080', '#b08060', '#e0b090'], tint: 'rgba(255,210,190,.06)', bscale: 1.0,
     props: [['rock2', 500, 110], ['mint_table', 1500, 60], ['tea_table', 2850, 70], ['rock', 3300, 70], ['rock2', 4300, 120]],
     buildings: [['mideast_white', 900, 0.85], ['caravan_wall', 2200, 0.85], ['adobe', 3900, 0.85]],
@@ -5018,7 +5018,7 @@
 
 // ---------------------------------------------------------------- 92 背くらべに負けた木に登る（同じ日に生まれた木が、遠くを見せる）
   C.push({
-    id: 'fijina', shape: '背くらべに負けた木に登る', name: 'フィジナ', sub: 'ヤシの村', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-17.7, 178.0],
+    id: 'fijina', pace: 'pass', shape: '背くらべに負けた木に登る', name: 'フィジナ', sub: 'ヤシの村', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-17.7, 178.0],
     hill: '#3a7a5a', ground: ['#d8c898', '#b0a070', '#e8d8a8'], tint: 'rgba(230,250,240,.05)', bscale: 1.0,
     props: [['palm', 500, 300], ['palm', 1400, 320], ['canoe', 2000, 60], ['palm', 2900, 380], ['palm', 4200, 300]],
     buildings: [['thatched_farm', 900, 0.85], ['sea_stilt', 3700, 0.85]],
@@ -5067,7 +5067,7 @@
 
 // ---------------------------------------------------------------- 93 ほら話の証人（手のひらで覚えている人がいた）
   C.push({
-    id: 'tanzania', shape: 'ほら話の証人', name: 'タンザニナ', sub: '雪の山のふもと', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'savanna_morning', timeBack: 'dusk', map: [-3.3, 37.3],
+    id: 'tanzania', pace: 'pass', shape: 'ほら話の証人', name: 'タンザニナ', sub: '雪の山のふもと', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'savanna_morning', timeBack: 'dusk', map: [-3.3, 37.3],
     hill: '#5a6a3a', ground: ['#a09060', '#807040', '#b0a070'], tint: 'rgba(255,230,190,.05)', bscale: 1.0,
     props: [['big_tree2', 500, 330], ['rock', 1500, 60], ['bush', 2300, 80], ['big_tree2', 3100, 350], ['rock2', 4200, 100]],
     buildings: [['thatched_farm', 900, 0.85], ['kr_school', 2000, 0.8], ['thatched_farm', 3800, 0.85]],
@@ -5117,7 +5117,7 @@
 
 // ---------------------------------------------------------------- 94 一軒だけちがう色の理由（海の上から、家を見つける目印）
   C.push({
-    id: 'hellas', shape: '一軒だけちがう色の理由', name: 'ヘラーシア', sub: '白い島の階段', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [36.4, 25.4],
+    id: 'hellas', pace: 'dense', shape: '一軒だけちがう色の理由', name: 'ヘラーシア', sub: '白い島の階段', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [36.4, 25.4],
     hill: '#7a8a9a', ground: ['#e8e4dc', '#c8c4bc', '#f4f0e8'], tint: 'rgba(220,235,255,.05)', bscale: 1.0,
     props: [['wall_flowers', 500, 110], ['stool2', 1400, 40], ['wall_flowers', 2300, 110], ['pier', 3300, 90], ['lighthouse', 4300, 300]],
     buildings: [['med_white', 800, 0.9], ['gr_chapel', 1900, 0.85], ['es_white', 2700, 0.9]],
@@ -5215,7 +5215,7 @@
 
 // ---------------------------------------------------------------- 96 道をこわすと思った根が、道を守っていた（切る前に、雨の年を思い出す）
   C.push({
-    id: 'kambojina', shape: '道をこわすと思った根が、道を守っていた', name: 'カンボジナ', sub: '遺跡の森の村', time: 'morning', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [13.4, 103.9],
+    id: 'kambojina', pace: 'dense', shape: '道をこわすと思った根が、道を守っていた', name: 'カンボジナ', sub: '遺跡の森の村', time: 'morning', screens: 5, far: 'rainforest_noon', timeBack: 'dusk', map: [13.4, 103.9],
     hill: '#2a5a3a', ground: ['#8a7048', '#6a5030', '#9a8058'], tint: 'rgba(220,240,210,.05)', bscale: 1.0,
     props: [['palm', 400, 300], ['tree_old_roots', 2400, 380], ['stool', 2650, 50], ['jungle_temple_tree', 3350, 320], ['palm', 4300, 290]],
     buildings: [['stilt_house', 800, 0.85], ['thatched_farm', 1700, 0.85], ['stilt_house', 3900, 0.85]],
@@ -5274,7 +5274,7 @@
 
 // ---------------------------------------------------------------- 97 おまもりの中身はただの石（力は、にぎりしめる手のほう）
   C.push({
-    id: 'malina', shape: 'おまもりの中身はただの石', name: 'マリナ', sub: '泥の塔の町', time: 'morning', screens: 5, far: 'desert', timeBack: 'dusk', map: [13.9, -4.6],
+    id: 'malina', pace: 'dense', shape: 'おまもりの中身はただの石', name: 'マリナ', sub: '泥の塔の町', time: 'morning', screens: 5, far: 'desert', timeBack: 'dusk', map: [13.9, -4.6],
     hill: '#a07850', ground: ['#c8a070', '#a08050', '#d8b080'], tint: 'rgba(255,215,170,.06)', bscale: 1.0,
     props: [['palm', 400, 290], ['rock', 1400, 60], ['rock2', 2600, 90], ['rock', 2750, 50], ['desert_temple', 3900, 330]],
     buildings: [['adobe', 800, 0.9], ['adobe', 3100, 0.85]],
@@ -5681,7 +5681,7 @@
 
 // ---------------------------------------------------------------- 104 においと音でかいた地図（歩く足でしか読めない）
   C.push({
-    id: 'lietuva', shape: 'においと音でかいた地図', name: 'リトアニナ', sub: '琥珀の浜の町', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [55.7, 21.1],
+    id: 'lietuva', pace: 'pass', shape: 'においと音でかいた地図', name: 'リトアニナ', sub: '琥珀の浜の町', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [55.7, 21.1],
     hill: '#5a6a5a', ground: ['#d0c8a8', '#b0a888', '#e0d8b8'], tint: 'rgba(230,240,250,.05)', bscale: 1.0,
     props: [['pine', 400, 300], ['signboard', 1300, 100], ['pine', 2400, 300], ['reeds', 3300, 90], ['sand_dune', 3850, 170]],
     buildings: [['uk_terrace', 800, 0.9], ['bakery', 1500, 0.9], ['gr_chapel', 2600, 0.85]],
@@ -5784,7 +5784,7 @@
 
 // ---------------------------------------------------------------- 106 絵のない家の絵かき（町じゅうの絵のすみに、その子がいた）
   C.push({
-    id: 'colombina', shape: '絵のない家の絵かき', name: 'コロンビナ', sub: '腰壁の絵の町', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [6.2, -75.2],
+    id: 'colombina', pace: 'dense', shape: '絵のない家の絵かき', name: 'コロンビナ', sub: '腰壁の絵の町', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [6.2, -75.2],
     hill: '#4a6a48', ground: ['#c0a890', '#a08870', '#d0b8a0'], tint: 'rgba(255,240,230,.05)', bscale: 1.0,
     props: [['palm', 350, 300], ['wall_flowers', 1350, 110], ['wall_painting', 1720, 56, null, 4], ['bush_berry', 2400, 80], ['wall_painting', 2850, 56, null, 4], ['palm', 4300, 300], ['easel', 1150, 130, (f, back) => back && f.co_done]],
     buildings: [['white_plinth_house', 720, 0.62], ['it_townhouse', 1650, 0.9], ['mx_house', 2800, 0.9], ['it_townhouse', 3700, 0.85]],
@@ -5970,7 +5970,7 @@
 
 // ---------------------------------------------------------------- 109 飛ばない飛びこみ手（橋の下で、四十年待っていた人）
   C.push({
-    id: 'bosna', shape: '飛ばない飛びこみ手', name: 'ボスニナ', sub: '石の橋の町', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [43.3, 17.8],
+    id: 'bosna', pace: 'dense', shape: '飛ばない飛びこみ手', name: 'ボスニナ', sub: '石の橋の町', time: 'morning', screens: 5, far: 'valley', farBack: 'twilight', timeBack: 'dusk', map: [43.3, 17.8],
     hill: '#5a6a58', ground: ['#c0b8a8', '#a09888', '#d0c8b8'], tint: 'rgba(240,245,255,.05)', bscale: 1.0,
     props: [['tree_green', 400, 270], ['stool', 1750, 40], ['tree_olive', 2300, 260], ['river_steps', 3450, 70], ['rock_seat', 3720, 80], ['tree_green', 4400, 280]],
     buildings: [['med_white', 700, 0.9], ['mideast_white', 1500, 0.85], ['high_bridge', 2550, 0.72]],
@@ -6160,7 +6160,7 @@
 
 // ---------------------------------------------------------------- 112 もう半分の模様（欠けて見えた模様は、もう一枚と合わさる形）
   C.push({
-    id: 'kirgina', shape: 'もう半分の模様', name: 'キルギナ', sub: 'フェルトの谷の村', time: 'morning', screens: 5, far: 'highland', farBack: 'twilight', timeBack: 'dusk', map: [42.5, 75.5],
+    id: 'kirgina', pace: 'dense', shape: 'もう半分の模様', name: 'キルギナ', sub: 'フェルトの谷の村', time: 'morning', screens: 5, far: 'highland', farBack: 'twilight', timeBack: 'dusk', map: [42.5, 75.5],
     hill: '#6a7a58', ground: ['#a8a878', '#888858', '#b8b888'], tint: 'rgba(250,245,230,.05)', bscale: 1.0,
     props: [['rock2', 400, 100], ['textile_stall', 1400, 110, (f, back) => !(back && f.kg_done)], ['shyrdak_pair', 1400, 130, (f, back) => back && f.kg_done], ['rock', 2300, 60], ['haystack', 3100, 110], ['rock_moss', 4400, 100]],
     buildings: [['yurt', 750, 0.85], ['yurt_smoke', 1750, 0.85], ['sheep_pen', 2700, 0.8], ['yurt', 3800, 0.8]],
@@ -6501,7 +6501,7 @@
 
 // ---------------------------------------------------------------- 118 まだ咲いていない場所（乾いた砂漠に、帰り道だけ花が咲く）
   C.push({
-    id: 'atacama', shape: 'まだ咲いていない場所', name: 'アタカマナ', sub: '乾いた砂の村', time: 'morning', screens: 5, far: 'red_rocks_noon', farBack: 'flower', timeBack: 'dusk', map: [-22.9, -68.2],
+    id: 'atacama', pace: 'dense', shape: 'まだ咲いていない場所', name: 'アタカマナ', sub: '乾いた砂の村', time: 'morning', screens: 5, far: 'red_rocks_noon', farBack: 'flower', timeBack: 'dusk', map: [-22.9, -68.2],
     weatherBack: { drizzle: 6, clear: 2 },
     hill: '#9a7a58', ground: ['#d0a878', '#b08858', '#e0b888'], tint: 'rgba(255,240,220,.05)', bscale: 1.0,
     props: [['cactus', 400, 180], ['rock2', 1350, 100], ['cactus', 2300, 160], ['rock', 3300, 60], ['cairn_built', 3900, 110], ['cactus', 4400, 170], ['observatory', 2250, 200], ['desert_bloom1', 3350, 45, (f, back) => back && f.at_done], ['desert_bloom2', 3750, 45, (f, back) => back && f.at_done], ['desert_bloom3', 4150, 45, (f, back) => back && f.at_done], ['desert_bloom2', 2700, 40, (f, back) => back && f.at_done], ['desert_bloom1', 1300, 40, (f, back) => back && f.at_done]],
@@ -7460,7 +7460,7 @@
 
 // ---------------------------------------------------------------- 135 布でけんか（口で言えないことは、布が言う）
   C.push({
-    id: 'lamuna', shape: '布でけんか', name: 'ラムナ', sub: 'ロバの島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-2.3, 40.9],
+    id: 'lamuna', pace: 'dense', shape: '布でけんか', name: 'ラムナ', sub: 'ロバの島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-2.3, 40.9],
     hill: '#5a7a68', ground: ['#d8c8a8', '#b8a888', '#e8d8b8'], tint: 'rgba(255,248,235,.05)', bscale: 1.0,
     props: [['palm', 400, 310], ['textile_stall', 1450, 110], ['palm', 2400, 320], ['textile_stall', 3800, 110], ['palm', 4500, 300]],
     buildings: [['mideast_white', 750, 0.8], ['mideast_white', 1750, 0.8], ['sea_tall', 2850, 0.8]],
@@ -8156,7 +8156,7 @@
 
 // ---------------------------------------------------------------- 147 クジラの見張り小屋（追った目は、いま見守る目になっていた）
   C.push({
-    id: 'azorena', shape: 'クジラの見張り小屋', name: 'アソレナ', sub: 'クジラの見張りの島', time: 'morning', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [38.5, -28.4],
+    id: 'azorena', pace: 'dense', shape: 'クジラの見張り小屋', name: 'アソレナ', sub: 'クジラの見張りの島', time: 'morning', screens: 5, far: 'cliffs_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [38.5, -28.4],
     hill: '#4a6a58', ground: ['#7a8a68', '#5a6a48', '#8a9a78'], tint: 'rgba(235,245,250,.05)', bscale: 1.0,
     props: [['stone_wall_low', 400, 80], ['tree_green', 1400, 260], ['stone_wall_low', 2300, 80], ['rock_moss', 3300, 100], ['rock2', 4450, 100]],
     buildings: [['med_white', 750, 0.85], ['sea_twostory', 1750, 0.8], ['sea_shop', 2800, 0.8], ['elder_house', 3950, 0.6]],
@@ -8866,7 +8866,7 @@
 
 // ---------------------------------------------------------------- 160 人の波の駅（知らない手に、引っぱりあげられる）
   C.push({
-    id: 'mumbaina', shape: '人の波の駅', name: 'ムンバイナ', sub: '人の波の駅', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'sea_night', timeBack: 'night', map: [19.0, 72.8],
+    id: 'mumbaina', pace: 'pass', shape: '人の波の駅', name: 'ムンバイナ', sub: '人の波の駅', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'sea_night', timeBack: 'night', map: [19.0, 72.8],
     hill: '#3a3a48', ground: ['#787068', '#585048', '#888078'], tint: 'rgba(255,220,180,.06)', bscale: 1.0,
     props: [['lantern_pole', 400, 220], ['stool', 1300, 40], ['tiffin_crate', 2250, 60], ['tea_table', 3350, 60], ['platform_canopy', 3750, 250], ['commuter_train', 4350, 170]],
     buildings: [['city_building', 750, 0.9], ['in_market', 1800, 0.8], ['glass_tower', 2800, 1.1]],
@@ -8920,7 +8920,7 @@
 
 // ---------------------------------------------------------------- 161 高い峠の病（急いだ足より、休んだ足を通す峠）
   C.push({
-    id: 'ladakia', shape: '高い峠の病', name: 'ラダキア', sub: '高い峠の村', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 77.6],
+    id: 'ladakia', pace: 'pass', shape: '高い峠の病', name: 'ラダキア', sub: '高い峠の村', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [34.2, 77.6],
     hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(230,240,255,.07)', bscale: 1.0,
     props: [['prayer_flags', 450, 160], ['rock2', 1400, 90], ['chorten', 2450, 130], ['prayer_flags', 3300, 160], ['apricot_tray', 3830, 40, null, 175], ['rock', 4500, 70]],
     buildings: [['ladakh_house', 800, 0.55], ['white_plinth_house', 1850, 0.6], ['ladakh_house', 3800, 0.6]],
@@ -8974,7 +8974,7 @@
 
 // ---------------------------------------------------------------- 162 嵐の夜の店（しめない店のあかりの下に、帰れない人が集まる）
   C.push({
-    id: 'hongkona', shape: '嵐の夜の店', name: 'ホンコナ', sub: '雨の坂の町', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'harbor_morning', timeBack: 'morning', map: [22.3, 114.2],
+    id: 'hongkona', pace: 'dense', shape: '嵐の夜の店', name: 'ホンコナ', sub: '雨の坂の町', time: 'night', screens: 5, far: 'city_lights_night', farBack: 'harbor_morning', timeBack: 'morning', map: [22.3, 114.2],
     hill: '#3a3a48', ground: ['#686870', '#484850', '#787880'], tint: 'rgba(200,220,255,.07)', bscale: 1.0,
     weatherBack: { clear: 9, wind: 1 },
     props: [['lantern_pole', 400, 220], ['signboard', 1350, 90], ['stool', 2300, 40], ['lantern_pole', 3300, 220], ['tea_table', 3700, 60, null, 1], ['neon_on', 3975, 200, (f, back) => !back, 170], ['neon_off', 3975, 200, (f, back) => back && !f.hk_done, 170], ['lantern_pole', 4600, 220]],
@@ -9083,7 +9083,7 @@
 
 // ---------------------------------------------------------------- 164 歩かない一日（こぐ舟の上でも、旅は両岸を流れていく）
   C.push({
-    id: 'keralana', shape: '歩かない一日', name: 'ケララナ', sub: '水路の村', time: 'morning', screens: 5, far: 'mangrove_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [9.5, 76.3],
+    id: 'keralana', pace: 'pass', shape: '歩かない一日', name: 'ケララナ', sub: '水路の村', time: 'morning', screens: 5, far: 'mangrove_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [9.5, 76.3],
     hill: '#3a6a48', ground: ['#7a9a68', '#5a7a50', '#8aaa78'], tint: 'rgba(220,255,230,.06)', bscale: 1.0,
     props: [['palm', 400, 320], ['reeds', 1350, 80], ['palm', 2300, 330], ['pier', 3500, 70], ['duck_line', 3250, 30], ['vallam', 3920, 95], ['palm', 4550, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['thatched_farm', 1850, 0.75]],
@@ -9137,7 +9137,7 @@
 
 // ---------------------------------------------------------------- 165 知らない家の夕ごはん（ふるさとの夕ごはんを、はじめて思い出す）
   C.push({
-    id: 'tashkenta', shape: '知らない家の夕ごはん', name: 'タシケンタ', sub: '丸屋根の地下鉄の町', time: 'dusk', screens: 5, far: 'kasbah_noon', farBack: 'city_lights_night', timeBack: 'night', map: [41.3, 69.3],
+    id: 'tashkenta', pace: 'pass', shape: '知らない家の夕ごはん', name: 'タシケンタ', sub: '丸屋根の地下鉄の町', time: 'dusk', screens: 5, far: 'kasbah_noon', farBack: 'city_lights_night', timeBack: 'night', map: [41.3, 69.3],
     hill: '#8a7a68', ground: ['#b8a890', '#988870', '#c8b8a0'], tint: 'rgba(255,225,190,.07)', bscale: 1.0,
     props: [['tree_green', 450, 260], ['stool', 1350, 40], ['lantern_pole', 2350, 220], ['tree_old_roots', 3700, 280], ['tapchan', 3960, 100, null, 1], ['kazan_stove', 4200, 100], ['tree_green', 4600, 250]],
     buildings: [['city_building', 750, 0.9], ['caravan_gate', 1850, 0.75], ['uz_dome', 2850, 0.65]],
@@ -9191,7 +9191,7 @@
 
 // ---------------------------------------------------------------- 166 おそい者どうし（ならんで歩くと、遠い森が近い）
   C.push({
-    id: 'almatina', shape: 'おそい者どうし', name: 'アルマティナ', sub: 'りんごの森の町', time: 'morning', screens: 5, far: 'autumn_morning', farBack: 'snow_peaks_noon', timeBack: 'dusk', map: [43.2, 76.9],
+    id: 'almatina', pace: 'dense', shape: 'おそい者どうし', name: 'アルマティナ', sub: 'りんごの森の町', time: 'morning', screens: 5, far: 'autumn_morning', farBack: 'snow_peaks_noon', timeBack: 'dusk', map: [43.2, 76.9],
     hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,240,210,.06)', bscale: 1.0,
     props: [['tree_autumn', 450, 260], ['berry_basket', 1350, 50], ['tree_autumn', 2350, 270], ['stump', 3300, 50], ['wild_apple_tree', 4200, 340], ['apple_sack', 3800, 45, (f) => f.aml_done]],
     buildings: [['house_small', 800, 0.8], ['stable', 1850, 0.75]],
@@ -9245,7 +9245,7 @@
 
 // ---------------------------------------------------------------- 167 どこへも行かない輪の道（足が、また歩きたがる）
   C.push({
-    id: 'kathmana', shape: 'どこへも行かない輪の道', name: 'カトマンズナ', sub: '仏の目の町', time: 'morning', screens: 5, far: 'mountains', farBack: 'city_lights_night', timeBack: 'dusk', map: [27.7, 85.3],
+    id: 'kathmana', pace: 'dense', shape: 'どこへも行かない輪の道', name: 'カトマンズナ', sub: '仏の目の町', time: 'morning', screens: 5, far: 'mountains', farBack: 'city_lights_night', timeBack: 'dusk', map: [27.7, 85.3],
     hill: '#7a6a58', ground: ['#a89880', '#887860', '#b8a890'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
     props: [['prayer_flags', 450, 160], ['stool', 1350, 40], ['prayer_flags', 2350, 160], ['lantern_pole', 3300, 200], ['prayer_wheels', 3650, 60], ['boudha_stupa', 4180, 300]],
     buildings: [['white_plinth_house', 800, 0.6], ['cn_house', 1850, 0.75], ['ladakh_house', 2850, 0.55]],
@@ -9299,7 +9299,7 @@
 
 // ---------------------------------------------------------------- 168 船を海へおろす（引っぱる手のひとつになる）
   C.push({
-    id: 'bugisana', shape: '船を海へおろす', name: 'ブギサナ', sub: '浜で船をつくる村', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-5.5, 120.2],
+    id: 'bugisana', pace: 'dense', shape: '船を海へおろす', name: 'ブギサナ', sub: '浜で船をつくる村', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-5.5, 120.2],
     hill: '#5a6a58', ground: ['#d8c8a0', '#b8a880', '#e8d8b0'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
     props: [['palm', 400, 310], ['ship_rope', 1350, 50], ['palm', 2300, 320], ['ship_barrels', 3200, 60], ['rope_sand', 3800, 30, (f) => !f.bgs_done], ['pinisi_beach', 4180, 260, (f) => !f.bgs_done], ['pinisi_float', 4200, 260, (f, back) => !back && f.bgs_done], ['palm', 4650, 310]],
     buildings: [['sea_stilt', 800, 0.75], ['stilt_house', 1850, 0.75]],
@@ -9353,7 +9353,7 @@
 
 // ---------------------------------------------------------------- 169 波の地図（見えない島まで、海には道がある）
   C.push({
-    id: 'marshana', shape: '波の地図', name: 'マーシャナ', sub: '波の地図の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [7.1, 171.2],
+    id: 'marshana', pace: 'dense', shape: '波の地図', name: 'マーシャナ', sub: '波の地図の島', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [7.1, 171.2],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,235,210,.06)', bscale: 1.0,
     props: [['palm', 400, 310], ['ship_rope', 1350, 40], ['palm', 2300, 320], ['pier', 3500, 70], ['outrigger_canoe', 3950, 170], ['stick_chart', 3780, 55, (f, back) => back && f.msh_done], ['palm', 4600, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['sea_shop', 1850, 0.75]],
@@ -9461,7 +9461,7 @@
 
 // ---------------------------------------------------------------- 171 いちばん早い朝（きのうにいる人へ、きょうを話す）
   C.push({
-    id: 'kiribatina', shape: 'いちばん早い朝', name: 'キリバティナ', sub: 'いちばん早い朝の島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [1.9, -157.4],
+    id: 'kiribatina', pace: 'pass', shape: 'いちばん早い朝', name: 'キリバティナ', sub: 'いちばん早い朝の島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [1.9, -157.4],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,225,215,.07)', bscale: 1.0,
     props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['signboard', 3300, 80], ['palm', 4500, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['radio_hut', 3900, 0.38]],
@@ -9571,7 +9571,7 @@
 
 // ---------------------------------------------------------------- 173 ひと回りの島（遠い世界も、ひと回りずつ）
   C.push({
-    id: 'nauruna', shape: 'ひと回りの島', name: 'ナウルナ', sub: '一日で一周できる島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-0.5, 166.9],
+    id: 'nauruna', pace: 'pass', shape: 'ひと回りの島', name: 'ナウルナ', sub: '一日で一周できる島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [-0.5, 166.9],
     hill: '#6a7a68', ground: ['#d8d0b8', '#b8b098', '#e8e0c8'], tint: 'rgba(255,245,225,.06)', bscale: 1.0,
     props: [['palm', 400, 310], ['rock2', 1350, 90], ['palm', 2300, 320], ['coral_pinnacles', 3300, 170], ['globe', 2250, 55], ['signboard', 3750, 80], ['palm', 4500, 320]],
     buildings: [['house_small', 800, 0.75], ['island_school', 1850, 0.65]],
@@ -9680,7 +9680,7 @@
 
 // ---------------------------------------------------------------- 175 小舟でむかえる船（こわいまま、みんなとこぐ）
   C.push({
-    id: 'pitcairna', shape: '小舟でむかえる船', name: 'ピトケアナ', sub: '港のない島', time: 'noon', screens: 5, far: 'storm_sea', farBack: 'sea_dusk', timeBack: 'dusk', map: [-25.1, -130.1],
+    id: 'pitcairna', pace: 'pass', shape: '小舟でむかえる船', name: 'ピトケアナ', sub: '港のない島', time: 'noon', screens: 5, far: 'storm_sea', farBack: 'sea_dusk', timeBack: 'dusk', map: [-25.1, -130.1],
     hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(220,230,240,.07)', bscale: 1.0,
     weatherBack: { clear: 8, wind: 2 },
     props: [['palm', 400, 300], ['ship_crates', 1350, 60], ['tree_green', 2300, 260], ['ship_rope', 3300, 40], ['longboat', 3980, 120], ['parcel', 3780, 32, (f, back) => !back && f.ptc_done], ['glasses_case', 3780, 26, (f, back) => back && f.ptc_done], ['rock2', 4500, 100]],
@@ -9789,7 +9789,7 @@
 
 // ---------------------------------------------------------------- 177 分け前の島（よそ者も、島の数のひとりに入る）
   C.push({
-    id: 'tokelauna', shape: '分け前の島', name: 'トケラウナ', sub: '分け前の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-9.2, -171.8],
+    id: 'tokelauna', pace: 'dense', shape: '分け前の島', name: 'トケラウナ', sub: '分け前の島', time: 'noon', screens: 5, far: 'sea_noon', farBack: 'sea_dusk', timeBack: 'dusk', map: [-9.2, -171.8],
     hill: '#4a7a68', ground: ['#e8e0c0', '#c8c0a0', '#f8f0d0'], tint: 'rgba(255,250,235,.05)', bscale: 1.0,
     props: [['palm', 400, 310], ['canoe', 1350, 50], ['palm', 2300, 320], ['bucket', 3300, 40], ['fish_piles', 3950, 45, (f, back) => !back], ['shell_line', 3950, 16, (f, back) => back && f.tkl_done], ['tuna', 1180, 38, (f, back) => !back && !f.tkl_done], ['palm', 4550, 320]],
     buildings: [['sea_stilt', 800, 0.75], ['thatched_farm', 1850, 0.7]],
@@ -9843,7 +9843,7 @@
 
 // ---------------------------------------------------------------- 178 陸からいちばん遠い海（いちばん近い人は、空の上）
   C.push({
-    id: 'albatross', ride: 'ship', shape: '陸からいちばん遠い海', name: 'アルバトロス号', sub: '船の上・陸からいちばん遠い海', time: 'night', screens: 5, far: 'sea_night', fore: false,
+    id: 'albatross', pace: 'pass', ride: 'ship', shape: '陸からいちばん遠い海', name: 'アルバトロス号', sub: '船の上・陸からいちばん遠い海', time: 'night', screens: 5, far: 'sea_night', fore: false,
     farBack: 'sea_morning', timeBack: 'morning', weatherBack: { clear: 8, wind: 2 },
     ship: true, sea: true, map: [-48.9, -123.4],
     hill: '#1a2030', ground: ['#7a5e44', '#4e3a2a', '#8a6e50'], tint: 'rgba(30,40,70,.08)', bscale: 1.0,
@@ -9899,7 +9899,7 @@
 
 // ---------------------------------------------------------------- 179 煮えたつ湖への道（湖より、歩いてきた道をおぼえている）
   C.push({
-    id: 'dominicana', shape: '煮えたつ湖への道', name: 'ドミニカナ', sub: '煮えたつ湖の山', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'mountains', timeBack: 'dusk', map: [15.3, -61.3],
+    id: 'dominicana', pace: 'dense', shape: '煮えたつ湖への道', name: 'ドミニカナ', sub: '煮えたつ湖の山', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'mountains', timeBack: 'dusk', map: [15.3, -61.3],
     hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(220,240,225,.07)', bscale: 1.0,
     props: [['big_tree1', 400, 300], ['bush', 1350, 70], ['big_forest_tree', 2350, 330], ['trail_signpost', 3300, 110], ['rock_moss', 3650, 90], ['boiling_lake', 4200, 150]],
     buildings: [['treehouse', 800, 0.7], ['house_small', 1850, 0.75]],
@@ -9956,7 +9956,7 @@
 
 // ---------------------------------------------------------------- 180 行くだけの火（空へ一瞬の火を、こぐ舟から見送る）
   C.push({
-    id: 'guianana', shape: '行くだけの火', name: 'ギアナナ', sub: 'ロケットの見える川', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.2, -52.8],
+    id: 'guianana', pace: 'pass', shape: '行くだけの火', name: 'ギアナナ', sub: 'ロケットの見える川', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.2, -52.8],
     hill: '#2a4a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(255,225,200,.07)', bscale: 1.0,
     props: [['palm', 400, 300], ['canoe', 1350, 50], ['big_tree2', 2350, 320], ['stump', 3300, 50], ['pier', 3700, 70], ['pirogue', 4000, 60], ['rocket_tower', 4550, 230, (f, back) => back || !f.gyn_done], ['rocket_rise', 4500, 220, (f, back) => !back && f.gyn_done, 160]],
     buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
@@ -10010,7 +10010,7 @@
 
 // ---------------------------------------------------------------- 181 ナマケモノのわたる道（ゆっくりの道に、話がたまる）
   C.push({
-    id: 'panamana', shape: 'ナマケモノのわたる道', name: 'パナマナ', sub: '船が山をこえる町', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'harbor_morning', timeBack: 'dusk', map: [9.1, -79.7],
+    id: 'panamana', pace: 'pass', shape: 'ナマケモノのわたる道', name: 'パナマナ', sub: '船が山をこえる町', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'harbor_morning', timeBack: 'dusk', map: [9.1, -79.7],
     hill: '#2a5a38', ground: ['#7a7a58', '#5a5a40', '#8a8a68'], tint: 'rgba(230,245,225,.06)', bscale: 1.0,
     props: [['big_tree1', 400, 300], ['stop_flag', 1130, 60], ['canal_lock_ship', 2700, 150], ['stool', 3300, 40], ['sloth_crawl', 3960, 38, (f) => !f.pnm_done], ['big_forest_tree', 4300, 330], ['sloth_hang', 4230, 70, (f) => f.pnm_done, 190]],
     buildings: [['mx_house', 800, 0.8], ['city_building', 1850, 0.8]],
@@ -10064,7 +10064,7 @@
 
 // ---------------------------------------------------------------- 182 家が引っ越す島（家ごと動いても、窓は朝日のほうを向く）
   C.push({
-    id: 'barbadona', shape: '家が引っ越す島', name: 'バルバドナ', sub: '家が引っ越す島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [13.1, -59.6],
+    id: 'barbadona', pace: 'dense', shape: '家が引っ越す島', name: 'バルバドナ', sub: '家が引っ越す島', time: 'morning', screens: 5, far: 'sea_morning', farBack: 'sea_dusk', timeBack: 'dusk', map: [13.1, -59.6],
     hill: '#3a6a48', ground: ['#b8b090', '#989070', '#c8c0a0'], tint: 'rgba(255,240,220,.06)', bscale: 1.0,
     props: [['palm', 400, 310], ['wall_flowers', 1350, 90], ['palm', 2350, 320], ['stone_wall_low', 3300, 60], ['chattel_house', 4000, 170, (f, back) => !(back && f.brb_done)], ['empty_foundation', 4000, 30, (f, back) => back && f.brb_done], ['palm', 4550, 310]],
     buildings: [['house_small', 800, 0.75], ['mx_house', 1850, 0.75]],
@@ -10122,7 +10122,7 @@
 
 // ---------------------------------------------------------------- 183 足でできる道（だれかが歩いたあとに、つぎの人の道）
   C.push({
-    id: 'belizena', shape: '足でできる道', name: 'ベリーズナ', sub: '足でできた道の村', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'firefly_forest_night', timeBack: 'dusk', map: [17.2, -88.7],
+    id: 'belizena', pace: 'pass', shape: '足でできる道', name: 'ベリーズナ', sub: '足でできた道の村', time: 'morning', screens: 5, far: 'rainforest_noon', farBack: 'firefly_forest_night', timeBack: 'dusk', map: [17.2, -88.7],
     hill: '#2a5a38', ground: ['#6a7a50', '#4a5a38', '#7a8a60'], tint: 'rgba(225,245,225,.07)', bscale: 1.0,
     props: [['big_tree1', 400, 300], ['bush', 1300, 70], ['big_tree2', 2300, 320], ['bush_berry', 3300, 80], ['jungle_thicket', 4000, 150, (f) => !f.blz_done], ['jungle_path', 4000, 150, (f) => f.blz_done], ['jungle_school', 4500, 140], ['big_forest_tree', 4800, 330]],
     buildings: [['stilt_house', 800, 0.75], ['thatched_farm', 1850, 0.7]],
@@ -10176,7 +10176,7 @@
 
 // ---------------------------------------------------------------- 184 魚のふる朝（聞いた話は、歩いて行った朝、目の前ではねていた）
   C.push({
-    id: 'hondurana', shape: '魚のふる朝', name: 'ホンジュラナ', sub: '魚のふる町', time: 'morning', screens: 5, far: 'valley', farBack: 'mountains', timeBack: 'dusk', map: [15.1, -87.1],
+    id: 'hondurana', pace: 'pass', shape: '魚のふる朝', name: 'ホンジュラナ', sub: '魚のふる町', time: 'morning', screens: 5, far: 'valley', farBack: 'mountains', timeBack: 'dusk', map: [15.1, -87.1],
     hill: '#3a6a48', ground: ['#7a8a58', '#5a6a40', '#8a9a68'], tint: 'rgba(220,235,245,.08)', bscale: 1.0,
     weatherBack: { clear: 8, wind: 2 },
     props: [['tree_green', 400, 260], ['bucket', 1350, 40], ['soup_pot', 2300, 80, (f) => f.hnd_done], ['tree_green', 2600, 270], ['fish_bucket', 3650, 45, (f) => f.hnd_done], ['fish_field', 4000, 40, (f, back) => !back && f.hnd_done], ['haystack', 4500, 120]],
@@ -10287,7 +10287,7 @@
 
 // ---------------------------------------------------------------- 186 はじめの一歩（理由はなかった。歩きたいから歩いた）
   C.push({
-    id: 'bahamana', shape: 'はじめの一歩', name: 'バハマナ', sub: '砂の浜の島', time: 'dusk', screens: 5, far: 'beach_noon', farBack: 'sea_morning', timeBack: 'morning', map: [25.0, -77.3],
+    id: 'bahamana', pace: 'pass', shape: 'はじめの一歩', name: 'バハマナ', sub: '砂の浜の島', time: 'dusk', screens: 5, far: 'beach_noon', farBack: 'sea_morning', timeBack: 'morning', map: [25.0, -77.3],
     hill: '#4a7a68', ground: ['#f0e8d0', '#d0c8b0', '#fff8e0'], tint: 'rgba(255,230,210,.07)', bscale: 1.0,
     props: [['palm', 400, 310], ['bucket', 1350, 40], ['palm', 2350, 320], ['canoe', 3300, 50], ['toddler_steps', 3780, 50, (f, back) => !back], ['footprints_cane', 4000, 18, (f, back) => back && f.bhm_done], ['boat_home', 4400, 170], ['palm', 4700, 310]],
     buildings: [['house_small', 800, 0.75], ['sea_shop', 1850, 0.7]],
@@ -10342,7 +10342,7 @@
 
 // ---------------------------------------------------------------- 187 わからないから行ってみる（言いかけて、とまる）
   C.push({
-    id: 'surinana', shape: 'わからないから行ってみる', name: 'スリナナ', sub: '川のほとりの木の町', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.8, -55.2],
+    id: 'surinana', pace: 'pass', shape: 'わからないから行ってみる', name: 'スリナナ', sub: '川のほとりの木の町', time: 'dusk', screens: 5, far: 'mangrove_noon', farBack: 'river_bridge_night', timeBack: 'night', map: [5.8, -55.2],
     hill: '#3a5a48', ground: ['#8a8a68', '#6a6a50', '#9a9a78'], tint: 'rgba(255,230,205,.07)', bscale: 1.0,
     props: [['palm', 400, 300], ['stool', 1350, 40], ['tree_green', 2350, 270], ['pier', 3300, 70], ['river_desk', 3950, 70, null, 1], ['river_ferry', 4400, 75], ['palm', 4650, 300]],
     buildings: [['white_mansion', 800, 0.7], ['house_large', 1850, 0.7]],
@@ -10396,7 +10396,7 @@
 
 // ---------------------------------------------------------------- 188 三つの国のさかいの石（なぜ歩くのかに、答える）
   C.push({
-    id: 'roraimana', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'sea_of_clouds_night', timeBack: 'dusk', map: [5.2, -60.8],
+    id: 'roraimana', pace: 'dense', shape: 'なぜ歩くのかに答える', name: 'ロライマナ', sub: '三つの国のさかいの山', time: 'morning', screens: 5, far: 'mesa_noon', farBack: 'sea_of_clouds_night', timeBack: 'dusk', map: [5.2, -60.8],
     hill: '#4a4a40', ground: ['#5a5a50', '#3a3a30', '#6a6a60'], tint: 'rgba(225,230,240,.10)', bscale: 1.0,
     props: [['rock2', 400, 110], ['rock_moss', 1350, 90], ['rock', 2350, 80], ['tepui_rocks', 3300, 140], ['pebble_toad', 3620, 24], ['porter_basket', 1160, 55], ['triple_marker', 3960, 105, null, 1], ['rock_moss', 4550, 100]],
     buildings: [],
@@ -10455,7 +10455,7 @@
 
 // ---------------------------------------------------------------- 189 帰りたくなる場所（馬は、どこまで走っても知っている）
   C.push({
-    id: 'pampana', shape: '帰りたくなる場所', name: 'パンパナ', sub: '地平線の草原', time: 'dusk', screens: 5, far: 'wheat_noon', farBack: 'steppe_night', timeBack: 'night', map: [-36.6, -61.5],
+    id: 'pampana', pace: 'dense', shape: '帰りたくなる場所', name: 'パンパナ', sub: '地平線の草原', time: 'dusk', screens: 5, far: 'wheat_noon', farBack: 'steppe_night', timeBack: 'night', map: [-36.6, -61.5],
     hill: '#6a7a48', ground: ['#a8a070', '#888050', '#b8b080'], tint: 'rgba(255,230,200,.07)', bscale: 1.0,
     props: [['haystack', 450, 110], ['nofence', 1350, 60], ['haystack', 2350, 120], ['nofence', 3300, 60], ['pickup_truck', 2300, 70, (f, back) => !back], ['ombu_tree', 4050, 320], ['horse_luna', 3760, 95, (f, back) => !back && f.pmp_done], ['nofence', 4650, 60]],
     buildings: [['ar_estancia', 800, 0.75], ['stable', 1850, 0.75]],
@@ -10509,7 +10509,7 @@
 
 // ---------------------------------------------------------------- 190 歌の中のふるさと（行ったことのないふるさとが、歌にはある）
   C.push({
-    id: 'gaimana', shape: '歌の中のふるさと', name: 'ガイマナ', sub: '遠いふるさとのお茶の町', time: 'dusk', screens: 5, far: 'valley', farBack: 'steppe_night', timeBack: 'night', map: [-43.3, -65.5],
+    id: 'gaimana', pace: 'pass', shape: '歌の中のふるさと', name: 'ガイマナ', sub: '遠いふるさとのお茶の町', time: 'dusk', screens: 5, far: 'valley', farBack: 'steppe_night', timeBack: 'night', map: [-43.3, -65.5],
     hill: '#7a7a58', ground: ['#a89878', '#887858', '#b8a888'], tint: 'rgba(255,235,215,.07)', bscale: 1.0,
     props: [['tree_green', 400, 260], ['wall_flowers', 1350, 90], ['tree_autumn', 2350, 260], ['tea_set', 3700, 65], ['song_stage', 4080, 100, null, 1], ['tree_green', 4600, 260]],
     buildings: [['uk_terrace', 800, 0.75], ['house_large', 1850, 0.7], ['tea_house', 3850, 0.8]],
@@ -10563,7 +10563,7 @@
 
 // ---------------------------------------------------------------- 191 ペンギンの帰る浜（何千キロ泳いでも、巣穴まで歩いて帰る）
   C.push({
-    id: 'tombona', shape: 'ペンギンの帰る浜', name: 'トンボナ', sub: 'ペンギンの帰る浜', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-44.0, -65.2],
+    id: 'tombona', pace: 'dense', shape: 'ペンギンの帰る浜', name: 'トンボナ', sub: 'ペンギンの帰る浜', time: 'dusk', screens: 5, far: 'sea_dusk', farBack: 'sea_morning', timeBack: 'morning', map: [-44.0, -65.2],
     hill: '#7a7a60', ground: ['#b8a888', '#988868', '#c8b898'], tint: 'rgba(255,235,215,.06)', bscale: 1.0,
     props: [['bush', 400, 60], ['rock2', 1350, 90], ['bush', 2300, 60], ['penguin', 2450, 50], ['signboard', 3300, 80], ['penguin_burrows', 4050, 85], ['penguin_ringed', 3740, 55, (f, back) => !back && f.ptb_done], ['penguin_chick', 4300, 38, (f, back) => back && f.ptb_done, 1], ['rock2', 4700, 90]],
     buildings: [['house_small', 800, 0.7]],
@@ -10621,7 +10621,7 @@
 
 // ---------------------------------------------------------------- 192 氷の壁の音（三百年歩いてきた氷が、ふるさとの音を立てる）
   C.push({
-    id: 'peritona', shape: '氷の壁の音', name: 'ペリトナ', sub: '氷の壁の湖', time: 'dusk', screens: 5, far: 'drift_ice_morning', farBack: 'snow_peaks_noon', timeBack: 'morning', map: [-50.5, -73.0],
+    id: 'peritona', pace: 'pass', shape: '氷の壁の音', name: 'ペリトナ', sub: '氷の壁の湖', time: 'dusk', screens: 5, far: 'drift_ice_morning', farBack: 'snow_peaks_noon', timeBack: 'morning', map: [-50.5, -73.0],
     hill: '#5a6a78', ground: ['#8a8a78', '#6a6a58', '#9a9a88'], tint: 'rgba(220,235,255,.08)', bscale: 1.0,
     props: [['pine', 400, 260], ['rock_moss', 1350, 90], ['pine', 2300, 270], ['signboard', 3300, 80], ['stool2', 3800, 40], ['glacier_wall', 4450, 250], ['ice_fall', 4250, 150, (f, back) => !back && f.prt_done, 1]],
     buildings: [['lumber_hut', 800, 0.75]],
@@ -10736,7 +10736,7 @@
 
 // ---------------------------------------------------------------- 194 向かい風の帰り道（向かい風が、家の近さを教える）
   C.push({
-    id: 'painena', shape: '向かい風の帰り道', name: 'パイネナ', sub: '風の吹く谷', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [-51.0, -73.0],
+    id: 'painena', pace: 'dense', shape: '向かい風の帰り道', name: 'パイネナ', sub: '風の吹く谷', time: 'morning', screens: 5, far: 'snow_peaks_noon', farBack: 'mountains', timeBack: 'dusk', map: [-51.0, -73.0],
     hill: '#5a6a58', ground: ['#9a9a78', '#7a7a58', '#aaaa88'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
     weatherBack: { wind: 8, clear: 2 },
     props: [['refuge_hut', 750, 180], ['rock2', 1350, 100], ['windswept_tree', 2350, 190], ['rock_moss', 3300, 90], ['cairn_built', 3950, 100, null, 1], ['red_kite', 4080, 130, (f) => f.pai_done, 160], ['rock2', 4550, 110]],
@@ -10795,7 +10795,7 @@
 
 // ---------------------------------------------------------------- 195 帰りたくなる実（ふるさとへのおみやげ）
   C.push({
-    id: 'calafatena', shape: '帰りたくなる実', name: 'カラファテナ', sub: '帰りたくなる実の村', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'steppe_night', timeBack: 'dusk', map: [-50.3, -72.3],
+    id: 'calafatena', pace: 'pass', shape: '帰りたくなる実', name: 'カラファテナ', sub: '帰りたくなる実の村', time: 'noon', screens: 5, far: 'snow_peaks_noon', farBack: 'steppe_night', timeBack: 'dusk', map: [-50.3, -72.3],
     hill: '#6a6a50', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(245,235,255,.06)', bscale: 1.0,
     props: [['bush', 400, 70], ['bush_berry', 1350, 80], ['old_bus', 2600, 130, (f, back) => !back], ['bush_berry', 3300, 80], ['calafate_bush', 3950, 95, null, 1], ['jam_jars', 2250, 38, (f) => f.clf_done], ['bush', 4550, 70]],
     buildings: [['house_small', 800, 0.75], ['ar_estancia', 1850, 0.7]],
@@ -10849,7 +10849,7 @@
 
 // ---------------------------------------------------------------- 196 壁の地図の毛糸（道のはじまりに、ふるさとの村）
   C.push({
-    id: 'williamna', shape: '壁の地図の毛糸', name: 'ウィリアムナ', sub: 'いちばん南の村', time: 'dusk', screens: 5, far: 'fjord_morning2', farBack: 'sea_night', timeBack: 'night', map: [-54.9, -67.6],
+    id: 'williamna', pace: 'pass', shape: '壁の地図の毛糸', name: 'ウィリアムナ', sub: 'いちばん南の村', time: 'dusk', screens: 5, far: 'fjord_morning2', farBack: 'sea_night', timeBack: 'night', map: [-54.9, -67.6],
     hill: '#3a4a48', ground: ['#7a7a68', '#5a5a48', '#8a8a78'], tint: 'rgba(220,230,245,.08)', bscale: 1.0,
     props: [['pine_snow', 400, 260], ['ship_rope', 1350, 40], ['pine', 2350, 270], ['signboard', 3300, 80], ['yarn_map', 3700, 140], ['pier', 4450, 70]],
     buildings: [['nordic_red', 800, 0.75], ['house_small', 1850, 0.75], ['end_hostel', 4150, 0.85]],
@@ -10903,7 +10903,7 @@
 
 // ---------------------------------------------------------------- 197 すれちがう旅人（旅のはじまりの言葉を、つぎの人にわたす）
   C.push({
-    id: 'sebastiana', shape: 'すれちがう旅人', name: 'セバスチャナ', sub: 'さかいの小屋', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-53.3, -68.6],
+    id: 'sebastiana', pace: 'dense', shape: 'すれちがう旅人', name: 'セバスチャナ', sub: 'さかいの小屋', time: 'dusk', screens: 5, far: 'steppe_night', farBack: 'wheat_noon', timeBack: 'morning', map: [-53.3, -68.6],
     hill: '#6a6a58', ground: ['#a8a080', '#888060', '#b8b090'], tint: 'rgba(240,230,220,.07)', bscale: 1.0,
     props: [['nofence', 400, 60], ['bush', 1350, 60], ['bread_table', 2300, 60], ['traveler_pack', 1150, 50, (f, back) => !back], ['border_hut', 4000, 170], ['nofence', 4650, 60]],
     buildings: [['lumber_hut', 1850, 0.7]],
@@ -10959,7 +10959,7 @@
 
 // ---------------------------------------------------------------- 198 みんなで帰ってきた島（出ていくのも、帰ってくるのも、自分で決めた道）
   C.push({
-    id: 'tristana', shape: 'みんなで帰ってきた島', name: 'トリスタナ', sub: 'いちばん遠い島', time: 'dusk', screens: 5, far: 'volcano', farBack: 'sea_morning', timeBack: 'morning', map: [-37.1, -12.3],
+    id: 'tristana', pace: 'pass', shape: 'みんなで帰ってきた島', name: 'トリスタナ', sub: 'いちばん遠い島', time: 'dusk', screens: 5, far: 'volcano', farBack: 'sea_morning', timeBack: 'morning', map: [-37.1, -12.3],
     hill: '#3a5a48', ground: ['#7a8a68', '#5a6a50', '#8a9a78'], tint: 'rgba(225,235,245,.07)', bscale: 1.0,
     props: [['bush', 400, 60], ['stone_wall_low', 1350, 60], ['haystack', 2300, 100], ['memorial_stone', 3950, 100, null, 1], ['pier', 4450, 70]],
     buildings: [['house_small', 800, 0.75], ['tristan_cottage', 1850, 0.85]],
