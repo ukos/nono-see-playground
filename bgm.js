@@ -143,8 +143,9 @@ function bgmFirstGesture() {
   if (BGM.enabled) BGM.start();
   else if (BGM.ctx && BGM.ctx.state === 'suspended' && BGM.playing) BGM.ctx.resume();
 }
-window.addEventListener('pointerdown', bgmFirstGesture, { capture: true });
-window.addEventListener('keydown', bgmFirstGesture, { capture: true });
+/* iOS Safari は pointerdown を音声アンロックとして扱わないため、click／touchend でも開始・再開する */
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown'])
+  window.addEventListener(ev, bgmFirstGesture, { capture: true });
 setInterval(() => BGM.pollCountry(), 700);
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('bgmt');
