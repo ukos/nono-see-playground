@@ -59,7 +59,7 @@ function fmSoft(ctx, dests, t, freq, { dur = 2, gain = .05 } = {}) {
 const BGM = {
   ctx: null, bus: null, verbSend: null, timer: null,
   enabled: localStorage.getItem('see-bgm') !== 'off',
-  playing: false, trackName: 'promenade', events: [], totalBeats: 0,
+  started: false, playing: false, trackName: 'promenade', events: [], totalBeats: 0,
   nextIdx: 0, nextTime: 0, notesPlayed: 0, curCountry: null,
   buildEvents(name) {
     const tr = TRACKS[name]; this.events = []; let pos = 0;
@@ -89,6 +89,7 @@ const BGM = {
   },
   start() {
     if (!this.enabled) return;
+    this.started = true;
     this.init(); if (!this.ctx) return;
     if (this.ctx.state === 'suspended') this.ctx.resume();
     if (this.playing) return;
@@ -139,13 +140,39 @@ const BGM = {
   },
 };
 window.__bgm = BGM;
-function bgmFirstGesture() {
-  if (BGM.enabled) BGM.start();
-  else if (BGM.ctx && BGM.ctx.state === 'suspended' && BGM.playing) BGM.ctx.resume();
+/* タイトル画面の開始仕様（全タイトル統一、ユーザー決定 2026-12-05）：
+   BGMオンのとき、タイトルでの1回目のタップは場所を問わず音楽を鳴らすだけで、
+   開始系ボタン（#start／#restart）の動作は飲み込む。2回目のタップから通常動作。
+   BGMオフのときはゲートなし（ボタンは1回目から通常動作）。
+   音声の生成は click／touchend ハンドラ内でのみ行い、同じ呼び出しで resume する。
+   pointerdown／keydown は生成済みコンテキストの resume 再試行のみ。 */
+function titleVisible() { const t = document.getElementById('title'); return !!(t && t.classList.contains('on')); }
+let pendingSwallow = 0;
+function gateFire() { BGM.start(); }
+function onTouchEndCapture(e) {
+  if (BGM.ctx && BGM.playing && BGM.ctx.state !== 'running') { BGM.ctx.resume(); return; }
+  if (!BGM.enabled || BGM.started || !titleVisible()) return;
+  gateFire();
+  pendingSwallow = Date.now();
+  e.preventDefault();
 }
-/* iOS Safari は pointerdown を音声アンロックとして扱わないため、click／touchend でも開始・再開する */
-for (const ev of ['pointerdown', 'touchend', 'click', 'keydown'])
-  window.addEventListener(ev, bgmFirstGesture, { capture: true });
+function onClickCapture(e) {
+  if (pendingSwallow && Date.now() - pendingSwallow < 1500) {
+    pendingSwallow = 0;
+    if (titleVisible()) { e.stopPropagation(); e.preventDefault(); }
+    return;
+  }
+  pendingSwallow = 0;
+  if (BGM.ctx && BGM.playing && BGM.ctx.state !== 'running') BGM.ctx.resume();
+  if (!BGM.enabled || BGM.started || !titleVisible()) return;
+  gateFire();
+  e.stopPropagation(); e.preventDefault();
+}
+function onResumeOnly() { if (BGM.ctx && BGM.playing && BGM.ctx.state !== 'running') BGM.ctx.resume(); }
+window.addEventListener('touchend', onTouchEndCapture, { capture: true });
+window.addEventListener('click', onClickCapture, { capture: true });
+window.addEventListener('pointerdown', onResumeOnly, { capture: true });
+window.addEventListener('keydown', onResumeOnly, { capture: true });
 setInterval(() => BGM.pollCountry(), 700);
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('bgmt');
