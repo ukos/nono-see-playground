@@ -92,6 +92,7 @@ const BGM = {
     this.started = true;
     this.init(); if (!this.ctx) return;
     if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (window.sfxInit && this.ctx) sfxInit(this.ctx, this.bus, 'assets/sfx/');
     if (this.playing) return;
     this.playing = true;
     this.nextIdx = 0; this.nextTime = this.ctx.currentTime + .08;
@@ -186,4 +187,71 @@ document.addEventListener('DOMContentLoaded', () => {
     paint();
     if (BGM.enabled) BGM.start(); else BGM.stop();
   });
+});
+
+/* ===== 効果音（NONO GAMES 標準 nono-sfx の展開、2026-12-07）=====
+   再生部品は sfx.js（共通）。音は BGM のバスに流れるため、音楽オフで効果音も止まる（THE WOLF と同じ）。
+   足音は国の遠景（far）で地面を切り替える。雪山の遠景は山道として石、塩湖の shio と石垣の maltia、
+   山岳の mine／bhutan／pakista／pamira／ladakia は上書きで石にする。 */
+if (typeof SFX_FILES !== 'undefined') {
+  Object.assign(SFX_FILES, {
+    step_grass: ['footstep_grass_000.mp3', 'footstep_grass_002.mp3', 'footstep_grass_004.mp3'],
+    step_stone: ['footstep_concrete_000.mp3', 'footstep_concrete_002.mp3', 'footstep_concrete_004.mp3'],
+    step_snow: ['footstep_snow_000.mp3', 'footstep_snow_002.mp3', 'footstep_snow_004.mp3'],
+    step_wood: ['footstep_wood_000.mp3', 'footstep_wood_002.mp3', 'footstep_wood_004.mp3'],
+    step_sand: ['footstep_carpet_000.mp3', 'footstep_carpet_002.mp3', 'footstep_carpet_004.mp3'],
+    talk: ['tick_002.mp3'], click: ['click_001.mp3'],
+    mapOpen: ['bookFlip1.mp3'], mapClose: ['bookFlip3.mp3'],
+    journalOpen: ['bookOpen.mp3'], journalClose: ['bookClose.mp3'],
+    letter: ['bookFlip2.mp3'], doorOpen: ['doorOpen_1.mp3'], doorClose: ['doorClose_1.mp3'],
+  });
+}
+const SFX_FAR_SURFACE = { snow: 'snow', drift_ice_morning: 'snow', tundra_noon: 'snow', aurora_night: 'snow',
+  desert: 'sand', beach_noon: 'sand', oasis_night: 'sand', kasbah_noon: 'sand', salt_lake_noon: 'sand',
+  city_lights_night: 'stone', mesa_noon: 'stone', red_rocks_noon: 'stone',
+  harbor_morning: 'wood', river_bridge_night: 'wood' };
+const SFX_SURFACE_OVERRIDE = { mine: 'stone', bhutan: 'stone', pakista: 'stone', pamira: 'stone', ladakia: 'stone', shio: 'stone', maltia: 'stone' };
+function sfxSurface() {
+  const st = window.__st, W = window.SEE_WORLD;
+  if (!st || !W) return 'grass';
+  const c = W.countries.find(k => st.x >= k.x0 && st.x < k.x1);
+  if (!c) return 'grass';
+  return SFX_SURFACE_OVERRIDE[c.id] || SFX_FAR_SURFACE[c.far] || 'grass';
+}
+let sfxLastX = null, sfxStride = 0;
+setInterval(() => {
+  if (typeof sfx !== 'function' || !BGM.ctx) return;
+  const st = window.__st; if (!st) return;
+  const g = document.querySelector('#game');
+  if (!g || !g.classList.contains('on') || st.talking) { sfxLastX = st.x; sfxStride = 0; return; }
+  if (sfxLastX === null) { sfxLastX = st.x; return; }
+  sfxStride += Math.abs(st.x - sfxLastX); sfxLastX = st.x;
+  if (sfxStride >= 46) { sfxStride = 0; sfx('step_' + sfxSurface(), { vol: 0.5 }); }
+}, 60);
+function sfxWatchOn(id, name, vol) {
+  const el = document.getElementById(id); if (!el) return;
+  let was = el.classList.contains('on');
+  new MutationObserver(() => {
+    const on = el.classList.contains('on');
+    if (on && !was && typeof sfx === 'function') sfx(name, { vol });
+    was = on;
+  }).observe(el, { attributes: true, attributeFilter: ['class'] });
+}
+sfxWatchOn('talk', 'talk', 0.5);
+sfxWatchOn('insight', 'shimmer', 0.8);
+const SFX_BUTTON_SOUNDS = { bm: ['mapOpen', 0.7], mclose: ['mapClose', 0.7], bj: ['journalOpen', 0.7],
+  jclose: ['journalClose', 0.7], he: ['letter', 0.8], hj: ['journalOpen', 0.7] };
+/* 捕捉フェーズで受ける：ゲーム側のボタン処理が stopPropagation しても操作音が漏れないように */
+document.addEventListener('click', e => {
+  if (typeof sfx !== 'function' || !e.target.closest) return;
+  if (e.target.closest('#talk')) { sfx('talk', { vol: 0.35 }); return; }
+  const b = e.target.closest('button');
+  if (!b || b.id === 'bgmt' || b.id === 'bt') return;
+  if (b.id === 'eout') { sfx('doorOpen', { vol: 0.8 }); setTimeout(() => { if (typeof sfx === 'function') sfx('doorClose', { vol: 0.8 }); }, 750); return; }
+  const sp = SFX_BUTTON_SOUNDS[b.id];
+  if (sp) { sfx(sp[0], { vol: sp[1] }); return; }
+  sfx('click', { vol: 0.55 });
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && window.__st && window.__st.talking && typeof sfx === 'function') sfx('talk', { vol: 0.35 });
 });
