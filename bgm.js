@@ -56,19 +56,76 @@ function fmSoft(ctx, dests, t, freq, { dur = 2, gain = .05 } = {}) {
   car.connect(g); car.start(t); mod.start(t);
   car.stop(t + dur + 1); mod.stop(t + dur + 1);
 }
+/* 編曲テンプレート適用（2026-12-13 採用、試聴版で承認済み）：
+   旋律のオクターブシャドウ／フレーズ強弱／属和音での内声の緊張と解決／
+   低音のピチカート＋4分パルス／山への駆け上がり／残響2.4秒／旋律ディレイ。
+   音符データ（PROM_BARS）は無変更。数値は試聴版のレンダリングと同一。 */
+const PROM_ARR = {
+  tension: [2, 4, 6, 10, 19, 24],   /* 属和音（F）が低音に来る小節（1始まり） */
+  release: [1, 3, 5, 7, 11, 20],    /* その直後の小節（1はループ頭） */
+  runups: [[9, 10], [12, 13], [24, 1]], /* [直前の小節, 到達点の小節] */
+  scale: [10, 0, 2, 3, 5, 7, 9],    /* 変ロ長調のピッチクラス */
+};
+function phraseCurve(barStart, barBeats, beat) {
+  const NB = barBeats.length;
+  let s = 0, e = barStart[NB - 1] + barBeats[NB - 1];
+  for (let p = 0; p < NB; p += 4) { const pe = barStart[Math.min(p + 3, NB - 1)] + barBeats[Math.min(p + 3, NB - 1)]; if (beat >= barStart[p] && beat < pe) { s = barStart[p]; e = pe; break; } }
+  const x = (beat - s) / (e - s);
+  return x < .72 ? .82 + (1.15 - .82) * (x / .72) : 1.15 + (.90 - 1.15) * ((x - .72) / .28);
+}
 const BGM = {
-  ctx: null, bus: null, verbSend: null, timer: null,
+  ctx: null, bus: null, verbSend: null, delaySend: null, timer: null,
   enabled: localStorage.getItem('see-bgm') !== 'off',
   started: false, playing: false, trackName: 'promenade', events: [], totalBeats: 0,
   nextIdx: 0, nextTime: 0, notesPlayed: 0, curCountry: null,
   buildEvents(name) {
     const tr = TRACKS[name]; this.events = []; let pos = 0;
+    const barStart = [];
     tr.bars.forEach((bar, bi) => {
-      for (const [bib, n, len, layer] of bar) this.events.push([pos + bib, n, len, layer]);
+      barStart.push(pos);
+      for (const [bib, n, len, layer] of bar) this.events.push([pos + bib, n, len, layer, 1]);
       pos += tr.barBeats[bi];
     });
-    this.events.sort((a, b) => a[0] - b[0]);
     this.totalBeats = pos; this.beatSec = tr.beatSec;
+    if (name === 'promenade') this.arrangePromenade(tr, barStart);
+    this.events.sort((a, b) => a[0] - b[0]);
+  },
+  arrangePromenade(tr, barStart) {
+    const A = PROM_ARR, out = [];
+    const firstBass = bi => {
+      const ev = this.events.filter(e => e[3] === 2 && e[0] >= barStart[bi] && e[0] < barStart[bi] + tr.barBeats[bi]);
+      if (!ev.length) return null;
+      const fb = Math.min(...ev.map(e => e[0]));
+      return Math.min(...ev.filter(e => Math.abs(e[0] - fb) < .001).map(e => e[1]));
+    };
+    for (const e of this.events) {
+      const bi = barStart.findIndex((s, i) => e[0] >= s && e[0] < s + tr.barBeats[i]);
+      const b1 = bi + 1, c = phraseCurve(barStart, tr.barBeats, e[0]);
+      const [beat, n, len, layer] = e;
+      if (layer === 0) {
+        const v = 1 + (c - 1) * .5;
+        out.push([beat, n, len, 0, v]);
+        if (b1 >= 3) out.push([beat, n + 12, len, 3, v]); /* シャドウ声部 */
+      } else if (layer === 1) {
+        const f = A.tension.includes(b1) ? 1.22 : A.release.includes(b1) ? .85 : 1;
+        out.push([beat, n, len, 1, c * f]);
+      } else if (b1 <= 2) {
+        out.push([beat, n, len, 2, .8]); /* 導入は薄く：旧パターン・低音量 */
+      } else {
+        out.push([beat, n, len, 4, c]);
+        for (let k = 1; k < len - .3; k++) out.push([beat + k, n, .49, 4, c * .75]); /* 4分パルス */
+      }
+    }
+    for (const [from1, to1] of A.runups) {
+      const target = firstBass(to1 - 1);
+      if (target == null) continue;
+      const notes = []; let m = target;
+      while (notes.length < 4 && m > target - 24) { if (A.scale.includes(m % 12)) notes.push(m); m--; }
+      notes.reverse();
+      const start = barStart[from1 - 1] + tr.barBeats[from1 - 1] - 2;
+      notes.forEach((nn, i) => out.push([start + i * .5, nn, .49, 5, .55])); /* 山への駆け上がり */
+    }
+    this.events = out;
   },
   init() {
     if (this.ctx) return;
@@ -78,13 +135,18 @@ const BGM = {
     this.bus = this.ctx.createGain(); this.bus.gain.value = .55;
     const comp = this.ctx.createDynamicsCompressor();
     this.bus.connect(comp); comp.connect(this.ctx.destination);
-    const irLen = Math.floor(this.ctx.sampleRate * 1.6);
+    const irLen = Math.floor(this.ctx.sampleRate * 2.4);
     const ir = this.ctx.createBuffer(2, irLen, this.ctx.sampleRate);
     for (let ch = 0; ch < 2; ch++) { const chd = ir.getChannelData(ch); for (let i = 0; i < irLen; i++) chd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.6); }
     const verb = this.ctx.createConvolver(); verb.buffer = ir;
-    const vg = this.ctx.createGain(); vg.gain.value = .33;
+    const vg = this.ctx.createGain(); vg.gain.value = .34;
     this.verbSend = this.ctx.createGain(); this.verbSend.gain.value = 1;
     this.verbSend.connect(verb); verb.connect(vg); vg.connect(this.ctx.destination);
+    this.delaySend = this.ctx.createGain();
+    const dl = this.ctx.createDelay(2); dl.delayTime.value = .75 * TRACKS[this.trackName].beatSec;
+    const dfb = this.ctx.createGain(); dfb.gain.value = .28;
+    const dwet = this.ctx.createGain(); dwet.gain.value = .13;
+    this.delaySend.connect(dl); dl.connect(dfb); dfb.connect(dl); dl.connect(dwet); dwet.connect(this.bus);
     this.buildEvents(this.trackName);
   },
   start() {
@@ -112,11 +174,13 @@ const BGM = {
       let j = this.nextIdx;
       const groupBeat = this.events[j][0];
       while (j < this.events.length && Math.abs(this.events[j][0] - groupBeat) < .001) {
-        const [, n, len, layer] = this.events[j];
+        const [, n, len, layer, vel] = this.events[j];
         const f = mf(n), dur = len * this.beatSec;
-        if (layer === 2) { fmPiano(this.ctx, [this.bus, this.verbSend], t0, f, { dur, gain: .105 }); fmSoft(this.ctx, [this.bus], t0, f, { dur: dur + .4, gain: .04 }); }
-        else if (layer === 1) fmSoft(this.ctx, [this.bus, this.verbSend], t0, f, { dur, gain: .052 });
-        else fmPiano(this.ctx, [this.bus, this.verbSend], t0, f, { dur, gain: .082 });
+        if (layer === 2) { fmPiano(this.ctx, [this.bus, this.verbSend], t0, f, { dur, gain: .105 * vel }); fmSoft(this.ctx, [this.bus], t0, f, { dur: dur + .4, gain: .04 * vel }); }
+        else if (layer === 4 || layer === 5) { fmPiano(this.ctx, [this.bus, this.verbSend], t0, f, { dur: Math.min(dur, .34), gain: .105 * vel }); fmSoft(this.ctx, [this.bus], t0, f, { dur: .34, gain: .022 * vel }); }
+        else if (layer === 1) fmSoft(this.ctx, [this.bus, this.verbSend], t0, f, { dur, gain: .052 * vel });
+        else if (layer === 3) fmPiano(this.ctx, [this.bus, this.verbSend, this.delaySend], t0, f, { dur, gain: .048 * vel });
+        else fmPiano(this.ctx, [this.bus, this.verbSend, this.delaySend], t0, f, { dur, gain: .082 * vel });
         this.notesPlayed++; j++;
       }
       // advance to next event beat
