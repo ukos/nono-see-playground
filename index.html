@@ -37,6 +37,16 @@ button{font:700 16px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backgroun
 button:focus-visible{outline:3px solid var(--akane);outline-offset:2px}
 button:active,button.hold{background:rgba(243,160,122,.28)}
 .note{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:#e6cfe0;opacity:.8;white-space:nowrap}
+/* 横向きタイトル：レイアウト標準（左ペイン＝ロゴ／右ペイン＝メニュー、余白はsafe-area＋20px、右ペインのみスクロール、ボタンは はじめから→つづきから の順・高さ56px・間隔12px・中央揃え） */
+@media (orientation: landscape){
+  #title{flex-direction:row;gap:20px;padding:calc(env(safe-area-inset-top,0px) + 20px) calc(env(safe-area-inset-right,0px) + 20px) calc(env(safe-area-inset-bottom,0px) + 20px) calc(env(safe-area-inset-left,0px) + 20px)}
+  #title .logo{width:auto;height:min(100%,50vw);flex:0 0 auto}
+  #title .btns{display:flex;flex-direction:column;justify-content:center;gap:12px;width:min(360px,44vw);max-height:100%;overflow-y:auto}
+  #title .btns button{height:56px;flex:0 0 auto;text-align:center}
+  #restart{order:1}
+  #start{order:2}
+  #bgmt{order:3}
+}
 /* ---- ゲーム ---- */
 #game{justify-content:center;background:#0b0816;touch-action:none;-webkit-user-select:none;user-select:none}
 #stage{position:relative;width:100vw;max-width:calc(100dvh * 16 / 9);aspect-ratio:16/9;overflow:hidden;background:#000;container-type:size}
