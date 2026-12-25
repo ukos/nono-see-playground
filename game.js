@@ -779,7 +779,7 @@ function frame(ts) {
 // ================= タイトル =================
 const saved = loadSave();
 if (saved) { $('start').textContent = '旅をつづける'; $('restart').hidden = false; }
-let started = false, armed = false;
+let started = false;
 function begin(data) {
   if (started) return; started = true;
   if (data) Object.assign(st, { x: data.x, flags: data.flags || {}, evidence: data.evidence || [], insights: data.insights || [], met: data.met || {}, maxX: data.maxX || data.x, visited: data.visited || {} });
@@ -787,9 +787,25 @@ function begin(data) {
   requestAnimationFrame(frame);
 }
 $('start').addEventListener('click', () => begin(saved));
-$('restart').addEventListener('click', () => {
-  if (!armed) { armed = true; $('restart').textContent = 'もう一度押すと、はじめから'; return; }
-  clearSave(); begin(null);
+/* 「はじめから」の確認は標準どおりダイアログ表示で3回（2026-12-25、従来の画面内2回押しから変更） */
+const RST_MSGS = [
+  'セーブデータを消して、はじめから歩きますか？',
+  '旅の記録（出会った人びとや気づき、手紙）も、すべて消えてしまいます。',
+  '最後の確認です。本当に、はじめから歩きますか？',
+];
+let rstStep = 0;
+function showRst(step) {
+  rstStep = step;
+  $('rstMsg').textContent = RST_MSGS[step];
+  $('rstYes').textContent = step === 2 ? 'はじめから歩く' : 'つづける';
+  $('rstDlg').classList.add('on');
+}
+function hideRst() { $('rstDlg').classList.remove('on'); }
+$('restart').addEventListener('click', () => showRst(0));
+$('rstNo').addEventListener('click', hideRst);
+$('rstYes').addEventListener('click', () => {
+  if (rstStep < 2) { showRst(rstStep + 1); return; }
+  hideRst(); clearSave(); begin(null);
 });
 window.__st = st; window.__wx = wx; window.__setWeather = t => { wx.type = t; wx.next = null; wx.k = 1; }; // 試作の確認用
 }
